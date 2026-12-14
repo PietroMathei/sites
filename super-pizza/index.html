@@ -1,0 +1,184 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super Pizza Laguna | Pizzaria temática no Mar Grosso</title>
+<meta name="description" content="Pizzaria temática no Mar Grosso, em Laguna. Rodízio, área kids e aniversários. De terça a domingo, das 19h às 23h.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e2262b;--blue:#1d4fc7;--yel:#ffd23f;--ink:#121212;--cream:#fff8e6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.comic{font-family:Bangers,Impact,sans-serif;letter-spacing:.03em;font-weight:400}
+.dots{background-image:radial-gradient(rgba(0,0,0,.13) 1.6px,transparent 1.8px);background-size:14px 14px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:Bangers,sans-serif;letter-spacing:.06em;font-size:22px;padding:12px 24px;border:3px solid var(--ink);border-radius:10px;text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn svg{width:20px;height:20px}
+.b-red{background:var(--red);color:#fff}.b-yel{background:var(--yel)}.b-white{background:#fff}
+a:focus-visible{outline:3px dashed var(--blue);outline-offset:4px}
+nav{background:var(--ink);color:#fff}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .mk{width:46px;height:46px;border-radius:50%;background:var(--red);border:3px solid #fff;display:grid;place-items:center;font-family:Bangers;font-size:22px;color:#fff;letter-spacing:.02em}
+.logo b{font-family:Bangers;font-size:28px;letter-spacing:.05em}
+.logo b span{color:var(--yel)}
+nav ul{display:flex;gap:26px;list-style:none;font-weight:900;font-size:15px}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--yel)}
+.hero{background:var(--yel);border-bottom:4px solid var(--ink);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 72% 45%,rgba(255,255,255,.35) 0 6deg,transparent 6deg 18deg)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:70px 0 90px}
+.kicker{display:inline-block;background:var(--ink);color:var(--yel);font-family:Bangers;font-size:22px;letter-spacing:.08em;padding:4px 14px;transform:rotate(-2deg)}
+h1{font-family:Bangers;font-weight:400;font-size:clamp(60px,9vw,128px);line-height:.88;letter-spacing:.01em;margin:18px 0 22px;color:var(--red);-webkit-text-stroke:3px var(--ink);text-shadow:6px 6px 0 var(--ink)}
+h1 span{color:#fff}
+.hero p{font-size:19px;font-weight:700;max-width:34ch;margin-bottom:30px}
+.btns{display:flex;gap:16px;flex-wrap:wrap}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:900;font-size:14px;background:#fff;border:3px solid var(--ink);padding:6px 14px;border-radius:99px}
+.status:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red)}
+.status.is-open:before{background:#16a34a}
+.panel{position:relative;border:4px solid var(--ink);box-shadow:12px 12px 0 var(--ink);transform:rotate(2deg);background:#fff}
+.panel img{width:100%;aspect-ratio:4/3.3;object-fit:cover}
+.panel .bubble{position:absolute;left:-28px;top:-34px;width:190px;color:var(--red)}
+.panel .bubble svg{width:100%;animation:wob 3s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(8deg) scale(1.05)}}
+.panel .bubble em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-family:Bangers;color:#fff;font-size:30px;-webkit-text-stroke:1.5px var(--ink);text-align:center;line-height:.9;transform:rotate(-8deg)}
+.panel .cap{position:absolute;right:-14px;bottom:-22px;background:var(--blue);color:#fff;border:3px solid var(--ink);padding:10px 16px;font-weight:900;font-size:14px;transform:rotate(-3deg);max-width:230px}
+.ribbon{background:var(--red);color:#fff;border-bottom:4px solid var(--ink);overflow:hidden;white-space:nowrap}
+.ribbon div{display:inline-block;padding:12px 0;font-family:Bangers;font-size:28px;letter-spacing:.06em;animation:run 26s linear infinite}
+.ribbon span{margin:0 20px}.ribbon i{font-style:normal;color:var(--yel)}
+@keyframes run{to{transform:translateX(-50%)}}
+section{padding:100px 0}
+h2{font-family:Bangers;font-weight:400;font-size:clamp(46px,6vw,84px);line-height:.9;letter-spacing:.02em}
+h2 span{color:var(--red)}
+.sub{font-size:18px;max-width:46ch;margin-top:14px;font-weight:700;color:#3a3a3a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:50px}
+.pow{background:#fff;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:30px 28px 32px;position:relative}
+.pow:nth-child(2){transform:translateY(26px);background:var(--blue);color:#fff}
+.pow:nth-child(3){background:var(--red);color:#fff}
+.pow .n{font-family:Bangers;font-size:64px;line-height:1;color:var(--yel);-webkit-text-stroke:2px var(--ink)}
+.pow h3{font-family:Bangers;font-weight:400;font-size:36px;letter-spacing:.03em;margin:6px 0 10px}
+.pow p{font-size:16px;font-weight:700}
+.pow a{display:inline-block;margin-top:18px;font-weight:900;text-underline-offset:4px}
+.fam{background:var(--blue);color:#fff;border-block:4px solid var(--ink)}
+.fam .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.fam h2 span{color:var(--yel)}
+.fam .sub{color:#e3e9ff}
+.fam img{width:100%;aspect-ratio:1;object-fit:cover;border:4px solid var(--ink);box-shadow:-12px 12px 0 var(--ink);transform:rotate(-2deg)}
+.stats{display:flex;gap:18px;margin-top:30px;flex-wrap:wrap}
+.stats div{background:var(--yel);color:var(--ink);border:3px solid var(--ink);padding:12px 18px;box-shadow:4px 4px 0 var(--ink)}
+.stats b{font-family:Bangers;font-size:38px;display:block;line-height:1}
+.stats span{font-size:13px;font-weight:900}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.box{border:4px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--ink);padding:34px}
+.box h3{font-family:Bangers;font-weight:400;font-size:40px;letter-spacing:.03em;margin-bottom:12px}
+.hours{list-style:none}
+.hrow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:2px dashed #ddd;font-weight:700}
+.hrow.today{color:var(--red)}
+.box p{font-size:17px;font-weight:700;margin-bottom:20px}
+footer{background:var(--ink);color:#bbb;padding:34px 0 110px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sticky{position:fixed;left:12px;right:12px;bottom:14px;z-index:50;display:none}
+.sticky .btn{width:100%;justify-content:center}
+.pre{opacity:0;transform:translateY(30px) rotate(-1deg)}.in{opacity:1;transform:none;transition:.6s cubic-bezier(.2,1.4,.4,1)}
+.pow.in:nth-child(2){transform:translateY(26px)}
+@media (max-width:940px){
+ .hero .wrap,.fam .wrap,.visit .wrap,.grid{grid-template-columns:1fr}
+ .pow:nth-child(2),.pow.in:nth-child(2){transform:none}
+ nav ul{display:none}
+ .sticky{display:block}
+ section{padding:76px 0}
+ .panel{margin:30px 10px 20px}
+}
+@media (max-width:560px){
+ .wrap{width:calc(100% - 36px)}
+ h1{-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink)}
+ .panel .bubble{width:140px;left:-16px;top:-40px}
+ .panel .bubble em{font-size:23px}
+ .panel .cap{right:-6px}
+ .box{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="demo-bar" style="background:#121212;color:#ffd23f;font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;position:relative;z-index:60">Prévia de demonstração criada por Pietro Mathei para a Super Pizza Laguna. Não é o site oficial.</div>
+<nav><div class="wrap">
+ <a class="logo" href="#"><span class="mk">SP</span><b>Super Pizza <span>Laguna</span></b></a>
+ <ul><li><a href="#poderes">Rodízio</a></li><li><a href="#familia">Família</a></li><li><a href="#visita">Horários</a></li></ul>
+</div></nav>
+<header class="hero"><div class="wrap">
+ <div>
+  <span class="kicker">Pizzaria temática no Mar Grosso</span>
+  <h1>Nosso poder é <span>surpreender</span> você!</h1>
+  <p>Rodízio caprichado, ambiente cheio de heróis e uma área só para a criançada gastar energia enquanto a pizza chega.</p>
+  <div class="btns"><a class="btn b-red" href="https://wa.me/5548933005077?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Super%20Pizza%20e%20quero%20reservar%20uma%20mesa."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Reservar mesa</a><a class="btn b-white" href="#poderes">Ver os poderes</a></div>
+  <div class="status" data-status></div>
+ </div>
+ <div class="panel dots">
+  <img src="https://images.unsplash.com/photo-1769521140317-5c6dcd1266e7?auto=format&fit=crop&w=1200&q=80" alt="Amigos dividindo pizzas na mesa" fetchpriority="high">
+  <div class="bubble"><svg class="burst" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 4l14 40 36-24-10 42 44 0-36 26 34 30-44 2 14 42-38-22-14 42-14-42-38 22 14-42-44-2 34-30-36-26 44 0-10-42 36 24z" fill="currentColor" stroke="#111" stroke-width="5" stroke-linejoin="round"/></svg><em>Rodízio<br>liberado!</em></div>
+  <div class="cap">Terça a domingo, das 19h às 23h</div>
+ </div>
+</div></header>
+<div class="ribbon" aria-hidden="true"><div><span>Rodízio</span><i>★</i><span>Área kids</span><i>★</i><span>Aniversários</span><i>★</i><span>Pizza doce</span><i>★</i><span>Mar Grosso</span><i>★</i><span>Rodízio</span><i>★</i><span>Área kids</span><i>★</i><span>Aniversários</span><i>★</i><span>Pizza doce</span><i>★</i><span>Mar Grosso</span><i>★</i></div></div>
+
+<section id="poderes" class="dots"><div class="wrap">
+ <div data-reveal><h2>Três <span>superpoderes</span> da casa</h2><p class="sub">Tem gente que vem pela pizza e volta pelo resto. A gente não reclama.</p></div>
+ <div class="grid">
+  <article class="pow" data-reveal><div class="n">1</div><h3>Rodízio sem fim</h3><p>Pizzas salgadas e doces passando na mesa a noite toda. É só pedir que a próxima já sai do forno.</p><a href="https://wa.me/5548933005077?text=Ol%C3%A1%21%20Qual%20o%20valor%20do%20rod%C3%ADzio%20hoje%3F">Perguntar o valor de hoje</a></article>
+  <article class="pow" data-reveal><div class="n">2</div><h3>Área kids nova</h3><p>Espaço com piscina de bolinhas e brinquedos para as crianças. Os pais comem com calma, as crianças voltam cansadas.</p><a href="https://wa.me/5548933005077?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Super%20Pizza%20e%20quero%20reservar%20uma%20mesa.">Reservar perto da área kids</a></article>
+  <article class="pow" data-reveal><div class="n">3</div><h3>Aniversários e eventos</h3><p>Reserve o espaço para o seu aniversário, a confraternização da firma ou a festa da turma.</p><a href="https://wa.me/5548933005077?text=Ol%C3%A1%21%20Quero%20fazer%20um%20anivers%C3%A1rio/evento%20na%20Super%20Pizza.%20Como%20funciona%3F">Montar meu evento</a></article>
+ </div>
+</div></section>
+
+<section class="fam" id="familia"><div class="wrap">
+ <div data-reveal>
+  <h2>Programa de família <span>no verão</span> de Laguna</h2>
+  <p class="sub">No bairro da praia do Mar Grosso, é o jantar que agrada do avô ao caçula. Atendimento feito pela equipe que a gente chama de nossos heróis.</p>
+  <div class="stats"><div><b>4,7</b><span>no Google</span></div><div><b>865</b><span>avaliações</span></div><div><b>11 mil</b><span>no Instagram</span></div></div>
+ </div>
+ <img src="https://images.unsplash.com/photo-1598023696416-0193a0bcd302?auto=format&fit=crop&w=1000&q=80" alt="Pizza recém-saída do forno" loading="lazy" data-reveal>
+</div></section>
+
+<section class="visit" id="visita"><div class="wrap">
+ <div class="box" data-reveal>
+  <h3>Quando abrimos</h3>
+  <ul class="hours"><li class="hrow" data-day="1"><span>Segunda</span><span>Fechado</span></li>
+<li class="hrow" data-day="2"><span>Terça</span><span>19h às 23h</span></li>
+<li class="hrow" data-day="3"><span>Quarta</span><span>19h às 23h</span></li>
+<li class="hrow" data-day="4"><span>Quinta</span><span>19h às 23h</span></li>
+<li class="hrow" data-day="5"><span>Sexta</span><span>19h às 23h</span></li>
+<li class="hrow" data-day="6"><span>Sábado</span><span>19h às 23h</span></li>
+<li class="hrow" data-day="0"><span>Domingo</span><span>19h às 23h</span></li></ul>
+ </div>
+ <div class="box" data-reveal style="background:var(--yel)">
+  <h3>Onde fica a base</h3>
+  <p>Bairro Mar Grosso, Laguna. Fins de semana de temporada enchem rápido: reserve antes.</p>
+  <div class="btns"><a class="btn b-red" href="https://wa.me/5548933005077?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Super%20Pizza%20e%20quero%20reservar%20uma%20mesa."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> (48) 93300-5077</a><a class="btn b-white" href="https://www.google.com/maps/place/?q=place_id:ChIJqZpKbVlTIZURPz6jQmi6l_A" target="_blank" rel="noopener">Ver no mapa</a></div>
+  <div class="status" data-status></div>
+ </div>
+</div></section>
+<footer><div class="wrap"><span>Super Pizza Laguna, Mar Grosso, Laguna, SC</span><a href="https://instagram.com/superpizzalaguna" target="_blank" rel="noopener">@superpizzalaguna</a></div></footer>
+<div class="sticky"><a class="btn b-red" href="https://wa.me/5548933005077?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Super%20Pizza%20e%20quero%20reservar%20uma%20mesa."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Reservar mesa</a></div>
+<script>
+(function(){
+var H=[[["19:00", "23:00"]], [], [["19:00", "23:00"]], [["19:00", "23:00"]], [["19:00", "23:00"]], [["19:00", "23:00"]], [["19:00", "23:00"]]];
+function m(s){var p=s.split(':');return +p[0]*60+ +p[1]}
+function f(s){var p=s.split(':');return p[1]=='00'?(+p[0])+'h':(+p[0])+'h'+p[1]}
+var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+var d=now.getDay(),t=now.getHours()*60+now.getMinutes(),msg='',open=false;
+(H[d]||[]).forEach(function(r){if(t>=m(r[0])&&t<m(r[1])){open=true;msg='Aberto agora, fecha às '+f(r[1])}});
+if(!open){
+  var today=(H[d]||[]).filter(function(r){return m(r[0])>t})[0];
+  if(today){msg='Fechado agora, abre hoje às '+f(today[0])}
+  else{for(var i=1;i<8;i++){var dd=(d+i)%7;if((H[dd]||[]).length){var nm=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][dd];msg='Fechado agora, abre '+(i==1?'amanhã':nm)+' às '+f(H[dd][0][0]);break}}}
+}
+document.querySelectorAll('[data-status]').forEach(function(e){e.textContent=msg;e.classList.toggle('is-open',open)});
+document.querySelectorAll('[data-day="'+d+'"]').forEach(function(e){e.classList.add('today')});
+})();
+</script><script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(function(e){e.classList.add('pre');io.observe(e)});})();
+</script>
+</body></html>

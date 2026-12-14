@@ -1,0 +1,185 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lojas Recanto | Multimarcas em Laguna desde 1989</title>
+<meta name="description" content="Moda feminina, masculina e artigos esportivos em Laguna desde 1989. Lojas no Centro e no Mar Grosso.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121212;--paper:#f4f3ef;--red:#d21f2e;--gray:#6d6a64;--line:#d9d6cf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:min(1280px,100% - 48px);margin-inline:auto}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+nav .l{display:flex;gap:26px;font-weight:500;font-size:14.5px}
+nav a{text-decoration:none}nav a:hover{color:var(--red)}
+.since{font-size:13px;color:var(--gray)}
+.mast{font-family:Syne;font-weight:800;font-size:clamp(58px,13.2vw,200px);overflow:hidden;line-height:.8;letter-spacing:-.045em;padding:24px 0 14px;display:flex;justify-content:space-between;align-items:flex-end}
+.mast span{color:var(--red)}
+.mast small{font-family:'DM Sans';font-weight:500;font-size:clamp(12px,1.1vw,15px);letter-spacing:0;line-height:1.4;text-align:right;color:var(--gray);padding-bottom:1.4vw}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;font-weight:700;font-size:15px;text-decoration:none;transition:.2s;border-radius:0}
+.b-ink{background:var(--ink);color:#fff}.b-ink:hover{background:var(--red)}
+.b-line{border:1.5px solid var(--ink)}.b-line:hover{background:var(--ink);color:#fff}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.cover{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;padding-bottom:80px}
+.cover .big{position:relative;overflow:hidden}
+.cover .big img{width:100%;height:100%;min-height:560px;object-fit:cover;transition:transform 1.2s ease}
+.cover .big:hover img{transform:scale(1.03)}
+.cover .big .lbl{position:absolute;left:0;bottom:0;background:var(--paper);padding:16px 22px 0 0;font-family:Syne;font-weight:700;font-size:15px}
+.cover aside{display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.cover h1{font-family:Syne;font-weight:700;font-size:clamp(34px,3.6vw,54px);line-height:1.02;letter-spacing:-.025em}
+.cover h1 em{font-style:normal;color:var(--red)}
+.cover p{font-size:17px;color:#3c3a36;max-width:38ch;margin-top:18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.cover aside img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.status{display:flex;align-items:center;gap:9px;margin-top:18px;font-size:14px;color:var(--gray)}
+.status:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.status.is-open:before{background:#1f9d55}
+.marq{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:20px 0}
+.marq div{display:inline-block;animation:run 30s linear infinite;font-family:Syne;font-weight:700;font-size:clamp(26px,3.4vw,46px);letter-spacing:-.02em}
+.marq span{margin:0 34px}.marq i{font-style:normal;color:var(--red)}
+@keyframes run{to{transform:translateX(-50%)}}
+section{padding:110px 0}
+h2{font-family:Syne;font-weight:800;font-size:clamp(42px,6vw,86px);line-height:.9;letter-spacing:-.04em}
+h2 span{color:var(--red)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.sh p{max-width:40ch;color:#3c3a36}
+.deps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dep{position:relative;aspect-ratio:3/4;overflow:hidden;background:#e4e1da;text-decoration:none;display:flex;align-items:flex-end}
+.dep img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.dep:hover img{transform:scale(1.05)}
+.dep:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 55%)}
+.dep div{position:relative;z-index:2;color:#fff;padding:22px}
+.dep h3{font-family:Syne;font-weight:700;font-size:28px;letter-spacing:-.02em}
+.dep p{font-size:14px;opacity:.9}
+.dep.solid{background:var(--red)}
+.dep.solid:after{display:none}
+.dep.solid div{padding:26px}
+.dep.ink{background:var(--ink)}
+.natal{background:var(--red);color:#fff}
+.natal .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.natal h2 span{color:var(--ink)}
+.natal p{font-size:18px;margin-top:20px;max-width:42ch;color:#ffe3e5}
+.natal .btn{background:#fff;color:var(--red)}.natal .btn:hover{background:var(--ink);color:#fff}
+.natal ul{list-style:none;border-top:1px solid rgba(255,255,255,.35)}
+.natal li{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.35);font-family:Syne;font-weight:700;font-size:clamp(20px,2.2vw,28px)}
+.natal li span{font-family:'DM Sans';font-weight:500;font-size:14px;opacity:.85}
+.hist{display:grid;grid-template-columns:auto minmax(0,1fr);gap:60px;align-items:end}
+.hist .yr{font-family:Syne;font-weight:800;font-size:clamp(90px,17vw,240px);line-height:.75;letter-spacing:-.06em;color:var(--red)}
+.hist p{font-size:19px;max-width:50ch}
+.hist .nums{display:flex;gap:50px;margin-top:34px;flex-wrap:wrap}
+.hist .nums b{font-family:Syne;font-size:46px;font-weight:800;display:block;line-height:1;letter-spacing:-.03em}
+.hist .nums span{font-size:14px;color:var(--gray)}
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.store{border:1.5px solid var(--ink);padding:38px}
+.store h3{font-family:Syne;font-weight:700;font-size:34px;letter-spacing:-.02em}
+.store .ad{margin:8px 0 22px;color:#3c3a36}
+.hours{list-style:none}
+.hrow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hrow.today{color:var(--red);font-weight:700}
+footer{padding:40px 0 110px}
+footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:30px;font-size:14px;color:var(--gray)}
+footer b{font-family:Syne;font-size:34px;color:var(--ink);letter-spacing:-.03em}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none}
+.sticky a{width:100%;justify-content:center}
+.pre{opacity:0;transform:translateY(24px)}.in{opacity:1;transform:none;transition:.9s ease}
+@media (max-width:980px){
+ .cover,.natal .wrap,.hist,.stores{grid-template-columns:1fr}
+ .cover .big img{min-height:380px}
+ .deps{grid-template-columns:1fr 1fr}
+ nav .l{display:none}
+ .sticky{display:block}
+ section{padding:80px 0}
+ .hist{gap:20px}
+}
+@media (max-width:560px){.wrap{width:calc(100% - 36px)}.mast small{display:none}.store{padding:26px}.deps{gap:10px}.dep h3{font-size:22px}.dep div{padding:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="demo-bar" style="background:#121212;color:#f4f3ef;font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;position:relative;z-index:60">Prévia de demonstração criada por Pietro Mathei para as Lojas Recanto. Não é o site oficial.</div>
+<nav><div class="wrap"><div class="l"><a href="#departamentos">Departamentos</a><a href="#natal">Natal</a><a href="#lojas">Lojas</a></div><span class="since">Laguna, SC</span></div></nav>
+<div class="wrap">
+ <div class="mast" aria-label="Recanto">RECANTO<span>.</span><small>Multimarcas<br>desde 1989</small></div>
+ <header class="cover">
+  <div class="big"><img src="https://images.unsplash.com/photo-1599012307530-d163bd04ecab?auto=format&fit=crop&w=1500&q=80" alt="Arara com roupas e tênis expostos na parede da loja" fetchpriority="high"><span class="lbl">Moda feminina, masculina e esporte</span></div>
+  <aside>
+   <div>
+    <h1>Há 37 anos vestindo <em>Laguna</em> da cabeça aos pés.</h1>
+    <p>Roupas, calçados e artigos esportivos das marcas que você procura, com o atendimento de quem está na cidade há décadas.</p>
+    <div class="btns"><a class="btn b-ink" href="https://wa.me/5548999310004?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Recanto%20e%20queria%20tirar%20uma%20d%C3%BAvida."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Falar com uma vendedora</a><a class="btn b-line" href="#lojas">Ver lojas</a></div>
+    <div class="status" data-status></div>
+   </div>
+   <img src="https://images.unsplash.com/photo-1561348613-6d08019ace21?auto=format&fit=crop&w=900&q=80" alt="Tênis brancos expostos na prateleira" loading="lazy">
+  </aside>
+ </header>
+</div>
+<div class="marq" aria-hidden="true"><div><span>Vans</span><i>/</i><span>Schutz</span><i>/</i><span>Moda feminina</span><i>/</i><span>Moda masculina</span><i>/</i><span>Esporte</span><i>/</i><span>Scooters</span><i>/</i><span>Bikes</span><i>/</i><span>Vans</span><i>/</i><span>Schutz</span><i>/</i><span>Moda feminina</span><i>/</i><span>Moda masculina</span><i>/</i><span>Esporte</span><i>/</i><span>Scooters</span><i>/</i><span>Bikes</span><i>/</i></div></div>
+
+<section id="departamentos"><div class="wrap">
+ <div class="sh" data-reveal><h2>Tudo num <span>lugar só</span></h2><p>Do look do trabalho ao tênis da corrida na beira-mar. Viu algo no Instagram? Mande o print pelo WhatsApp que a gente separa o seu tamanho.</p></div>
+ <div class="deps">
+  <a class="dep" href="https://wa.me/5548999310004?text=Ol%C3%A1%21%20Queria%20ver%20as%20novidades%20da%20moda%20feminina." data-reveal><img src="https://images.unsplash.com/photo-1598775378121-e24f7062c151?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy"><div><h3>Mulher</h3><p>Roupas, sapatos e bolsas</p></div></a>
+  <a class="dep" href="https://wa.me/5548999310004?text=Ol%C3%A1%21%20Queria%20ver%20as%20novidades%20da%20moda%20masculina." data-reveal><img src="https://images.unsplash.com/photo-1625698311031-f0dd15be5144?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy"><div><h3>Homem</h3><p>Casual, jeans e tênis</p></div></a>
+  <a class="dep solid" href="https://wa.me/5548999310004?text=Ol%C3%A1%21%20Queria%20saber%20dos%20artigos%20esportivos." data-reveal><div><h3>Esporte</h3><p>Artigos esportivos, scooters e bicicletas</p></div></a>
+  <a class="dep ink" href="https://wa.me/5548999310004?text=Ol%C3%A1%21%20Queria%20levar%20minha%20bicicleta%20para%20manuten%C3%A7%C3%A3o." data-reveal><div><h3>Oficina de bike</h3><p>Leve sua bicicleta para manutenção e conserto</p></div></a>
+ </div>
+</div></section>
+
+<section class="natal" id="natal"><div class="wrap">
+ <div data-reveal><h2>Presente de Natal <span>resolvido.</span></h2><p>Não sabe o que dar? Conte para quem é pelo WhatsApp que a gente sugere opções e separa na loja para você buscar.</p><div class="btns"><a class="btn" href="https://wa.me/5548999310004?text=Ol%C3%A1%21%20Me%20ajuda%20a%20escolher%20um%20presente%20de%20Natal%3F"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Pedir uma sugestão de presente</a></div></div>
+ <ul data-reveal><li>Para ela<span>moda e calçados</span></li><li>Para ele<span>casual e tênis</span></li><li>Para quem treina<span>artigos esportivos</span></li><li>Para a criançada<span>scooters e bikes</span></li></ul>
+</div></section>
+
+<section><div class="wrap hist">
+ <div class="yr" data-reveal>1989</div>
+ <div data-reveal>
+  <p>Foi o ano em que a história da Recanto começou em Laguna. Hoje são duas lojas, uma no Centro e outra no Mar Grosso, e quase 27 mil pessoas acompanhando as novidades pelo Instagram.</p>
+  <div class="nums"><div><b>2</b><span>lojas em Laguna</span></div><div><b>26,8 mil</b><span>seguidores no Instagram</span></div><div><b>4,6</b><span>no Google</span></div></div>
+ </div>
+</div></section>
+
+<section id="lojas" style="padding-top:0"><div class="wrap stores">
+ <div class="store" data-reveal>
+  <h3>Recanto Centro</h3>
+  <p class="ad">Rua Conselheiro Jerônimo Coelho, 32, Centro</p>
+  <ul class="hours"><li class="hrow" data-day="1"><span>Segunda</span><span>08h30 às 18h</span></li>
+<li class="hrow" data-day="2"><span>Terça</span><span>08h30 às 18h</span></li>
+<li class="hrow" data-day="3"><span>Quarta</span><span>08h30 às 18h</span></li>
+<li class="hrow" data-day="4"><span>Quinta</span><span>08h30 às 18h</span></li>
+<li class="hrow" data-day="5"><span>Sexta</span><span>08h30 às 18h</span></li>
+<li class="hrow" data-day="6"><span>Sábado</span><span>08h30 às 12h30</span></li>
+<li class="hrow" data-day="0"><span>Domingo</span><span>Fechado</span></li></ul>
+  <div class="btns"><a class="btn b-ink" href="https://www.google.com/maps/place/?q=place_id:ChIJz7NayCBOIZURYarDiycATJs" target="_blank" rel="noopener">Abrir no mapa</a></div>
+ </div>
+ <div class="store" data-reveal>
+  <h3>Recanto Mar Grosso</h3>
+  <p class="ad">No bairro da praia, perfeita para quem está de férias. Veja novidades em <a href="https://instagram.com/recantomargrosso" target="_blank" rel="noopener">@recantomargrosso</a>.</p>
+  <p class="ad">Atendimento e vendas pelo WhatsApp (48) 99931-0004.</p>
+  <div class="btns"><a class="btn b-ink" href="https://wa.me/5548999310004?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Recanto%20e%20queria%20tirar%20uma%20d%C3%BAvida."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Chamar no WhatsApp</a></div>
+  <div class="status" data-status></div>
+ </div>
+</div></section>
+<footer><div class="wrap"><b>RECANTO.</b><span>Lojas Recanto, Laguna, SC. <a href="https://instagram.com/lojasrecanto" target="_blank" rel="noopener">@lojasrecanto</a></span></div></footer>
+<div class="sticky"><a class="btn b-ink" href="https://wa.me/5548999310004?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Recanto%20e%20queria%20tirar%20uma%20d%C3%BAvida."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Falar com uma vendedora</a></div>
+<script>
+(function(){
+var H=[[], [["08:30", "18:00"]], [["08:30", "18:00"]], [["08:30", "18:00"]], [["08:30", "18:00"]], [["08:30", "18:00"]], [["08:30", "12:30"]]];
+function m(s){var p=s.split(':');return +p[0]*60+ +p[1]}
+function f(s){var p=s.split(':');return p[1]=='00'?(+p[0])+'h':(+p[0])+'h'+p[1]}
+var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+var d=now.getDay(),t=now.getHours()*60+now.getMinutes(),msg='',open=false;
+(H[d]||[]).forEach(function(r){if(t>=m(r[0])&&t<m(r[1])){open=true;msg='Aberto agora, fecha às '+f(r[1])}});
+if(!open){
+  var today=(H[d]||[]).filter(function(r){return m(r[0])>t})[0];
+  if(today){msg='Fechado agora, abre hoje às '+f(today[0])}
+  else{for(var i=1;i<8;i++){var dd=(d+i)%7;if((H[dd]||[]).length){var nm=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][dd];msg='Fechado agora, abre '+(i==1?'amanhã':nm)+' às '+f(H[dd][0][0]);break}}}
+}
+document.querySelectorAll('[data-status]').forEach(function(e){e.textContent=msg;e.classList.toggle('is-open',open)});
+document.querySelectorAll('[data-day="'+d+'"]').forEach(function(e){e.classList.add('today')});
+})();
+</script><script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(function(e){e.classList.add('pre');io.observe(e)});})();
+</script>
+</body></html>

@@ -1,0 +1,215 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doca 3 Gastrobar | Mercado Público de Laguna</title>
+<meta name="description" content="Gastronomia refinada, bons drinks e amizades sinceras. Frutos do mar, tábuas e coquetéis no Mercado Público de Laguna, de frente para a lagoa.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1b2156;--ink:#10143a;--brass:#c9a55c;--brass2:#e6cf9a;--paper:#f3efe7;--line:rgba(201,165,92,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--ink);color:#e9e6dd;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+nav{position:absolute;inset:auto 0 auto 0;z-index:20;padding:22px 0}
+nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--brass2)}
+.brand svg{width:34px;height:34px}
+.brand b{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;letter-spacing:.02em;color:#fff}
+.brand small{display:block;font-size:11px;letter-spacing:.18em;color:var(--brass2);margin-top:-4px}
+nav ul{display:flex;gap:30px;list-style:none;font-size:14px}
+nav ul a{text-decoration:none;opacity:.85}
+nav ul a:hover{opacity:1;color:var(--brass2)}
+.hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.06);animation:drift 14s ease-out forwards}
+@keyframes drift{to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,20,58,.94) 0%,rgba(16,20,58,.72) 42%,rgba(16,20,58,.15) 75%),linear-gradient(0deg,rgba(16,20,58,.9),transparent 45%)}
+.hero .wrap{position:relative;z-index:2;padding:160px 0 88px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(46px,7.4vw,104px);line-height:.95;letter-spacing:-.01em;color:#fff;max-width:11ch}
+.hero h1 em{color:var(--brass2)}
+.hero p.lead{max-width:44ch;margin:26px 0 34px;font-size:clamp(16px,1.5vw,19px);color:#d9d6cc}
+.btns{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:2px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,background .2s}
+.btn-gold{background:var(--brass);color:var(--ink)}
+.btn-gold:hover{background:var(--brass2);transform:translateY(-2px)}
+.btn-line{border:1px solid rgba(255,255,255,.4);color:#fff}
+.btn-line:hover{border-color:var(--brass2);color:var(--brass2)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:#cfcbbf;margin-top:26px}
+.status:before{content:"";width:8px;height:8px;border-radius:50%;background:#c25b4e}
+.status.is-open:before{background:#5fc28a;box-shadow:0 0 0 4px rgba(95,194,138,.18)}
+.proof{border-block:1px solid var(--line);background:var(--navy)}
+.proof .wrap{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.proof div{padding:26px 10px}
+.proof div+div{border-left:1px solid var(--line)}
+.proof b{display:block;font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;color:var(--brass2);line-height:1}
+.proof span{font-size:13px;color:#b9b6ad}
+section{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(40px,5vw,66px);line-height:1;color:#fff}
+h2 em{color:var(--brass2)}
+.head p{max-width:42ch;color:#bdb9ae}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px}
+.tabs button{font:600 14px Manrope,sans-serif;background:transparent;color:#cfcbbf;border:1px solid var(--line);padding:11px 20px;border-radius:40px;cursor:pointer;transition:.2s}
+.tabs button[aria-selected=true]{background:var(--brass);color:var(--ink);border-color:var(--brass)}
+.tabs button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--brass2);outline-offset:3px}
+.carta{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:start}
+.carta ul{list-style:none}
+.carta li{display:flex;justify-content:space-between;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.carta h4{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:27px;color:#fff;line-height:1.1}
+.carta li p{font-size:14.5px;color:#aeaa9f;margin-top:4px;max-width:52ch}
+.pr{font-weight:700;color:var(--brass2);white-space:nowrap;font-size:15px;padding-top:6px}
+.carta figure{position:sticky;top:30px}
+.carta figure img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.carta figcaption{font-size:13px;color:#9d998e;margin-top:12px}
+.more{margin-top:30px;display:inline-block;color:var(--brass2);font-weight:600;text-underline-offset:5px}
+.lagoa{background:var(--paper);color:#23243a}
+.lagoa .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.lagoa h2{color:var(--navy)}
+.lagoa h2 em{color:#a8823a}
+.lagoa p{margin-top:22px;color:#4b4c5c;max-width:46ch}
+.lagoa .pics{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lagoa .pics img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.lagoa .pics img:last-child{margin-top:60px}
+.lagoa .sig{margin-top:30px;color:var(--navy);display:flex;gap:14px;align-items:center;font-weight:600}
+.lagoa .sig svg{width:28px;height:28px;color:#a8823a}
+.visit .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:60px}
+.card{border:1px solid var(--line);padding:38px;background:linear-gradient(180deg,rgba(27,33,86,.6),rgba(27,33,86,.2))}
+.card h3{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:#fff;margin-bottom:16px}
+.hours{list-style:none}
+.hrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px;color:#c9c5ba}
+.hrow.today{color:var(--brass2);font-weight:700}
+.addr{font-size:17px;color:#e6e2d8;margin:6px 0 24px}
+.final{text-align:center;padding:120px 0;background:radial-gradient(ellipse at 50% 120%,rgba(201,165,92,.22),transparent 60%),var(--navy)}
+.final svg{width:46px;height:46px;color:var(--brass);margin:0 auto 22px}
+.final h2{max-width:16ch;margin:0 auto 30px}
+footer{padding:34px 0 110px;font-size:13px;color:#8d897f;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none}
+.sticky .btn{width:100%;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.pre{opacity:0;transform:translateY(24px)}
+.in{opacity:1;transform:none;transition:opacity .9s ease,transform .9s ease}
+@media (max-width:900px){
+ nav ul{display:none}
+ .carta,.lagoa .wrap,.visit .wrap{grid-template-columns:1fr}
+ .carta figure{position:static;order:-1}
+ .carta figure img{aspect-ratio:16/10}
+ section{padding:80px 0}
+ .sticky{display:block}
+ .proof b{font-size:30px}
+}
+@media (max-width:560px){
+ .wrap{width:calc(100% - 36px)}
+ .hero .wrap{padding:130px 0 60px}
+ .hero:after{background:linear-gradient(0deg,rgba(16,20,58,.96) 15%,rgba(16,20,58,.55) 60%,rgba(16,20,58,.35))}
+ .carta h4{font-size:23px}
+ .carta li{gap:14px}
+ .card{padding:26px}
+ .lagoa .pics img:last-child{margin-top:30px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="demo-bar" style="background:#0b0e2a;color:#e6cf9a;font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;position:relative;z-index:60">Prévia de demonstração criada por Pietro Mathei para o Doca 3 Gastrobar. Não é o site oficial.</div>
+<header class="hero">
+ <img src="https://images.unsplash.com/photo-1721407435583-8d0ec0c18cc4?auto=format&fit=crop&w=2000&q=80" alt="Drink gelado sobre o parapeito, com a água ao fundo" fetchpriority="high">
+ <nav><div class="wrap">
+  <a class="brand" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="32" cy="10" r="5"/><path d="M32 15v40M20 24h24M10 38c2 10 11 17 22 17s20-7 22-17M10 38l-4 4M10 38l5 2M54 38l4 4M54 38l-5 2"/></g></svg><span><b>Doca 3</b><small>Gastrobar</small></span></a>
+  <ul><li><a href="#carta">Cardápio</a></li><li><a href="#lagoa">O lugar</a></li><li><a href="#visita">Horários</a></li></ul>
+ </div></nav>
+ <div class="wrap">
+  <h1>Gastronomia refinada, bons drinks e <em>amizades sinceras.</em></h1>
+  <p class="lead">Frutos do mar, tábuas para dividir e coquetéis autorais no Mercado Público de Laguna, com a lagoa inteira na janela.</p>
+  <div class="btns">
+   <a class="btn btn-gold" href="https://wa.me/5548999651823?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Doca%203%20e%20gostaria%20de%20reservar%20uma%20mesa."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Reservar uma mesa</a>
+   <a class="btn btn-line" href="#carta">Ver a carta</a>
+  </div>
+  <div class="status" data-status></div>
+ </div>
+</header>
+
+<div class="proof"><div class="wrap">
+ <div><b>4,6</b><span>no Google, 931 avaliações</span></div>
+ <div><b>18 mil</b><span>pessoas acompanham no Instagram</span></div>
+ <div><b>Box 3</b><span>no Mercado Público, Centro</span></div>
+</div></div>
+
+<section id="carta"><div class="wrap">
+ <div class="head" data-reveal>
+  <h2>A carta <em>de bordo</em></h2>
+  <p>Cada prato tem nome de quem vive do mar. Uma seleção da casa; a carta completa, com vinhos e sobremesas, está no cardápio digital.</p>
+ </div>
+ <div class="carta">
+  <div data-reveal><div class="tabs" role="tablist"><button role="tab" aria-selected="true" aria-controls="m0" id="t0">Petiscos</button><button role="tab" aria-selected="false" aria-controls="m1" id="t1">Tábuas</button><button role="tab" aria-selected="false" aria-controls="m2" id="t2">Pratos</button><button role="tab" aria-selected="false" aria-controls="m3" id="t3">Drinks</button></div><ul role="tabpanel" id="m0" aria-labelledby="t0" ><li><div class="it"><h4>Ilha das Conchas</h4><p>Ostras gratinadas com creme de queijos, sobre sal grosso aromático (6 un.)</p></div><span class="pr">R$ 60</span></li><li><div class="it"><h4>Bola de Canhão</h4><p>Bolinhos de siri com molho especial (6 un.)</p></div><span class="pr">R$ 48</span></li><li><div class="it"><h4>Ancorados</h4><p>Camarões empanados na farinha panko, com limão e molho da casa</p></div><span class="pr">R$ 96</span></li><li><div class="it"><h4>Escotilhas</h4><p>Camarão, lula e polvo salteados no azeite com tomate cereja e torrada de ervas</p></div><span class="pr">R$ 160</span></li><li><div class="it"><h4>Pesca no Deck</h4><p>Iscas de peixe crocantes na panko</p></div><span class="pr">R$ 65</span></li><li><div class="it"><h4>Siriguejo</h4><p>Casquinha de siri gratinada servida na própria casca</p></div><span class="pr">R$ 22</span></li></ul><ul role="tabpanel" id="m1" aria-labelledby="t1" hidden><li><div class="it"><h4>Balanço da Maré</h4><p>Camarões e iscas de peixe crocantes, casquinhas de siri e batata frita</p></div><span class="pr">R$ 148</span></li><li><div class="it"><h4>Pôr do Sol</h4><p>Bife de chorizo, linguiça especial, coalho grelhado e batata canoa com carne seca</p></div><span class="pr">R$ 199</span></li><li><div class="it"><h4>Lua Cheia</h4><p>Contra filé, frango, calabresa acebolada, fritas e pão de alho com parmesão</p></div><span class="pr">R$ 106</span></li><li><div class="it"><h4>Arco-Íris</h4><p>Três queijos, salame italiano, palmito, azeitonas e amêndoas apimentadas</p></div><span class="pr">R$ 85</span></li></ul><ul role="tabpanel" id="m2" aria-labelledby="t2" hidden><li><div class="it"><h4>Linguado na Manteiga</h4><p>Grelhado e regado na manteiga com camarões e tomate cereja, arroz, pirão e farofa</p></div><span class="pr">R$ 215</span></li><li><div class="it"><h4>Côngrio Rosa ao Molho de Camarão</h4><p>Filé grelhado, arroz branco, pirão de peixe e farofa</p></div><span class="pr">R$ 245</span></li><li><div class="it"><h4>Mar e Montanha</h4><p>Camarões salteados com mousseline de mandioquinha, palmito e brócolis</p></div><span class="pr">R$ 180</span></li><li><div class="it"><h4>Salmão com Mousseline</h4><p>Filé grelhado com mousseline de batata baroa e legumes</p></div><span class="pr">R$ 225</span></li></ul><ul role="tabpanel" id="m3" aria-labelledby="t3" hidden><li><div class="it"><h4>Doca 43</h4><p>Gin Tanqueray, licor 43, limão siciliano, espuma cítrica e anis</p></div><span class="pr">R$ 47</span></li><li><div class="it"><h4>Moscow Mule</h4><p>Vodka, xarope demerara, gengibre, espuma cítrica e limão tahiti</p></div><span class="pr">R$ 32</span></li><li><div class="it"><h4>Negroni</h4><p>Gin Tanqueray, vermute rosso e campari</p></div><span class="pr">R$ 32</span></li><li><div class="it"><h4>Gin Tônica</h4><p>Gin, tônica tradicional e especiarias</p></div><span class="pr">consulte</span></li></ul><a class="more" href="https://doca-3-gastrobar.cluvi.com.br/" target="_blank" rel="noopener">Abrir o cardápio completo</a></div>
+  <figure data-reveal><img src="https://images.unsplash.com/photo-1604096778527-01b3ff6cdf2d?auto=format&fit=crop&w=1000&q=80" alt="Porção de frutos do mar empanados com limão" loading="lazy"><figcaption>Ancorados: camarão na panko, limão e molho da casa.</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="lagoa" id="lagoa"><div class="wrap">
+ <div data-reveal>
+  <h2>O fim de tarde mais <em>disputado</em> do Centro</h2>
+  <p>O salão envidraçado do Mercado Público fica de frente para a Lagoa do Imaruí. Quando o sol começa a baixar, as mesas da beira d'água são as primeiras a encher. Chegue cedo ou reserve pelo WhatsApp.</p>
+  <p>De quarta a segunda, das 11h às 23h30. Para almoço executivo, happy hour ou aquele jantar que vira conversa até tarde.</p>
+  <div class="sig"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="32" cy="10" r="5"/><path d="M32 15v40M20 24h24M10 38c2 10 11 17 22 17s20-7 22-17M10 38l-4 4M10 38l5 2M54 38l4 4M54 38l-5 2"/></g></svg> Fechado às terças-feiras</div>
+ </div>
+ <div class="pics" data-reveal>
+  <img src="https://images.unsplash.com/photo-1647776110567-617fcdf79b12?auto=format&fit=crop&w=900&q=80" alt="Coquetel servido no balcão do bar" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1634324534668-373566c57a0b?auto=format&fit=crop&w=900&q=80" alt="Camarões servidos em prato azul" loading="lazy">
+ </div>
+</div></section>
+
+<section class="visit" id="visita"><div class="wrap">
+ <div class="card" data-reveal>
+  <h3>Como chegar</h3>
+  <p class="addr">Mercado Público de Laguna, Box 03<br>Av. Eng. Colombo Machado Sálles, Centro</p>
+  <div class="btns"><a class="btn btn-gold" href="https://www.google.com/maps/place/?q=place_id:ChIJR41UkbVTIZURHJN1uObr5IA" target="_blank" rel="noopener">Abrir no mapa</a><a class="btn btn-line" href="https://wa.me/5548999651823?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Doca%203%20e%20tenho%20uma%20d%C3%BAvida."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> (48) 99965-1823</a></div>
+  <div class="status" data-status></div>
+ </div>
+ <div class="card" data-reveal>
+  <h3>Horários</h3>
+  <ul class="hours"><li class="hrow" data-day="1"><span>Segunda</span><span>11h às 23h30</span></li>
+<li class="hrow" data-day="2"><span>Terça</span><span>Fechado</span></li>
+<li class="hrow" data-day="3"><span>Quarta</span><span>11h às 23h30</span></li>
+<li class="hrow" data-day="4"><span>Quinta</span><span>11h às 23h30</span></li>
+<li class="hrow" data-day="5"><span>Sexta</span><span>11h às 23h30</span></li>
+<li class="hrow" data-day="6"><span>Sábado</span><span>11h às 23h30</span></li>
+<li class="hrow" data-day="0"><span>Domingo</span><span>11h às 23h30</span></li></ul>
+ </div>
+</div></section>
+
+<section class="final"><div class="wrap" data-reveal>
+ <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="32" cy="10" r="5"/><path d="M32 15v40M20 24h24M10 38c2 10 11 17 22 17s20-7 22-17M10 38l-4 4M10 38l5 2M54 38l4 4M54 38l-5 2"/></g></svg>
+ <h2>Sua mesa com vista para a <em>lagoa</em> está esperando.</h2>
+ <a class="btn btn-gold" href="https://wa.me/5548999651823?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Doca%203%20e%20gostaria%20de%20reservar%20uma%20mesa."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Reservar pelo WhatsApp</a>
+</div></section>
+
+<footer><div class="wrap"><span>Doca 3 Gastrobar, Mercado Público de Laguna, SC</span><a href="https://instagram.com/doca3gastrobar" target="_blank" rel="noopener">@doca3gastrobar</a></div></footer>
+<div class="sticky"><a class="btn btn-gold" href="https://wa.me/5548999651823?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Doca%203%20e%20gostaria%20de%20reservar%20uma%20mesa."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Reservar uma mesa</a></div>
+<script>
+document.querySelectorAll('[role=tab]').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('[role=tab]').forEach(function(x){x.setAttribute('aria-selected','false')});
+ document.querySelectorAll('[role=tabpanel]').forEach(function(p){p.hidden=true});
+ b.setAttribute('aria-selected','true');document.getElementById(b.getAttribute('aria-controls')).hidden=false;})});
+</script>
+<script>
+(function(){
+var H=[[["11:00", "23:30"]], [["11:00", "23:30"]], [], [["11:00", "23:30"]], [["11:00", "23:30"]], [["11:00", "23:30"]], [["11:00", "23:30"]]];
+function m(s){var p=s.split(':');return +p[0]*60+ +p[1]}
+function f(s){var p=s.split(':');return p[1]=='00'?(+p[0])+'h':(+p[0])+'h'+p[1]}
+var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+var d=now.getDay(),t=now.getHours()*60+now.getMinutes(),msg='',open=false;
+(H[d]||[]).forEach(function(r){if(t>=m(r[0])&&t<m(r[1])){open=true;msg='Aberto agora, fecha às '+f(r[1])}});
+if(!open){
+  var today=(H[d]||[]).filter(function(r){return m(r[0])>t})[0];
+  if(today){msg='Fechado agora, abre hoje às '+f(today[0])}
+  else{for(var i=1;i<8;i++){var dd=(d+i)%7;if((H[dd]||[]).length){var nm=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][dd];msg='Fechado agora, abre '+(i==1?'amanhã':nm)+' às '+f(H[dd][0][0]);break}}}
+}
+document.querySelectorAll('[data-status]').forEach(function(e){e.textContent=msg;e.classList.toggle('is-open',open)});
+document.querySelectorAll('[data-day="'+d+'"]').forEach(function(e){e.classList.add('today')});
+})();
+</script><script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(function(e){e.classList.add('pre');io.observe(e)});})();
+</script>
+</body></html>

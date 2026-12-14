@@ -1,0 +1,166 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restaurante Sacadas | Frutos do mar no Farol de Santa Marta</title>
+<meta name="description" content="Restaurante especializado em frutos do mar no Farol de Santa Marta, Laguna. Peixes frescos, camarão e vista para o mar.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1f4a38;--green2:#2d6a50;--mist:#eef3ee;--sea:#cfe0db;--coral:#e0794f;--ink:#17231d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',system-ui,sans-serif;background:var(--mist);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.serif{font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{font-family:'DM Serif Display';font-size:30px;color:var(--green);text-decoration:none}
+nav ul{display:flex;gap:30px;list-style:none;font-weight:500;font-size:15px}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--green2)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none;transition:.2s}
+.btn-g{background:var(--green);color:#fff}.btn-g:hover{background:var(--green2);transform:translateY(-2px)}
+.btn-o{border:1.5px solid var(--green);color:var(--green)}.btn-o:hover{background:var(--green);color:#fff}
+a:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:30px 0 90px}
+h1{font-family:'DM Serif Display';font-weight:400;font-size:clamp(50px,6.6vw,92px);line-height:.98;color:var(--green);letter-spacing:-.01em}
+h1 em{color:var(--coral)}
+.hero p{font-size:19px;max-width:38ch;margin:26px 0 32px;color:#3f4f47}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.status{display:flex;align-items:center;gap:9px;margin-top:24px;font-size:14px;color:#4c5c54}
+.status:before{content:"";width:9px;height:9px;border-radius:50%;background:#b75b45}
+.status.is-open:before{background:#2b9a63;box-shadow:0 0 0 4px rgba(43,154,99,.18)}
+.arch{position:relative}
+.arch img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 18px 18px}
+.arch .seal{position:absolute;width:150px;left:-50px;bottom:40px;animation:rot 40s linear infinite;filter:drop-shadow(0 10px 20px rgba(0,0,0,.18))}
+@keyframes rot{to{transform:rotate(360deg)}}
+.wave{display:block;width:100%;height:60px;color:var(--green)}
+.dark{background:var(--green);color:var(--mist)}
+section{padding:110px 0}
+h2{font-family:'DM Serif Display';font-weight:400;font-size:clamp(40px,5vw,68px);line-height:1}
+h2 em{color:var(--coral)}
+.dark h2{color:#fff}
+.dish{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+.dish img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:18px}
+.dish p{font-size:18px;margin-top:22px;color:#d3e3da;max-width:44ch}
+.list{list-style:none;margin-top:34px;display:grid;gap:2px}
+.list li{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(238,243,238,.18)}
+.list b{font-family:'DM Serif Display';font-weight:400;font-size:24px;color:#fff;min-width:0}
+.list span{font-size:14.5px;color:#b9cdc2}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:54px}
+.trio article{background:#fff;border-radius:18px;padding:34px;border:1px solid #dbe5df}
+.trio .big{font-family:'DM Serif Display';font-size:54px;color:var(--green);line-height:1}
+.trio h3{font-family:'DM Serif Display';font-weight:400;font-size:26px;color:var(--green);margin:4px 0 10px}
+.trio p{color:#4c5c54;font-size:15.5px}
+.gal{display:grid;grid-template-columns:2fr 1fr;gap:22px;margin-top:60px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:18px;aspect-ratio:16/10}
+.gal img:last-child{aspect-ratio:auto}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.box{background:#fff;border-radius:18px;padding:40px;border:1px solid #dbe5df}
+.box h3{font-family:'DM Serif Display';font-weight:400;font-size:34px;color:var(--green);margin-bottom:14px}
+.hours{list-style:none}
+.hrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e5ece7;font-size:15.5px}
+.hrow.today{color:var(--coral);font-weight:600}
+.box .note{font-size:14px;color:#6a7a72;margin-top:16px}
+.box p.addr{font-size:18px;margin-bottom:24px}
+footer{padding:40px 0 110px;font-size:14px;color:#5d6d65;border-top:1px solid #d4dfd8}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none}
+.sticky a{width:100%;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pre{opacity:0;transform:translateY(22px)}.in{opacity:1;transform:none;transition:.9s ease}
+@media (max-width:940px){
+ .hero .wrap,.dish,.visit .wrap,.trio{grid-template-columns:1fr}
+ .arch{max-width:460px;margin:20px auto 0}
+ .arch .seal{left:-14px;width:120px}
+ nav ul{display:none}
+ .sticky{display:block}
+ section{padding:80px 0}
+ .gal{grid-template-columns:1fr}
+ .gal img:last-child{aspect-ratio:16/10}
+}
+@media (max-width:560px){.wrap{width:calc(100% - 36px)}.box,.trio article{padding:26px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="demo-bar" style="background:#17231d;color:#eef3ee;font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;position:relative;z-index:60">Prévia de demonstração criada por Pietro Mathei para o Restaurante Sacadas. Não é o site oficial.</div>
+<nav><div class="wrap"><a class="logo" href="#">Sacadas</a>
+ <ul><li><a href="#pratos">Pratos</a></li><li><a href="#casa">A casa</a></li><li><a href="#visita">Horários</a></li></ul>
+ <a class="btn btn-g" href="https://wa.me/5548996798017?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Sacadas%20e%20gostaria%20de%20reservar%20uma%20mesa."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Reservar</a></div></nav>
+<header class="hero"><div class="wrap">
+ <div>
+  <h1>O mar ao lado, <em>o peixe</em> no prato.</h1>
+  <p>Restaurante especializado em frutos do mar no Farol de Santa Marta. Peixe fresco, camarão de verdade e porções para a mesa inteira.</p>
+  <div class="btns"><a class="btn btn-g" href="https://wa.me/5548996798017?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Sacadas%20e%20gostaria%20de%20reservar%20uma%20mesa."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Reservar pelo WhatsApp</a><a class="btn btn-o" href="#pratos">Conhecer os pratos</a></div>
+  <div class="status" data-status></div>
+ </div>
+ <div class="arch"><img src="https://images.unsplash.com/photo-1600175074394-f2f4c500f7ea?auto=format&fit=crop&w=1100&q=80" alt="Peixe inteiro grelhado servido com limão" fetchpriority="high"><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+<circle cx="100" cy="100" r="98" fill="#1f4a38"/><text font-family="Work Sans" font-size="15" font-weight="600" letter-spacing="5" fill="#eef3ee"><textPath href="#c">FRUTOS DO MAR ✦ FAROL DE SANTA MARTA ✦ </textPath></text>
+<text x="100" y="108" text-anchor="middle" font-family="DM Serif Display" font-size="30" fill="#fff">Sacadas</text></svg></div>
+</div></header>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 34c120-20 240-20 360 0s240 20 360 0 240-20 360 0 240 20 360 0v26H0z"/></svg>
+<section class="dark" id="pratos" style="padding-top:70px"><div class="wrap dish">
+ <img src="https://images.unsplash.com/photo-1768322264423-4b0adf0cf31b?auto=format&fit=crop&w=1100&q=80" alt="Mesa com peixe grelhado, polvo e acompanhamentos" loading="lazy" data-reveal>
+ <div data-reveal>
+  <h2>Do mar <em>para o prato</em></h2>
+  <p>A cozinha trabalha com o que o mar oferece. Os clientes que voltam costumam pedir o mesmo: o peixe grelhado ao molho de maracujá, com aquela batata frita sequinha ao lado.</p>
+  <ul class="list">
+   <li><b>Peixe grelhado ao maracujá</b><span>o mais pedido da casa</span></li>
+   <li><b>Camarão</b><span>em pratos e porções para a mesa</span></li>
+   <li><b>Porções de frutos do mar</b><span>para dividir em família</span></li>
+   <li><b>Drinks e caipirinhas</b><span>para acompanhar a vista</span></li>
+  </ul>
+ </div>
+</div></section>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path fill="currentColor" d="M0 34c120-20 240-20 360 0s240 20 360 0 240-20 360 0 240 20 360 0v26H0z"/></svg>
+
+<section id="casa"><div class="wrap">
+ <div data-reveal><h2>Uma parada obrigatória <em>no Farol</em></h2></div>
+ <div class="trio">
+  <article data-reveal><div class="big">4,5</div><h3>no Google</h3><p>Mais de 470 avaliações de quem passou pelo Farol e sentou para almoçar.</p></article>
+  <article data-reveal><div class="big">6,6 mil</div><h3>no Instagram</h3><p>Pratos, drinks e a vista do restaurante, para quem quer ver antes de vir.</p></article>
+  <article data-reveal><div class="big">Vista</div><h3>de verdade</h3><p>Mesas de frente para o mar, num dos cantos mais bonitos do litoral de Santa Catarina.</p></article>
+ </div>
+ <div class="gal" data-reveal><img src="https://images.unsplash.com/photo-1665401015549-712c0dc5ef85?auto=format&fit=crop&w=1300&q=80" alt="Peixe grelhado com rodelas de limão" loading="lazy"><img src="https://images.unsplash.com/photo-1578069744397-2f3942a02a7b?auto=format&fit=crop&w=800&q=80" alt="Camarões grelhados" loading="lazy"></div>
+</div></section>
+
+<section class="visit" id="visita" style="padding-top:0"><div class="wrap">
+ <div class="box" data-reveal>
+  <h3>Horários</h3>
+  <ul class="hours"><li class="hrow" data-day="1"><span>Segunda</span><span>11h às 22h</span></li>
+<li class="hrow" data-day="2"><span>Terça</span><span>Fechado</span></li>
+<li class="hrow" data-day="3"><span>Quarta</span><span>11h às 16h</span></li>
+<li class="hrow" data-day="4"><span>Quinta</span><span>11h às 16h</span></li>
+<li class="hrow" data-day="5"><span>Sexta</span><span>11h às 22h30</span></li>
+<li class="hrow" data-day="6"><span>Sábado</span><span>11h às 22h30</span></li>
+<li class="hrow" data-day="0"><span>Domingo</span><span>11h às 18h</span></li></ul>
+  <p class="note">Na alta temporada os horários podem se estender. Confirme pelo WhatsApp antes de ir.</p>
+ </div>
+ <div class="box" data-reveal>
+  <h3>Como chegar</h3>
+  <p class="addr">Estrada Geral do Farol, Farol de Santa Marta, Laguna, SC</p>
+  <div class="btns"><a class="btn btn-g" href="https://wa.me/5548996798017?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Sacadas%20e%20gostaria%20de%20reservar%20uma%20mesa."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> (48) 99679-8017</a><a class="btn btn-o" href="https://www.google.com/maps/place/?q=place_id:ChIJMZgKEvL9I5URTvyTnrI4Nr4" target="_blank" rel="noopener">Abrir no mapa</a></div>
+  <div class="status" data-status></div>
+  <p class="note"><a href="https://www.tripadvisor.com.br/Restaurant_Review-g303585-d5364312-Reviews-Sacadas_Restaurante-Laguna_State_of_Santa_Catarina.html" target="_blank" rel="noopener">Ver avaliações no Tripadvisor</a></p>
+ </div>
+</div></section>
+<footer><div class="wrap"><span>Restaurante Sacadas, Farol de Santa Marta, Laguna, SC</span><a href="https://instagram.com/restaurantesacadas" target="_blank" rel="noopener">@restaurantesacadas</a></div></footer>
+<div class="sticky"><a class="btn btn-g" href="https://wa.me/5548996798017?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Sacadas%20e%20gostaria%20de%20reservar%20uma%20mesa."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Reservar mesa</a></div>
+<script>
+(function(){
+var H=[[["11:00", "18:00"]], [["11:00", "22:00"]], [], [["11:00", "16:00"]], [["11:00", "16:00"]], [["11:00", "22:30"]], [["11:00", "22:30"]]];
+function m(s){var p=s.split(':');return +p[0]*60+ +p[1]}
+function f(s){var p=s.split(':');return p[1]=='00'?(+p[0])+'h':(+p[0])+'h'+p[1]}
+var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+var d=now.getDay(),t=now.getHours()*60+now.getMinutes(),msg='',open=false;
+(H[d]||[]).forEach(function(r){if(t>=m(r[0])&&t<m(r[1])){open=true;msg='Aberto agora, fecha às '+f(r[1])}});
+if(!open){
+  var today=(H[d]||[]).filter(function(r){return m(r[0])>t})[0];
+  if(today){msg='Fechado agora, abre hoje às '+f(today[0])}
+  else{for(var i=1;i<8;i++){var dd=(d+i)%7;if((H[dd]||[]).length){var nm=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][dd];msg='Fechado agora, abre '+(i==1?'amanhã':nm)+' às '+f(H[dd][0][0]);break}}}
+}
+document.querySelectorAll('[data-status]').forEach(function(e){e.textContent=msg;e.classList.toggle('is-open',open)});
+document.querySelectorAll('[data-day="'+d+'"]').forEach(function(e){e.classList.add('today')});
+})();
+</script><script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(function(e){e.classList.add('pre');io.observe(e)});})();
+</script>
+</body></html>
