@@ -26,7 +26,7 @@ nav ul a:hover{opacity:1;color:var(--brass2)}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.06);animation:drift 14s ease-out forwards}
 @keyframes drift{to{transform:scale(1)}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,20,58,.94) 0%,rgba(16,20,58,.72) 42%,rgba(16,20,58,.15) 75%),linear-gradient(0deg,rgba(16,20,58,.9),transparent 45%)}
-.hero .wrap{position:relative;z-index:2;padding:160px 0 88px}
+.hero>.wrap{position:relative;z-index:2;padding:160px 0 88px}
 .hero h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(46px,7.4vw,104px);line-height:.95;letter-spacing:-.01em;color:#fff;max-width:11ch}
 .hero h1 em{color:var(--brass2)}
 .hero p.lead{max-width:44ch;margin:26px 0 34px;font-size:clamp(16px,1.5vw,19px);color:#d9d6cc}
@@ -101,7 +101,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 }
 @media (max-width:560px){
  .wrap{width:calc(100% - 36px)}
- .hero .wrap{padding:130px 0 60px}
+ .hero>.wrap{padding:120px 0 60px}
  .hero:after{background:linear-gradient(0deg,rgba(16,20,58,.96) 15%,rgba(16,20,58,.55) 60%,rgba(16,20,58,.35))}
  .carta h4{font-size:23px}
  .carta li{gap:14px}
