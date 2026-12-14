@@ -1,0 +1,163 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Destak Lanches | Mar Grosso, Laguna, desde 1987</title>
+<meta name="description" content="O melhor lugar para matar a sua fome desde 1987. Lanches, porções, drinks e música ao vivo na avenida da praia do Mar Grosso, em Laguna.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#8e1426;--wine2:#b31b31;--ink:#120a0b;--ink2:#1d1112;--cream:#f4ece0;--neon:#ff4f7b;--amber:#ffb547}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Barlow,system-ui,sans-serif;background:var(--ink);color:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.anton{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.badge{display:inline-flex;align-items:center;justify-content:center;flex-direction:column;width:74px;height:74px;border-radius:50%;background:var(--wine);border:2px solid #e9c9b4;text-decoration:none;box-shadow:0 0 0 4px var(--wine)}
+.badge b{font-family:Anton;font-size:19px;letter-spacing:.04em;line-height:1}
+.badge small{font-size:9px;letter-spacing:.2em;color:#f2d6c4}
+nav ul{display:flex;gap:30px;list-style:none;font-weight:600;font-size:15px}
+nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{opacity:1;color:var(--amber)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:4px;font-weight:700;font-size:15.5px;text-decoration:none;transition:.2s}
+.b-red{background:var(--wine2);color:#fff}.b-red:hover{background:#d0223b;transform:translateY(-2px)}
+.b-line{border:1.5px solid rgba(244,236,224,.45)}.b-line:hover{border-color:var(--amber);color:var(--amber)}
+a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.hero{position:relative;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:30px 0 80px}
+.since{font-family:Anton;font-size:clamp(84px,13vw,190px);line-height:.85;color:transparent;-webkit-text-stroke:2px rgba(244,236,224,.28);letter-spacing:.01em}
+h1{font-family:Anton;font-weight:400;font-size:clamp(48px,6.6vw,96px);line-height:.95;text-transform:uppercase;margin-top:-.32em;position:relative}
+h1 span{color:var(--wine2)}
+.hero p{font-size:19px;max-width:40ch;margin:22px 0 30px;color:#d9cfc1}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.status{display:flex;align-items:center;gap:9px;margin-top:22px;font-size:14px;color:#bfb3a5}
+.status:before{content:"";width:9px;height:9px;border-radius:50%;background:#c23c3c}
+.status.is-open:before{background:#4bd286;box-shadow:0 0 0 4px rgba(75,210,134,.2)}
+.plate{position:relative}
+.plate img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 12px 12px;filter:saturate(1.08)}
+.neon{position:absolute;left:-46px;bottom:56px;padding:16px 22px;border:2px solid var(--neon);border-radius:14px;background:rgba(18,10,11,.82);font-family:Anton;font-size:26px;line-height:1.05;color:#ffe2ea;text-shadow:0 0 6px var(--neon),0 0 18px var(--neon);box-shadow:0 0 18px rgba(255,79,123,.55),inset 0 0 14px rgba(255,79,123,.35);animation:flick 6s infinite}
+.neon small{display:block;font-family:Barlow;font-size:13px;font-weight:600;text-shadow:none;color:#ffc3d2;margin-top:4px}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}}
+.strip{background:var(--wine);overflow:hidden;white-space:nowrap;border-block:2px solid #e9c9b4}
+.strip div{display:inline-block;padding:14px 0;font-family:Anton;font-size:26px;letter-spacing:.04em;animation:run 28s linear infinite}
+.strip span{margin:0 22px}.strip i{font-style:normal;color:var(--amber)}
+@keyframes run{to{transform:translateX(-50%)}}
+section{padding:110px 0}
+h2{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:clamp(44px,5.6vw,78px);line-height:.95}
+h2 span{color:var(--wine2)}
+.lead{font-size:18px;color:#cfc4b6;max-width:46ch;margin-top:16px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.card{background:var(--ink2);border:1px solid rgba(233,201,180,.14);border-radius:14px;overflow:hidden;transition:.3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,181,71,.45)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card div{padding:24px}
+.card h3{font-family:Anton;font-weight:400;font-size:30px;text-transform:uppercase;letter-spacing:.02em}
+.card p{color:#bfb3a5;margin-top:6px}
+.card.solid{background:var(--wine);display:flex;flex-direction:column;justify-content:flex-end;min-height:100%}
+.card.solid p{color:#f5d9cf}
+.card.solid a{display:inline-block;margin-top:16px;font-weight:700;text-underline-offset:4px}
+.music{background:linear-gradient(180deg,var(--ink),#22080f)}
+.music .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.music img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:12px}
+.music .neonh{font-family:Anton;font-size:clamp(46px,6vw,82px);line-height:.95;text-transform:uppercase;color:#ffe2ea;text-shadow:0 0 8px var(--neon),0 0 26px var(--neon)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid rgba(233,201,180,.16)}
+.facts div{padding:34px 10px;text-align:center}
+.facts div+div{border-left:1px solid rgba(233,201,180,.16)}
+.facts b{display:block;font-family:Anton;font-size:52px;line-height:1;color:var(--amber)}
+.facts span{font-size:14px;color:#bfb3a5}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.box{background:var(--ink2);border:1px solid rgba(233,201,180,.14);border-radius:14px;padding:38px}
+.box h3{font-family:Anton;font-weight:400;font-size:36px;text-transform:uppercase;margin-bottom:14px}
+.hl{list-style:none}
+.hl li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed rgba(233,201,180,.2);font-size:16px}
+.box p{color:#cfc4b6;margin-bottom:22px;font-size:17px}
+footer{padding:36px 0 110px;font-size:14px;color:#9c8f81;border-top:1px solid rgba(233,201,180,.12)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none}
+.sticky a{width:100%;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.pre{opacity:0;transform:translateY(24px)}.in{opacity:1;transform:none;transition:.8s ease}
+@media (max-width:940px){
+ .hero .grid,.music .wrap,.visit .wrap,.menu{grid-template-columns:1fr}
+ .plate{max-width:440px;margin:10px auto 0}
+ .neon{left:-8px;bottom:30px;font-size:22px}
+ nav ul{display:none}
+ .sticky{display:block}
+ section{padding:80px 0}
+}
+@media (max-width:560px){.wrap{width:calc(100% - 36px)}.box{padding:26px}.facts b{font-size:38px}.since{-webkit-text-stroke:1.5px rgba(244,236,224,.28)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="demo-bar" style="background:#000;color:#f4ece0;font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;position:relative;z-index:60">Prévia de demonstração criada por Pietro Mathei para a Destak Lanches. Não é o site oficial.</div>
+<nav><div class="wrap"><a class="badge" href="#"><b>DESTAK</b><small>LANCHES</small></a>
+ <ul><li><a href="#cardapio">Cardápio</a></li><li><a href="#musica">Música ao vivo</a></li><li><a href="#visita">Horários</a></li></ul>
+ <a class="btn b-red" href="https://wa.me/5548998368834?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Destak%20e%20quero%20fazer%20um%20pedido."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Pedir</a></div></nav>
+<header class="hero"><div class="wrap grid">
+ <div>
+  <div class="since" aria-hidden="true">1987</div>
+  <h1>O melhor lugar para matar <span>a sua fome</span></h1>
+  <p>Lanches, porções, drinks e música ao vivo na avenida da praia do Mar Grosso. Para comer aqui, levar ou receber em casa.</p>
+  <div class="btns"><a class="btn b-red" href="https://wa.me/5548998368834?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Destak%20e%20quero%20fazer%20um%20pedido."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Pedir pelo WhatsApp</a><a class="btn b-line" href="#cardapio">Ver o cardápio</a></div>
+  <div class="status" data-status></div>
+ </div>
+ <div class="plate"><img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=1100&q=80" alt="Hambúrguer artesanal servido na tábua" fetchpriority="high"><div class="neon">Música<br>ao vivo<small>confira a agenda da semana</small></div></div>
+</div></header>
+<div class="strip" aria-hidden="true"><div><span>Lanches</span><i>✦</i><span>Porções</span><i>✦</i><span>Drinks</span><i>✦</i><span>Música ao vivo</span><i>✦</i><span>Tele-entrega</span><i>✦</i><span>Desde 1987</span><i>✦</i><span>Lanches</span><i>✦</i><span>Porções</span><i>✦</i><span>Drinks</span><i>✦</i><span>Música ao vivo</span><i>✦</i><span>Tele-entrega</span><i>✦</i><span>Desde 1987</span><i>✦</i></div></div>
+
+<section id="cardapio"><div class="wrap">
+ <div data-reveal><h2>Fome de <span>Destak</span></h2><p class="lead">Do lanche rápido depois da praia ao jantar com os amigos. O cardápio completo e os preços do dia estão no WhatsApp.</p></div>
+ <div class="menu">
+  <article class="card" data-reveal><img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=800&q=80" alt="Hambúrguer com batata frita" loading="lazy"><div><h3>Lanches</h3><p>Os clássicos que deram fama à casa, montados na hora.</p></div></article>
+  <article class="card" data-reveal><img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=800&q=80" alt="Porção de batata frita" loading="lazy"><div><h3>Porções</h3><p>Para dividir na mesa enquanto a banda toca.</p></div></article>
+  <article class="card solid" data-reveal><div><h3>Tele-entrega</h3><p>Está de férias no apartamento? A Destak leva até você no Mar Grosso.</p><a href="https://wa.me/5548998368834?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Destak%20e%20quero%20fazer%20um%20pedido.">Pedir agora pelo WhatsApp</a></div></article>
+ </div>
+</div></section>
+
+<section class="music" id="musica"><div class="wrap">
+ <div data-reveal>
+  <div class="neonh">A noite começa aqui</div>
+  <p class="lead">A Destak tem música ao vivo e agenda de shows, com drinks gelados e a mesa cheia. É o ponto de encontro da avenida desde 1987, para quem é de Laguna e para quem chega na temporada.</p>
+  <div class="btns" style="margin-top:28px"><a class="btn b-red" href="https://instagram.com/destaklanches_" target="_blank" rel="noopener">Ver a agenda no Instagram</a></div>
+ </div>
+ <img src="https://images.unsplash.com/photo-1621574277467-b3a8dce857f9?auto=format&fit=crop&w=1100&q=80" alt="Músico tocando violão" loading="lazy" data-reveal>
+</div></section>
+
+<div class="wrap"><div class="facts" data-reveal><div><b>1987</b><span>desde quando servimos Laguna</span></div><div><b>4,5</b><span>no Google, mais de 2.100 avaliações</span></div><div><b>10 mil</b><span>seguidores no Instagram</span></div></div></div>
+
+<section class="visit" id="visita"><div class="wrap">
+ <div class="box" data-reveal>
+  <h3>Horários</h3>
+  <ul class="hl"><li><span>Segunda a quinta</span><span>17h à 1h</span></li><li><span>Sexta e sábado</span><span>10h às 2h30</span></li><li><span>Domingo</span><span>10h à 1h</span></li></ul>
+  <div class="status" data-status></div>
+ </div>
+ <div class="box" data-reveal>
+  <h3>Onde estamos</h3>
+  <p>Av. Senador Gallotti, 26, Mar Grosso, Laguna. Na avenida da praia.</p>
+  <div class="btns"><a class="btn b-red" href="https://wa.me/5548998368834?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Destak%20e%20quero%20fazer%20um%20pedido."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> (48) 99836-8834</a><a class="btn b-line" href="https://www.google.com/maps/place/?q=place_id:ChIJu39t5ZlTIZURryG2sk9yVXI" target="_blank" rel="noopener">Abrir no mapa</a></div>
+  <p style="margin-top:20px;font-size:15px">Telefone fixo: <a href="tel:+554836470761">(48) 3647-0761</a></p>
+ </div>
+</div></section>
+<footer><div class="wrap"><span>Destak Lanches, Mar Grosso, Laguna, SC</span><a href="https://instagram.com/destaklanches_" target="_blank" rel="noopener">@destaklanches_</a></div></footer>
+<div class="sticky"><a class="btn b-red" href="https://wa.me/5548998368834?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Destak%20e%20quero%20fazer%20um%20pedido."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Pedir pelo WhatsApp</a></div>
+<script>
+(function(){
+var H=[[["10:00", "01:00"]], [["17:00", "01:00"]], [["17:00", "01:00"]], [["17:00", "01:00"]], [["17:00", "01:00"]], [["10:00", "02:30"]], [["10:00", "02:30"]]];
+function m(s){var p=s.split(':');return +p[0]*60+ +p[1]}
+function fx(s){return s=='00:00'?'à meia-noite':'às '+f(s)}
+function f(s){var p=s.split(':');if(s=='00:00')return 'meia-noite';return p[1]=='00'?(+p[0])+'h':(+p[0])+'h'+p[1]}
+var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+var d=now.getDay(),t=now.getHours()*60+now.getMinutes(),msg='',open=false;
+(H[d]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(t>=o&&(c>o?t<c:true)){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+(H[(d+6)%7]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(c<=o&&t<c){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+if(!open){
+  var today=(H[d]||[]).filter(function(r){return m(r[0])>t})[0];
+  if(today){msg='Fechado agora, abre hoje às '+f(today[0])}
+  else{for(var i=1;i<8;i++){var dd=(d+i)%7;if((H[dd]||[]).length){var nm=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][dd];msg='Fechado agora, abre '+(i==1?'amanhã':nm)+' às '+f(H[dd][0][0]);break}}}
+}
+document.querySelectorAll('[data-status]').forEach(function(e){e.textContent=msg;e.classList.toggle('is-open',open)});
+document.querySelectorAll('[data-day="'+d+'"]').forEach(function(e){e.classList.add('today')});
+})();
+</script><script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(function(e){e.classList.add('pre');io.observe(e)});})();
+</script>
+</body></html>

@@ -1,0 +1,168 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restaurante Caiçara | Buffet no Mar Grosso, Laguna</title>
+<meta name="description" content="Buffet livre ou por quilo e à la carte no Mar Grosso, em Laguna. Buffet executivo de segunda a sexta e buffet de frutos do mar aos sábados e domingos.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#12305e;--navy2:#0b2147;--sun:#f2c230;--sky:#e8eef7;--white:#fbfcfe;--ink:#14213a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Jost,system-ui,sans-serif;background:var(--white);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.serif{font-family:Gloock,Georgia,serif;font-weight:400}
+nav{background:var(--navy);color:#fff}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:38px;height:44px}
+.logo b{font-family:Gloock;font-weight:400;font-size:26px}
+.logo small{display:block;font-size:11px;letter-spacing:.14em;color:var(--sun);margin-top:-2px}
+nav ul{display:flex;gap:28px;list-style:none;font-weight:500;font-size:15px}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--sun)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;transition:.2s}
+.b-sun{background:var(--sun);color:var(--navy2)}.b-sun:hover{background:#ffd34d;transform:translateY(-2px)}
+.b-navy{background:var(--navy);color:#fff}.b-navy:hover{background:#1a3f7a;transform:translateY(-2px)}
+.b-line{border:1.5px solid rgba(255,255,255,.5);color:#fff}.b-line:hover{border-color:var(--sun);color:var(--sun)}
+a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:60px 0 110px}
+.hero .waves{position:absolute;left:0;right:0;bottom:-1px;height:70px;color:var(--white)}
+h1{font-family:Gloock;font-weight:400;font-size:clamp(46px,6vw,84px);line-height:1.02}
+h1 em{font-style:normal;color:var(--sun)}
+.hero p{font-size:19px;color:#c9d6ec;max-width:40ch;margin:22px 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.status{display:flex;align-items:center;gap:9px;margin-top:22px;font-size:14px;color:#b8c7e2}
+.status:before{content:"";width:9px;height:9px;border-radius:50%;background:#e2574c}
+.status.is-open:before{background:#4fd18b;box-shadow:0 0 0 4px rgba(79,209,139,.22)}
+.pic{position:relative}
+.pic img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:28px;border:6px solid var(--sun)}
+.pic .sun{position:absolute;right:-18px;top:-22px;width:120px;height:120px;border-radius:50%;background:var(--sun);color:var(--navy2);display:grid;place-items:center;text-align:center;font-family:Gloock;font-size:22px;line-height:1.05;transform:rotate(8deg)}
+section{padding:100px 0}
+h2{font-family:Gloock;font-weight:400;font-size:clamp(38px,4.8vw,64px);line-height:1.05;color:var(--navy)}
+h2 em{font-style:normal;color:#c79a10}
+.lead{font-size:18px;color:#3e4a63;max-width:48ch;margin-top:14px}
+.week{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:50px}
+.day{border-radius:24px;padding:40px;position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
+.day.a{background:var(--sky)}
+.day.b{background:var(--navy);color:#fff}
+.day img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.day > *{position:relative}
+.day .when{font-weight:600;font-size:15px;color:#c79a10}
+.day.b .when{color:var(--sun)}
+.day h3{font-family:Gloock;font-weight:400;font-size:40px;line-height:1.05;margin:6px 0 10px}
+.day p{font-size:16.5px;max-width:38ch}
+.day.a p{color:#3e4a63}
+.mode{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.mode span{border:1.5px solid var(--navy);border-radius:99px;padding:9px 18px;font-weight:600;color:var(--navy)}
+.ceia{background:linear-gradient(120deg,var(--navy2),var(--navy));color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.ceia h2{color:#fff}
+.ceia h2 em{color:var(--sun)}
+.ceia p{color:#c9d6ec;font-size:18px;margin-top:12px}
+.ceia .btns{justify-content:flex-end}
+.fam{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+.fam a{display:block;text-decoration:none;border:1.5px solid #d6dfee;border-radius:20px;padding:28px;transition:.25s}
+.fam a:hover{border-color:var(--navy);transform:translateY(-3px)}
+.fam b{font-family:Gloock;font-weight:400;font-size:26px;color:var(--navy);display:block}
+.fam span{color:#56627b;font-size:15px}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.box{background:var(--sky);border-radius:24px;padding:38px}
+.box h3{font-family:Gloock;font-weight:400;font-size:32px;color:var(--navy);margin-bottom:12px}
+.hours{list-style:none}
+.hrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #d3dcea;font-size:15.5px}
+.hrow.today{color:var(--navy);font-weight:700}
+.box p{font-size:17px;color:#3e4a63;margin-bottom:22px}
+footer{background:var(--navy2);color:#b8c7e2;padding:36px 0 110px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none}
+.sticky a{width:100%;justify-content:center;box-shadow:0 10px 30px rgba(11,33,71,.4)}
+.pre{opacity:0;transform:translateY(22px)}.in{opacity:1;transform:none;transition:.85s ease}
+@media (max-width:940px){
+ .hero .wrap,.week,.ceia,.fam,.visit .wrap{grid-template-columns:1fr}
+ .ceia .btns{justify-content:flex-start}
+ .pic{max-width:440px}
+ .pic .sun{right:-6px;width:100px;height:100px;font-size:18px}
+ nav ul{display:none}
+ .sticky{display:block}
+ section{padding:76px 0}
+}
+@media (max-width:560px){.wrap{width:calc(100% - 36px)}.day,.box{padding:26px}.ceia{padding:32px 24px}.day h3{font-size:32px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="demo-bar" style="background:#0b2147;color:#f2c230;font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;position:relative;z-index:60">Prévia de demonstração criada por Pietro Mathei para o Restaurante Caiçara. Não é o site oficial.</div>
+<nav><div class="wrap"><a class="logo" href="#"><svg viewBox="0 0 60 70" aria-hidden="true"><path d="M30 2 56 10v22c0 18-12 30-26 36C16 62 4 50 4 32V10z" fill="#12305e" stroke="#f2c230" stroke-width="3"/>
+<path d="M14 40c5-4 10-4 16 0s11 4 16 0M14 48c5-4 10-4 16 0s11 4 16 0" fill="none" stroke="#f2c230" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M18 33 30 16 42 33" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg><span><b>Caiçara</b><small>RESTAURANTE</small></span></a>
+ <ul><li><a href="#buffet">Buffet</a></li><li><a href="#natal">Ceia de Natal</a></li><li><a href="#visita">Horários</a></li></ul>
+ <a class="btn b-sun" href="https://wa.me/554896143440?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Cai%C3%A7ara%20e%20gostaria%20de%20reservar%20uma%20mesa."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Falar conosco</a></div></nav>
+<header class="hero"><div class="wrap">
+ <div>
+  <h1>Almoço de verdade, <em>na avenida da praia.</em></h1>
+  <p>Buffet livre ou por quilo e pratos à la carte no Mar Grosso. Durante a semana, buffet executivo. No fim de semana, buffet de frutos do mar.</p>
+  <div class="btns"><a class="btn b-sun" href="https://wa.me/554896143440?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Cai%C3%A7ara%20e%20gostaria%20de%20reservar%20uma%20mesa."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Reservar mesa</a><a class="btn b-line" href="#buffet">Ver o buffet</a></div>
+  <div class="status" data-status></div>
+ </div>
+ <div class="pic"><img src="https://images.unsplash.com/photo-1742171046278-343caa08ecb2?auto=format&fit=crop&w=1100&q=80" alt="Buffet de restaurante com pratos quentes" fetchpriority="high"><div class="sun">11h30<br>às 14h30</div></div>
+</div>
+<svg class="waves" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40c120-24 240-24 360 0s240 24 360 0 240-24 360 0 240 24 360 0v30H0z"/></svg>
+</header>
+
+<section id="buffet"><div class="wrap">
+ <div data-reveal><h2>Cada dia tem <em>seu buffet</em></h2><p class="lead">Sirva-se à vontade no buffet livre, pague pelo quilo ou escolha um prato à la carte. Do jeito que fizer mais sentido para o seu almoço.</p></div>
+ <div class="week">
+  <article class="day a" data-reveal><span class="when">Segunda a sexta</span><h3>Buffet executivo</h3><p>Almoço completo e caprichado, para quem trabalha na região ou está de férias e quer comer bem sem complicação.</p></article>
+  <article class="day b" data-reveal><img src="https://images.unsplash.com/photo-1557267725-c530b236f446?auto=format&fit=crop&w=1100&q=80" alt="" loading="lazy"><span class="when">Sábado e domingo</span><h3>Buffet de frutos do mar</h3><p>O almoço de fim de semana que Laguna espera, com frutos do mar no buffet.</p></article>
+ </div>
+ <div class="mode" data-reveal><span>Buffet livre</span><span>Buffet por quilo</span><span>À la carte</span></div>
+</div></section>
+
+<section id="natal" style="padding-top:0"><div class="wrap"><div class="ceia" data-reveal>
+ <div><h2>Ceia de <em>Natal</em> do Caiçara</h2><p>Neste fim de ano, a ceia pode sair da nossa cozinha. Fale com a gente pelo WhatsApp para saber o cardápio e garantir a sua.</p></div>
+ <div class="btns"><a class="btn b-sun" href="https://wa.me/554896143440?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20sobre%20a%20ceia%20de%20Natal%20do%20Cai%C3%A7ara."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Quero saber da ceia</a></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <div data-reveal><h2>Da mesma <em>família</em></h2><p class="lead">O Caiçara faz parte de um grupo de casas no Mar Grosso, cada uma com o seu jeito.</p></div>
+ <div class="fam">
+  <a href="https://instagram.com/caicarabycuica" target="_blank" rel="noopener" data-reveal><b>Restaurante Caiçara</b><span>Buffet e à la carte no almoço</span></a>
+  <a href="https://instagram.com/caicaracafe" target="_blank" rel="noopener" data-reveal><b>Caiçara Café</b><span>A cafeteria do grupo Caiçara</span></a>
+  <a href="https://instagram.com/superpizzalaguna" target="_blank" rel="noopener" data-reveal><b>Super Pizza Laguna</b><span>Pizzaria temática à noite</span></a>
+ </div>
+</div></section>
+
+<section class="visit" id="visita" style="padding-top:0"><div class="wrap">
+ <div class="box" data-reveal><h3>Horários do almoço</h3><ul class="hours"><li class="hrow" data-day="1"><span>Segunda</span><span>11h30 às 14h30</span></li>
+<li class="hrow" data-day="2"><span>Terça</span><span>11h30 às 14h30</span></li>
+<li class="hrow" data-day="3"><span>Quarta</span><span>11h30 às 14h30</span></li>
+<li class="hrow" data-day="4"><span>Quinta</span><span>11h30 às 14h30</span></li>
+<li class="hrow" data-day="5"><span>Sexta</span><span>11h30 às 14h30</span></li>
+<li class="hrow" data-day="6"><span>Sábado</span><span>11h30 às 15h</span></li>
+<li class="hrow" data-day="0"><span>Domingo</span><span>11h30 às 15h</span></li></ul></div>
+ <div class="box" data-reveal><h3>Av. Senador Gallotti, 712</h3><p>Mar Grosso, Laguna, SC. Na avenida da praia.</p><div class="btns"><a class="btn b-navy" href="https://wa.me/554896143440?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Cai%C3%A7ara%20e%20gostaria%20de%20reservar%20uma%20mesa."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> (48) 9614-3440</a><a class="btn b-navy" style="background:transparent;color:var(--navy);border:1.5px solid var(--navy)" href="https://www.google.com/maps/place/?q=place_id:ChIJJzwy16JTIZURR_guzv_SgeA" target="_blank" rel="noopener">Abrir no mapa</a></div><div class="status" data-status style="color:#56627b"></div></div>
+</div></section>
+<footer><div class="wrap"><span>Restaurante Caiçara, Mar Grosso, Laguna, SC</span><a href="https://instagram.com/caicarabycuica" target="_blank" rel="noopener">@caicarabycuica</a></div></footer>
+<div class="sticky"><a class="btn b-sun" href="https://wa.me/554896143440?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Cai%C3%A7ara%20e%20gostaria%20de%20reservar%20uma%20mesa."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Reservar mesa</a></div>
+<script>
+(function(){
+var H=[[["11:30", "15:00"]], [["11:30", "14:30"]], [["11:30", "14:30"]], [["11:30", "14:30"]], [["11:30", "14:30"]], [["11:30", "14:30"]], [["11:30", "15:00"]]];
+function m(s){var p=s.split(':');return +p[0]*60+ +p[1]}
+function fx(s){return s=='00:00'?'à meia-noite':'às '+f(s)}
+function f(s){var p=s.split(':');if(s=='00:00')return 'meia-noite';return p[1]=='00'?(+p[0])+'h':(+p[0])+'h'+p[1]}
+var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+var d=now.getDay(),t=now.getHours()*60+now.getMinutes(),msg='',open=false;
+(H[d]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(t>=o&&(c>o?t<c:true)){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+(H[(d+6)%7]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(c<=o&&t<c){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+if(!open){
+  var today=(H[d]||[]).filter(function(r){return m(r[0])>t})[0];
+  if(today){msg='Fechado agora, abre hoje às '+f(today[0])}
+  else{for(var i=1;i<8;i++){var dd=(d+i)%7;if((H[dd]||[]).length){var nm=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][dd];msg='Fechado agora, abre '+(i==1?'amanhã':nm)+' às '+f(H[dd][0][0]);break}}}
+}
+document.querySelectorAll('[data-status]').forEach(function(e){e.textContent=msg;e.classList.toggle('is-open',open)});
+document.querySelectorAll('[data-day="'+d+'"]').forEach(function(e){e.classList.add('today')});
+})();
+</script><script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(function(e){e.classList.add('pre');io.observe(e)});})();
+</script>
+</body></html>

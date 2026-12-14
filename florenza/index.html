@@ -1,0 +1,147 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restaurante Florenza | Buffet de frutos do mar em Laguna desde 2005</title>
+<meta name="description" content="Especializado em frutos do mar, com um dos buffets mais tradicionais de Laguna desde 2005. Almoço aos sábados, domingos e feriados no Mar Grosso.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--terra:#b4532f;--terra2:#94401f;--olive:#55613a;--linen:#f6efe4;--brown:#2b1d16;--sand:#eadfcd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',system-ui,sans-serif;background:var(--linen);color:var(--brown);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+.bod{font-family:'Bodoni Moda',Didot,serif}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid #dccfb9}
+.logo{text-decoration:none;font-family:'Bodoni Moda';font-size:30px;font-weight:700;letter-spacing:.02em;color:var(--terra)}
+.logo small{font-family:'Nunito Sans';font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--olive);display:block;margin-top:-4px}
+nav ul{display:flex;gap:30px;list-style:none;font-weight:600;font-size:15px}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--terra)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:99px;font-weight:700;font-size:15px;text-decoration:none;transition:.2s}
+.b-terra{background:var(--terra);color:#fff}.b-terra:hover{background:var(--terra2);transform:translateY(-2px)}
+.b-line{border:1.5px solid var(--brown)}.b-line:hover{background:var(--brown);color:var(--linen)}
+a:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.hero{text-align:center;padding:60px 0 0}
+.since{font-family:'Bodoni Moda';font-style:italic;font-size:20px;color:var(--olive)}
+h1{font-family:'Bodoni Moda';font-weight:500;font-size:clamp(48px,7.4vw,104px);line-height:1;letter-spacing:-.015em;margin:10px auto 18px;max-width:14ch}
+h1 em{color:var(--terra)}
+.hero p{font-size:19px;color:#5a4a3f;max-width:46ch;margin:0 auto 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.status{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:20px;font-size:14px;color:#6f5f53}
+.status:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--terra)}
+.status.is-open:before{background:#3d9a5f}
+.arch{margin:56px auto 0;width:min(980px,100%);aspect-ratio:16/8;border-radius:999px 999px 0 0;overflow:hidden}
+.arch img{width:100%;height:100%;object-fit:cover}
+.days{background:var(--terra);color:#fff;padding:30px 0}
+.days .wrap{display:flex;justify-content:center;gap:12px 46px;flex-wrap:wrap;font-family:'Bodoni Moda';font-size:clamp(22px,2.6vw,32px)}
+.days span:nth-child(even){font-style:italic;color:#ffd9c7}
+section{padding:110px 0}
+h2{font-family:'Bodoni Moda';font-weight:500;font-size:clamp(38px,4.8vw,64px);line-height:1.04}
+h2 em{color:var(--terra)}
+.lead{font-size:18px;color:#5a4a3f;max-width:46ch;margin-top:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.two img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.menu{margin-top:30px;border-top:1px solid #d9ccb6}
+.menu div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:16px 0;border-bottom:1px solid #d9ccb6}
+.menu b{font-family:'Bodoni Moda';font-weight:500;font-size:24px}
+.menu span{color:#6f5f53;font-size:15px;text-align:right}
+.quote{background:var(--brown);color:var(--linen);text-align:center}
+.quote p{font-family:'Bodoni Moda';font-style:italic;font-size:clamp(26px,3.4vw,42px);line-height:1.3;max-width:28ch;margin:0 auto}
+.quote small{display:block;margin-top:22px;font-size:14px;color:#c9b79f;letter-spacing:.04em}
+.nums{display:flex;justify-content:center;gap:60px;margin-top:46px;flex-wrap:wrap}
+.nums b{display:block;font-family:'Bodoni Moda';font-size:52px;line-height:1;color:#f0b394}
+.nums span{font-size:14px;color:#c9b79f}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.box{background:#fff;border:1px solid #e2d6c3;border-radius:6px;padding:40px}
+.box h3{font-family:'Bodoni Moda';font-weight:500;font-size:32px;margin-bottom:12px}
+.hours{list-style:none}
+.hrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee4d4;font-size:15.5px}
+.hrow.today{color:var(--terra);font-weight:700}
+.box p{font-size:17px;color:#5a4a3f;margin-bottom:22px}
+.box .btns{justify-content:flex-start}
+.box .status{justify-content:flex-start}
+footer{padding:36px 0 110px;font-size:14px;color:#7d6c5f;border-top:1px solid #dccfb9}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none}
+.sticky a{width:100%;justify-content:center;box-shadow:0 10px 30px rgba(43,29,22,.35)}
+.pre{opacity:0;transform:translateY(22px)}.in{opacity:1;transform:none;transition:.9s ease}
+@media (max-width:940px){
+ .two,.visit .wrap{grid-template-columns:1fr}
+ .arch{aspect-ratio:4/3}
+ nav ul{display:none}
+ .sticky{display:block}
+ section{padding:80px 0}
+}
+@media (max-width:560px){.wrap{width:calc(100% - 36px)}.box{padding:26px}.menu div{flex-direction:column;gap:2px}.menu span{text-align:left}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="demo-bar" style="background:#2b1d16;color:#f6efe4;font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;position:relative;z-index:60">Prévia de demonstração criada por Pietro Mathei para o Restaurante Florenza. Não é o site oficial.</div>
+<nav><div class="wrap"><a class="logo" href="#">Florenza<small>RESTAURANTE</small></a>
+ <ul><li><a href="#buffet">O buffet</a></li><li><a href="#historia">História</a></li><li><a href="#visita">Horários</a></li></ul>
+ <a class="btn b-terra" href="tel:+554836475040">Ligar</a></div></nav>
+<header class="hero"><div class="wrap">
+ <span class="since">desde 2005, no Mar Grosso</span>
+ <h1>O buffet de <em>frutos do mar</em> de Laguna</h1>
+ <p>Especializado em frutos do mar, o Florenza reúne a família à mesa nos sábados, domingos e feriados, com fartura e preço justo.</p>
+ <div class="btns"><a class="btn b-terra" href="tel:+554836475040">Ligar e reservar</a><a class="btn b-line" href="https://www.google.com/maps/place/?q=place_id:ChIJPVvdr5BTIZURNJ1ph-wBRYg" target="_blank" rel="noopener">Como chegar</a></div>
+ <div class="status" data-status></div>
+ <div class="arch"><img src="https://images.unsplash.com/photo-1781446730320-ff58c0aac3a5?auto=format&fit=crop&w=1800&q=80" alt="Buffet servido com travessas de comida quente" fetchpriority="high"></div>
+</div></header>
+<div class="days"><div class="wrap"><span>Sábados</span><span>domingos</span><span>e feriados</span><span>11h30 às 14h30</span></div></div>
+
+<section id="buffet"><div class="wrap two">
+ <img src="https://images.unsplash.com/photo-1691201659377-978b28daa417?auto=format&fit=crop&w=1000&q=80" alt="Travessa de frutos do mar" loading="lazy" data-reveal>
+ <div data-reveal>
+  <h2>Um buffet com <em>muito</em> fruto do mar</h2>
+  <p class="lead">É disso que os clientes mais falam: camarão, marisco e lula de sobra, variedade para todos os gostos e um preço que vale a pena. E a sobremesa ainda é cortesia da casa.</p>
+  <div class="menu">
+   <div><b>Camarão</b><span>em várias preparações</span></div>
+   <div><b>Marisco e lula</b><span>direto no buffet</span></div>
+   <div><b>Pratos quentes</b><span>bastante variedade de opções</span></div>
+   <div><b>Sobremesa</b><span>cortesia da casa</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="quote" id="historia"><div class="wrap" data-reveal>
+ <p>"Estão há vários anos no mercado e têm uma clientela bem fiel."</p>
+ <small>Avaliação de cliente no Google</small>
+ <div class="nums"><div><b>2005</b><span>ano de abertura</span></div><div><b>650+</b><span>avaliações no Google</span></div><div><b>4,3</b><span>de nota média</span></div></div>
+</div></section>
+
+<section class="visit" id="visita"><div class="wrap">
+ <div class="box" data-reveal><h3>Quando abrimos</h3><ul class="hours"><li class="hrow" data-day="1"><span>Segunda</span><span>Fechado</span></li>
+<li class="hrow" data-day="2"><span>Terça</span><span>Fechado</span></li>
+<li class="hrow" data-day="3"><span>Quarta</span><span>Fechado</span></li>
+<li class="hrow" data-day="4"><span>Quinta</span><span>Fechado</span></li>
+<li class="hrow" data-day="5"><span>Sexta</span><span>Fechado</span></li>
+<li class="hrow" data-day="6"><span>Sábado</span><span>11h30 às 14h30</span></li>
+<li class="hrow" data-day="0"><span>Domingo</span><span>11h30 às 14h30</span></li></ul><p style="margin-top:16px;font-size:15px">Em feriados, confirme o horário por telefone.</p></div>
+ <div class="box" data-reveal><h3>Av. João Pinho, 1019</h3><p>Mar Grosso, Laguna, SC.</p><div class="btns"><a class="btn b-terra" href="tel:+554836475040">(48) 3647-5040</a><a class="btn b-line" href="https://www.google.com/maps/place/?q=place_id:ChIJPVvdr5BTIZURNJ1ph-wBRYg" target="_blank" rel="noopener">Abrir no mapa</a></div><div class="status" data-status></div></div>
+</div></section>
+<footer><div class="wrap"><span>Restaurante Florenza, Mar Grosso, Laguna, SC</span><a href="https://instagram.com/restauranteflorenzalaguna" target="_blank" rel="noopener">@restauranteflorenzalaguna</a></div></footer>
+<div class="sticky"><a class="btn b-terra" href="tel:+554836475040">Ligar e reservar</a></div>
+<script>
+(function(){
+var H=[[["11:30", "14:30"]], [], [], [], [], [], [["11:30", "14:30"]]];
+function m(s){var p=s.split(':');return +p[0]*60+ +p[1]}
+function fx(s){return s=='00:00'?'à meia-noite':'às '+f(s)}
+function f(s){var p=s.split(':');if(s=='00:00')return 'meia-noite';return p[1]=='00'?(+p[0])+'h':(+p[0])+'h'+p[1]}
+var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+var d=now.getDay(),t=now.getHours()*60+now.getMinutes(),msg='',open=false;
+(H[d]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(t>=o&&(c>o?t<c:true)){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+(H[(d+6)%7]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(c<=o&&t<c){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+if(!open){
+  var today=(H[d]||[]).filter(function(r){return m(r[0])>t})[0];
+  if(today){msg='Fechado agora, abre hoje às '+f(today[0])}
+  else{for(var i=1;i<8;i++){var dd=(d+i)%7;if((H[dd]||[]).length){var nm=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][dd];msg='Fechado agora, abre '+(i==1?'amanhã':nm)+' às '+f(H[dd][0][0]);break}}}
+}
+document.querySelectorAll('[data-status]').forEach(function(e){e.textContent=msg;e.classList.toggle('is-open',open)});
+document.querySelectorAll('[data-day="'+d+'"]').forEach(function(e){e.classList.add('today')});
+})();
+</script><script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(function(e){e.classList.add('pre');io.observe(e)});})();
+</script>
+</body></html>

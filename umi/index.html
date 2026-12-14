@@ -1,0 +1,157 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Umi Cozinha Oriental | Laguna</title>
+<meta name="description" content="Culinária oriental no Mar Grosso, em Laguna. Buffet, omakase, delivery e take away. De terça a domingo, das 19h à meia-noite.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0b0b;--ink2:#161414;--red:#c8202f;--paper:#f3efe9;--mute:#a49d95;--line:rgba(243,239,233,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--ink);color:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.min{font-family:'Shippori Mincho',serif}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.hanko{width:42px;height:42px;background:var(--red);color:#fff;border-radius:6px;display:grid;place-items:center;font-family:'Shippori Mincho';font-weight:800;font-size:24px}
+.logo b{font-family:'Shippori Mincho';font-weight:700;font-size:22px;letter-spacing:.04em}
+.logo small{display:block;font-size:11px;color:var(--mute);letter-spacing:.18em;margin-top:-3px}
+nav ul{display:flex;gap:30px;list-style:none;font-size:14.5px;color:#d8d2ca}
+nav ul a{text-decoration:none}nav ul a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:2px;font-weight:600;font-size:15px;text-decoration:none;transition:.25s}
+.b-red{background:var(--red);color:#fff}.b-red:hover{background:#e02a3a;transform:translateY(-2px)}
+.b-line{border:1px solid rgba(243,239,233,.35)}.b-line:hover{border-color:#fff;background:rgba(255,255,255,.05)}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.hero{position:relative;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center;padding:40px 0 100px}
+.kanji{position:absolute;right:-2%;top:-4%;font-family:'Shippori Mincho';font-weight:800;font-size:clamp(260px,38vw,560px);line-height:1;color:rgba(200,32,47,.09);pointer-events:none;user-select:none}
+h1{font-family:'Shippori Mincho';font-weight:700;font-size:clamp(44px,5.8vw,84px);line-height:1.04;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--red)}
+.hero p{font-size:18px;color:#cfc8bf;max-width:40ch;margin:24px 0 32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.status{display:flex;align-items:center;gap:9px;margin-top:24px;font-size:14px;color:var(--mute)}
+.status:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.status.is-open:before{background:#46c27f;box-shadow:0 0 0 4px rgba(70,194,127,.2)}
+.photo{position:relative}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.photo .seal{position:absolute;left:-28px;bottom:36px;writing-mode:vertical-rl;background:var(--red);color:#fff;padding:20px 12px;font-family:'Shippori Mincho';font-weight:700;font-size:18px;letter-spacing:.3em}
+section{padding:120px 0}
+h2{font-family:'Shippori Mincho';font-weight:700;font-size:clamp(38px,4.6vw,62px);line-height:1.08}
+h2 em{font-style:normal;color:var(--red)}
+.lead{color:#cfc8bf;font-size:17.5px;max-width:48ch;margin-top:16px}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:60px}
+.way{padding:40px 34px 40px 0;border-bottom:1px solid var(--line)}
+.way+.way{padding-left:34px;border-left:1px solid var(--line)}
+.way .jp{font-family:'Shippori Mincho';color:var(--red);font-size:15px;letter-spacing:.2em}
+.way h3{font-family:'Shippori Mincho';font-weight:700;font-size:32px;margin:6px 0 10px}
+.way p{color:#bdb5ac;font-size:16px}
+.way a{display:inline-block;margin-top:18px;font-weight:600;color:#fff;text-underline-offset:5px}
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
+.split img{width:100%;height:100%;object-fit:cover}
+.split .txt{background:var(--paper);color:#1b1817;padding:80px clamp(28px,6vw,90px);display:flex;flex-direction:column;justify-content:center}
+.split .txt .lead{color:#4d4641}
+.split .txt h2 em{color:var(--red)}
+.split .nums{display:flex;gap:40px;margin-top:34px;flex-wrap:wrap}
+.split .nums b{font-family:'Shippori Mincho';font-size:46px;line-height:1;display:block;color:var(--red)}
+.split .nums span{font-size:14px;color:#6d655e}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.box{border:1px solid var(--line);padding:40px;background:var(--ink2)}
+.box h3{font-family:'Shippori Mincho';font-weight:700;font-size:30px;margin-bottom:14px}
+.hours{list-style:none}
+.hrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;color:#cfc8bf}
+.hrow.today{color:#fff;font-weight:600}.hrow.today span:first-child:before{content:"";display:inline-block;width:6px;height:6px;background:var(--red);border-radius:50%;margin-right:8px;transform:translateY(-2px)}
+.box p{color:#cfc8bf;margin-bottom:24px;font-size:16.5px}
+footer{padding:36px 0 110px;font-size:14px;color:#857e77;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none}
+.sticky a{width:100%;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.pre{opacity:0;transform:translateY(20px)}.in{opacity:1;transform:none;transition:1s cubic-bezier(.2,.8,.2,1)}
+@media (max-width:940px){
+ .hero .grid,.split,.visit .wrap,.ways{grid-template-columns:1fr}
+ .way+.way{padding-left:0;border-left:0}
+ .split img{aspect-ratio:16/11}
+ .photo{max-width:460px}
+ .photo .seal{left:-8px}
+ nav ul{display:none}
+ .sticky{display:block}
+ section{padding:80px 0}
+}
+@media (max-width:560px){.wrap{width:calc(100% - 36px)}.box{padding:26px}.split .txt{padding:56px 22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="demo-bar" style="background:#000;color:#f3efe9;font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;position:relative;z-index:60">Prévia de demonstração criada por Pietro Mathei para o Umi Cozinha Oriental. Não é o site oficial.</div>
+<header class="hero">
+ <div class="kanji" aria-hidden="true">海</div>
+ <nav><div class="wrap"><a class="logo" href="#"><span class="hanko">海</span><span><b>Umi</b><small>COZINHA ORIENTAL</small></span></a>
+  <ul><li><a href="#experiencias">Experiências</a></li><li><a href="#casa">A casa</a></li><li><a href="#visita">Horários</a></li></ul></div></nav>
+ <div class="wrap grid">
+  <div>
+   <h1>Umi quer dizer <em>mar</em>. Nome certo para uma cozinha oriental na praia.</h1>
+   <p>Culinária oriental no Mar Grosso, em Laguna. Buffet, omakase e delivery, de terça a domingo, a partir das 19h.</p>
+   <div class="btns"><a class="btn b-red" href="https://wa.me/554836471480?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Umi%20e%20gostaria%20de%20fazer%20uma%20reserva."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Reservar mesa</a><a class="btn b-line" href="https://www.goomer.app/restaurante-umi-cozinha-oriental" target="_blank" rel="noopener">Ver cardápio</a></div>
+   <div class="status" data-status></div>
+  </div>
+  <div class="photo"><img src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=1100&q=80" alt="Nigiris servidos em prato de pedra escura" fetchpriority="high"><span class="seal">海 UMI</span></div>
+ </div>
+</header>
+
+<section id="experiencias"><div class="wrap">
+ <div data-reveal><h2>Três jeitos de <em>viver o Umi</em></h2><p class="lead">Venha com tempo para o buffet, deixe o chef decidir no omakase ou peça para comer em casa.</p></div>
+ <div class="ways">
+  <article class="way" data-reveal><div class="jp">ビュッフェ</div><h3>Buffet</h3><p>Buffet livre para provar um pouco de tudo da cozinha da casa, sem pressa.</p><a href="https://wa.me/554836471480?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Umi%20e%20gostaria%20de%20fazer%20uma%20reserva.">Reservar para o buffet</a></article>
+  <article class="way" data-reveal><div class="jp">おまかせ</div><h3>Omakase</h3><p>"Deixo com você": o chef escolhe e monta a sequência na hora. Uma experiência para ocasiões especiais.</p><a href="https://wa.me/554836471480?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20omakase.">Perguntar sobre o omakase</a></article>
+  <article class="way" data-reveal><div class="jp">デリバリー</div><h3>Delivery</h3><p>Delivery e take away para curtir o Umi em casa ou no apartamento da praia.</p><a href="https://wa.me/5548999256876?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Umi%20e%20gostaria%20de%20fazer%20um%20pedido.">Fazer pedido</a></article>
+ </div>
+</div></section>
+
+<section id="casa" style="padding:0"><div class="split">
+ <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=1300&q=80" alt="Barca de sushi com peças variadas" loading="lazy">
+ <div class="txt" data-reveal>
+  <h2>Tradição oriental <em>no Mar Grosso</em></h2>
+  <p class="lead">Atendimento atencioso, sushi saboroso e apresentação caprichada aparecem em muitas avaliações, inclusive de turistas que escrevem em inglês e voltam mais de uma vez na mesma viagem.</p>
+  <div class="nums"><div><b>4,6</b><span>no Google</span></div><div><b>1.400+</b><span>avaliações</span></div><div><b>17 mil</b><span>no Instagram</span></div></div>
+ </div>
+</div></section>
+
+<section class="visit" id="visita"><div class="wrap">
+ <div class="box" data-reveal><h3>Horários</h3><ul class="hours"><li class="hrow" data-day="1"><span>Segunda</span><span>Fechado</span></li>
+<li class="hrow" data-day="2"><span>Terça</span><span>19h à meia-noite</span></li>
+<li class="hrow" data-day="3"><span>Quarta</span><span>19h à meia-noite</span></li>
+<li class="hrow" data-day="4"><span>Quinta</span><span>19h à meia-noite</span></li>
+<li class="hrow" data-day="5"><span>Sexta</span><span>19h à meia-noite</span></li>
+<li class="hrow" data-day="6"><span>Sábado</span><span>19h à meia-noite</span></li>
+<li class="hrow" data-day="0"><span>Domingo</span><span>19h à meia-noite</span></li></ul></div>
+ <div class="box" data-reveal>
+  <h3>Av. João Pinho, 535</h3>
+  <p>Mar Grosso, Laguna, SC.</p>
+  <div class="btns"><a class="btn b-red" href="https://wa.me/554836471480?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Umi%20e%20gostaria%20de%20fazer%20uma%20reserva."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Reservas</a><a class="btn b-line" href="https://wa.me/5548999256876?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Umi%20e%20gostaria%20de%20fazer%20um%20pedido."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Delivery</a><a class="btn b-line" href="https://www.google.com/maps/place/?q=place_id:ChIJ7cTKM5BTIZURDx6oD3f5pvo" target="_blank" rel="noopener">Mapa</a></div>
+  <div class="status" data-status></div>
+ </div>
+</div></section>
+<footer><div class="wrap"><span>Umi Cozinha Oriental, Mar Grosso, Laguna, SC</span><a href="https://instagram.com/umicozinhaoriental" target="_blank" rel="noopener">@umicozinhaoriental</a></div></footer>
+<div class="sticky"><a class="btn b-red" href="https://wa.me/554836471480?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Umi%20e%20gostaria%20de%20fazer%20uma%20reserva."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Reservar mesa</a></div>
+<script>
+(function(){
+var H=[[["19:00", "00:00"]], [], [["19:00", "00:00"]], [["19:00", "00:00"]], [["19:00", "00:00"]], [["19:00", "00:00"]], [["19:00", "00:00"]]];
+function m(s){var p=s.split(':');return +p[0]*60+ +p[1]}
+function fx(s){return s=='00:00'?'à meia-noite':'às '+f(s)}
+function f(s){var p=s.split(':');if(s=='00:00')return 'meia-noite';return p[1]=='00'?(+p[0])+'h':(+p[0])+'h'+p[1]}
+var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+var d=now.getDay(),t=now.getHours()*60+now.getMinutes(),msg='',open=false;
+(H[d]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(t>=o&&(c>o?t<c:true)){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+(H[(d+6)%7]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(c<=o&&t<c){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+if(!open){
+  var today=(H[d]||[]).filter(function(r){return m(r[0])>t})[0];
+  if(today){msg='Fechado agora, abre hoje às '+f(today[0])}
+  else{for(var i=1;i<8;i++){var dd=(d+i)%7;if((H[dd]||[]).length){var nm=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][dd];msg='Fechado agora, abre '+(i==1?'amanhã':nm)+' às '+f(H[dd][0][0]);break}}}
+}
+document.querySelectorAll('[data-status]').forEach(function(e){e.textContent=msg;e.classList.toggle('is-open',open)});
+document.querySelectorAll('[data-day="'+d+'"]').forEach(function(e){e.classList.add('today')});
+})();
+</script><script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(function(e){e.classList.add('pre');io.observe(e)});})();
+</script>
+</body></html>

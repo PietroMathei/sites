@@ -146,10 +146,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 (function(){
 var H=[[["11:00", "18:00"]], [["11:00", "22:00"]], [], [["11:00", "16:00"]], [["11:00", "16:00"]], [["11:00", "22:30"]], [["11:00", "22:30"]]];
 function m(s){var p=s.split(':');return +p[0]*60+ +p[1]}
-function f(s){var p=s.split(':');return p[1]=='00'?(+p[0])+'h':(+p[0])+'h'+p[1]}
+function fx(s){return s=='00:00'?'à meia-noite':'às '+f(s)}
+function f(s){var p=s.split(':');if(s=='00:00')return 'meia-noite';return p[1]=='00'?(+p[0])+'h':(+p[0])+'h'+p[1]}
 var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
 var d=now.getDay(),t=now.getHours()*60+now.getMinutes(),msg='',open=false;
-(H[d]||[]).forEach(function(r){if(t>=m(r[0])&&t<m(r[1])){open=true;msg='Aberto agora, fecha às '+f(r[1])}});
+(H[d]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(t>=o&&(c>o?t<c:true)){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+(H[(d+6)%7]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(c<=o&&t<c){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
 if(!open){
   var today=(H[d]||[]).filter(function(r){return m(r[0])>t})[0];
   if(today){msg='Fechado agora, abre hoje às '+f(today[0])}
