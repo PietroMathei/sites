@@ -1,0 +1,163 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Land Pizzaria e Sushi | Imbituba</title>
+<meta name="description" content="Pizza e sushi no Centro de Imbituba. Mais de 60 sabores de pizza, combos e entrega. Todos os dias, a partir das 18h30.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--tom:#d8432b;--tom2:#b83520;--dough:#fbe7c6;--nori:#14261d;--nori2:#0d1913;--salmon:#f39a7c;--rice:#fbfaf6;--ink:#191c1a;--mute:#5f6660}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--rice);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 24px;border-radius:999px;font-weight:700;font-size:15.5px;text-decoration:none;transition:.2s}
+.btn-t{background:var(--tom);color:#fff}.btn-t:hover{background:var(--tom2);transform:translateY(-2px)}
+.btn-s{background:var(--salmon);color:var(--nori2)}.btn-s:hover{background:#f7b19a;transform:translateY(-2px)}
+.btn-w{background:#fff;color:var(--ink)}.btn-w:hover{transform:translateY(-2px)}
+a:focus-visible{outline:3px solid var(--salmon);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(92svh,860px);position:relative}
+.half{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:40px clamp(24px,5vw,64px) 60px}
+.half img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.half:after{content:"";position:absolute;inset:0}
+.pz:after{background:linear-gradient(180deg,rgba(184,53,32,.2),rgba(150,40,22,.92))}
+.su:after{background:linear-gradient(180deg,rgba(13,25,19,.2),rgba(13,25,19,.94))}
+.half>*:not(img){position:relative;z-index:2;color:#fff}
+.word{font-family:Unbounded;font-weight:800;font-size:clamp(50px,8.4vw,128px);line-height:.9;letter-spacing:-.04em}
+.half p{font-size:17.5px;max-width:30ch;margin:16px 0 24px;opacity:.92}
+.amp{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:5;width:clamp(96px,10vw,140px);aspect-ratio:1;border-radius:50%;background:var(--rice);display:grid;place-items:center;font-family:Unbounded;font-weight:800;font-size:clamp(40px,4.5vw,60px);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.bar{position:absolute;top:0;left:0;right:0;z-index:6}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;padding:22px 0;color:#fff}
+.logo{font-family:Unbounded;font-weight:800;font-size:24px;text-decoration:none;letter-spacing:-.02em}
+.bar .status{margin:0;background:rgba(0,0,0,.35);padding:8px 14px;border-radius:99px;backdrop-filter:blur(6px)}
+.status{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600}
+.status:before{content:"";width:9px;height:9px;border-radius:50%;background:#ff8b7a}
+.status.is-open:before{background:#5ee08f;box-shadow:0 0 0 4px rgba(94,224,143,.25)}
+section{padding:100px 0}
+h2{font-family:Unbounded;font-weight:800;font-size:clamp(32px,4.4vw,56px);line-height:1.02;letter-spacing:-.035em}
+.lead{font-size:18px;color:var(--mute);max-width:52ch;margin-top:16px}
+.sizes{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;margin-top:50px;align-items:end}
+.size{background:#fff;border:1.5px solid #ebe6dc;border-radius:26px;padding:30px;display:flex;flex-direction:column;gap:18px}
+.size .disc{border-radius:50%;background:radial-gradient(circle,var(--tom) 0 56%,#e9b97c 57% 66%,var(--dough) 67%);margin:0 auto}
+.size:nth-child(1) .disc{width:170px;height:170px}.size:nth-child(2) .disc{width:132px;height:132px}.size:nth-child(3) .disc{width:96px;height:96px}
+.size h3{font-family:Unbounded;font-weight:800;font-size:26px;letter-spacing:-.02em}
+.size ul{list-style:none;color:var(--mute);font-size:15.5px}
+.price{font-family:Unbounded;font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--tom)}
+.price small{font-size:15px;color:var(--mute);font-weight:500;margin-right:4px}
+.size:nth-child(1){background:var(--tom);color:#fff;border-color:var(--tom)}
+.size:nth-child(1) ul,.size:nth-child(1) .price small{color:#ffd9cf}
+.size:nth-child(1) .price{color:#fff}
+.size:nth-child(1) .disc{background:radial-gradient(circle,#fff3 0 56%,#ffffff55 57% 66%,#ffffff22 67%)}
+.flag{font-size:13.5px;font-weight:700;background:var(--dough);color:var(--tom2);border-radius:99px;padding:4px 12px;align-self:flex-start}
+.promos{background:var(--nori);color:#fff}
+.promos .lead{color:#a9bcb1}
+.plist{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.promo{border:1.5px solid rgba(255,255,255,.14);border-radius:24px;padding:28px;position:relative}
+.promo .off{position:absolute;top:22px;right:22px;background:var(--salmon);color:var(--nori2);font-weight:800;font-size:14px;border-radius:99px;padding:4px 11px}
+.promo h3{font-family:Unbounded;font-weight:800;font-size:21px;letter-spacing:-.02em;max-width:12ch;line-height:1.15}
+.promo p{color:#a9bcb1;margin:8px 0 22px}
+.promo s{color:#7f948a;font-size:15px}
+.promo .price{color:var(--salmon);font-size:32px}
+.sushi{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:70px;align-items:stretch}
+.sushi img{width:100%;height:100%;min-height:320px;object-fit:cover;border-radius:24px}
+.sushi div{background:var(--nori2);border-radius:24px;padding:44px;display:flex;flex-direction:column;justify-content:center}
+.sushi p{color:#a9bcb1;margin:14px 0 26px;font-size:17px}
+.note{font-size:13.5px;color:#7f948a;margin-top:26px}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:#fff;border:1.5px solid #ebe6dc;border-radius:24px;padding:38px}
+.box h3{font-family:Unbounded;font-weight:800;font-size:24px;letter-spacing:-.02em;margin-bottom:8px}
+.box p{color:var(--mute);margin-bottom:22px}
+.box .status{color:var(--mute);margin-top:20px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+footer{padding:30px 0 110px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #e6e1d6;padding-top:26px}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none}
+.sticky a{width:100%;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.pre{opacity:0;transform:translateY(20px)}.in{opacity:1;transform:none;transition:.8s ease}
+@media (max-width:900px){
+ .hero{grid-template-columns:1fr;min-height:0}
+ .half{min-height:62svh;padding-top:90px}
+ .su{min-height:56svh;padding-top:60px}
+ .amp{top:62svh}
+ .sizes,.plist,.sushi,.visit .wrap{grid-template-columns:1fr}
+ .bar .status{display:none}
+ .sticky{display:block}
+ section{padding:76px 0}
+}
+@media (max-width:560px){.wrap{width:calc(100% - 36px)}.box,.sushi div{padding:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="demo-bar" style="background:#0d1913;color:#f39a7c;font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;position:relative;z-index:60">Prévia de demonstração criada por Pietro Mathei para a Land Pizzaria e Sushi. Não é o site oficial.</div>
+<header class="hero">
+ <div class="bar"><div class="wrap"><a class="logo" href="#">Land</a><div class="status" data-status></div></div></div>
+ <div class="half pz">
+  <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80" alt="Pizza com queijo derretido">
+  <div class="word">Pizza</div>
+  <p>Mais de 60 sabores, do clássico ao doce. Até 4 sabores na família de 40 cm.</p>
+  <div class="btns"><a class="btn btn-w" href="https://app.cardapioweb.com/landpizzaria" target="_blank" rel="noopener">Pedir pelo cardápio</a></div>
+ </div>
+ <div class="amp" aria-hidden="true">&amp;</div>
+ <div class="half su">
+  <img src="https://images.unsplash.com/photo-1709984110217-57d7d18e5299?auto=format&fit=crop&w=1200&q=80" alt="Bandeja de sushi com salmão">
+  <div class="word">Sushi</div>
+  <p>Na mesma noite, no mesmo pedido. Pra quando metade da casa quer pizza e a outra metade quer japonês.</p>
+  <div class="btns"><a class="btn btn-s" href="https://wa.me/5548991899098?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Land%20e%20queria%20fazer%20um%20pedido."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Pedir no WhatsApp</a></div>
+ </div>
+</header>
+
+<section id="tamanhos"><div class="wrap">
+ <h2 data-reveal>Escolha o tamanho</h2>
+ <p class="lead" data-reveal>Todas com ingredientes frescos e entrega rápida. Monte do seu jeito no cardápio online.</p>
+ <div class="sizes"><div class="size" data-reveal><span class="flag">A mais pedida pra família</span><div class="disc"></div><h3>Família</h3><ul><li>40 cm</li><li>Até 4 sabores</li><li>16 fatias</li></ul><div class="price"><small>R$</small>94,90</div></div><div class="size" data-reveal><div class="disc"></div><h3>Grande</h3><ul><li>Até 3 sabores</li><li>12 fatias</li></ul><div class="price"><small>R$</small>79,90</div></div><div class="size" data-reveal><div class="disc"></div><h3>Pequena</h3><ul><li>2 sabores</li><li>6 fatias</li></ul><div class="price"><small>R$</small>54,90</div></div></div>
+</div></section>
+
+<section class="promos"><div class="wrap">
+ <h2 data-reveal>Promoções da casa</h2>
+ <p class="lead" data-reveal>Combos com refrigerante grátis. Sabores da promoção: calabresa, mussarela, marguerita, brócolis, frango com requeijão e milho.</p>
+ <div class="plist"><div class="promo" data-reveal><span class="off">-22%</span><h3>Grande promocional</h3><p>2 sabores + Guaraná 1,5L grátis</p><s>R$ 89,90</s><div class="price"><small>R$</small>69,99</div></div><div class="promo" data-reveal><span class="off">-19%</span><h3>Família promocional</h3><p>2 sabores + Guaraná 1,5L grátis</p><s>R$ 104,90</s><div class="price"><small>R$</small>84,99</div></div><div class="promo" data-reveal><span class="off">-14%</span><h3>Combo doce</h3><p>Grande + pequena doce + Guaraná 1,5L</p><s>R$ 140,00</s><div class="price"><small>R$</small>119,90</div></div></div>
+ <div class="sushi">
+  <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=1000&q=80" alt="Combinado de sushi" loading="lazy" data-reveal>
+  <div data-reveal><h2>Também tem sushi</h2><p>Chama no WhatsApp pra ver os combinados do dia e montar o pedido junto com a pizza.</p><div class="btns"><a class="btn btn-s" href="https://wa.me/5548991899098?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Land%20e%20queria%20fazer%20um%20pedido."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Ver combinados</a></div></div>
+ </div>
+ <p class="note">Preços conforme o cardápio online e sujeitos a alteração.</p>
+</div></section>
+
+<section class="visit"><div class="wrap">
+ <div class="box" data-reveal>
+  <h3>Todos os dias, a partir das 18h30</h3>
+  <p>Peça pelo cardápio online ou pelo WhatsApp, até as 23h.</p>
+  <div class="btns"><a class="btn btn-t" href="https://app.cardapioweb.com/landpizzaria" target="_blank" rel="noopener">Abrir cardápio</a><a class="btn btn-w" style="border:1.5px solid #ebe6dc" href="https://wa.me/5548991899098?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Land%20e%20queria%20fazer%20um%20pedido."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> (48) 99189-9098</a></div>
+  <div class="status" data-status></div>
+ </div>
+ <div class="box" data-reveal>
+  <h3>No Centro de Imbituba</h3>
+  <p>Av. Dr. João Rimsa, 457, Centro, Imbituba, SC. Nota 4,6 no Google, com mais de 600 avaliações.</p>
+  <div class="btns"><a class="btn btn-t" href="https://www.google.com/maps/place/?q=place_id:ChIJicVcOe-1JpURGC02U4w7w6I" target="_blank" rel="noopener">Abrir no mapa</a></div>
+ </div>
+</div></section>
+<footer><div class="wrap"><span>Land Pizzaria e Sushi, Imbituba, SC</span><a href="https://app.cardapioweb.com/landpizzaria" target="_blank" rel="noopener">Cardápio online</a></div></footer>
+<div class="sticky"><a class="btn btn-t" href="https://app.cardapioweb.com/landpizzaria" target="_blank" rel="noopener">Fazer pedido</a></div>
+<script>
+(function(){
+var H=[[["18:30", "23:00"]], [["18:30", "23:00"]], [["18:30", "23:00"]], [["18:30", "23:00"]], [["18:30", "23:00"]], [["18:30", "23:00"]], [["18:30", "23:00"]]];
+function m(s){var p=s.split(':');return +p[0]*60+ +p[1]}
+function fx(s){return s=='00:00'?'à meia-noite':'às '+f(s)}
+function f(s){var p=s.split(':');if(s=='00:00')return 'meia-noite';return p[1]=='00'?(+p[0])+'h':(+p[0])+'h'+p[1]}
+var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+var d=now.getDay(),t=now.getHours()*60+now.getMinutes(),msg='',open=false;
+(H[d]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(t>=o&&(c>o?t<c:true)){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+(H[(d+6)%7]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(c<=o&&t<c){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+if(!open){
+  var today=(H[d]||[]).filter(function(r){return m(r[0])>t})[0];
+  if(today){msg='Fechado agora, abre hoje às '+f(today[0])}
+  else{for(var i=1;i<8;i++){var dd=(d+i)%7;if((H[dd]||[]).length){var nm=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][dd];msg='Fechado agora, abre '+(i==1?'amanhã':nm)+' às '+f(H[dd][0][0]);break}}}
+}
+document.querySelectorAll('[data-status]').forEach(function(e){e.textContent=msg;e.classList.toggle('is-open',open)});
+document.querySelectorAll('[data-day="'+d+'"]').forEach(function(e){e.classList.add('today')});
+})();
+</script><script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(function(e){e.classList.add('pre');io.observe(e)});})();
+</script>
+</body></html>
