@@ -183,17 +183,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    <ul id="bag-list"></ul><p class="empty" id="bag-empty">Nada por aqui ainda. Escolha ao lado.</p>
    <div class="seg" role="group" aria-label="Entrega ou retirada"><button type="button" id="m-ent" aria-pressed="true">Entrega</button><button type="button" id="m-ret" aria-pressed="false">Retirar</button></div>
    <div id="ent-box">
-    <label for="c-bairro">Bairro</label><select id="c-bairro"></select>
-    <label for="c-end">Endereço</label><input id="c-end" autocomplete="street-address" placeholder="Rua, número, referência">
+    <label for="c-end">Endereço</label><input id="c-end" autocomplete="street-address" placeholder="Rua, número, bairro, referência">
    </div>
    <label for="c-nome">Seu nome</label><input id="c-nome" autocomplete="name">
-   <label for="c-pag">Pagamento</label><select id="c-pag"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select>
+   <label for="c-pag">Pagamento</label><select id="c-pag"><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option></select>
    <div id="troco-box" hidden><label for="c-troco">Troco para quanto?</label><input id="c-troco" inputmode="decimal" placeholder="Ex: 100"></div>
    <label for="c-obs">Observações</label><textarea id="c-obs" placeholder="Acompanhamentos do açaí, sem leite condensado..."></textarea>
    <div class="tot"><div><span>Subtotal</span><span id="t-sub">R$ 0,00</span></div><div><span>Entrega</span><span id="t-ent">R$ 0,00</span></div><div class="big"><span>Total</span><span id="t-tot">R$ 0,00</span></div></div>
    <p class="err" id="err"></p>
    <button class="send" id="send" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Enviar pedido pelo WhatsApp</button>
-   <p class="hint">Taxas de entrega de exemplo, a Solare confirma no WhatsApp.</p>
+   <p class="hint">Taxa de entrega fixa de R$ 3,00.</p>
   </aside>
  </div>
 </div></section>
@@ -203,7 +202,7 @@ var PHONE='5548992169803';
 var ACAI=[["Marmitão 500 ml", 26.12], ["Marmitão 750 ml", 35.62], ["Marmitão 1 litro", 44.55], ["Copo 300 ml", 15.1], ["Copo 500 ml", 22.7], ["Batido com banana 500 ml", 23.75]];
 var POTES=[['300 ml',22.80],['500 ml',30.40],['720 ml',39.90]];
 var FLAV=["Butiá", "Ninho trufado", "Cupuaçu", "Banana trufado", "Frutas vermelhas", "Iogurte grego", "Chocolate ao leite", "Flocos", "Coco", "Morango", "Baunilha", "Chocolate diet", "Morango diet"];
-var BAIRROS=[['Centro',5],['Mar Grosso',7],['Magalhães',7],['Portinho',8],['Outro bairro (a combinar)',null]];
+var FEE=3;
 var bag=[],mode='ent';
 function brl(v){return 'R$ '+v.toFixed(2).replace('.',',')}
 function $(i){return document.getElementById(i)}
@@ -213,25 +212,25 @@ d.innerHTML='<div><b>'+a[0]+'</b><span>'+brl(a[1])+'</span></div><div class="qty
 var b=d.querySelectorAll('button');b[0].onclick=function(){chg('a'+i,a[0],a[1],-1)};b[1].onclick=function(){chg('a'+i,a[0],a[1],1)};ac.appendChild(d)});
 function opt(sel,arr,fn){arr.forEach(function(x){var o=document.createElement('option');o.textContent=fn?fn(x):x;sel.appendChild(o)})}
 opt($('p-size'),POTES,function(p){return p[0]+' · '+brl(p[1])});opt($('p-f1'),FLAV);opt($('p-f2'),FLAV);$('p-f2').selectedIndex=1;
-opt($('c-bairro'),BAIRROS,function(b){return b[0]+(b[1]!=null?' · '+brl(b[1]):'')});
+
 $('p-add').onclick=function(){var p=POTES[$('p-size').selectedIndex];var n='Pote '+p[0]+' ('+$('p-f1').value+' + '+$('p-f2').value+')';chg('p'+n,n,p[1],1)};
 function chg(id,name,price,d){var it=bag.find(function(x){return x.id==id});if(!it){if(d<0)return;it={id:id,name:name,price:price,q:0};bag.push(it)}it.q+=d;if(it.q<=0)bag=bag.filter(function(x){return x!==it});render()}
 function render(){var ul=$('bag-list');ul.innerHTML='';var sub=0;
 bag.forEach(function(it){sub+=it.q*it.price;var li=document.createElement('li');li.innerHTML='<span>'+it.q+'x '+it.name+' <button type="button">remover</button></span><span>'+brl(it.q*it.price)+'</span>';li.querySelector('button').onclick=function(){bag=bag.filter(function(x){return x!==it});render()};ul.appendChild(li)});
 $('bag-empty').hidden=bag.length>0;
 document.querySelectorAll('#ck-acai .ck-item').forEach(function(el,i){var it=bag.find(function(x){return x.id=='a'+i});el.querySelector('output').textContent=it?it.q:0;el.querySelector('button').disabled=!it});
-var b=BAIRROS[$('c-bairro').selectedIndex],fee=(mode=='ent'&&b[1])?b[1]:0;
-$('t-sub').textContent=brl(sub);$('t-ent').textContent=mode=='ret'?'Retirada':(b[1]==null?'A combinar':brl(fee));$('t-tot').textContent=brl(sub+fee);return{sub:sub,fee:fee,b:b}}
+var fee=mode=='ent'?FEE:0;
+$('t-sub').textContent=brl(sub);$('t-ent').textContent=mode=='ret'?'Retirada':brl(fee);$('t-tot').textContent=brl(sub+fee);return{sub:sub,fee:fee}}
 function setMode(m){mode=m;$('m-ent').setAttribute('aria-pressed',m=='ent');$('m-ret').setAttribute('aria-pressed',m=='ret');$('ent-box').hidden=m=='ret';render()}
 $('m-ent').onclick=function(){setMode('ent')};$('m-ret').onclick=function(){setMode('ret')};
-$('c-bairro').onchange=render;$('c-pag').onchange=function(){$('troco-box').hidden=this.value!='Dinheiro'};
+$('c-pag').onchange=function(){$('troco-box').hidden=this.value!='Dinheiro'};
 $('send').onclick=function(){var r=render(),e=$('err');e.textContent='';
 if(!bag.length){e.textContent='Escolha pelo menos um item.';return}
 if(!$('c-nome').value.trim()){e.textContent='Coloque seu nome.';$('c-nome').focus();return}
 if(mode=='ent'&&!$('c-end').value.trim()){e.textContent='Coloque o endereço de entrega.';$('c-end').focus();return}
 var L=['*Novo pedido pelo site* 🍦',''];bag.forEach(function(it){L.push(it.q+'x '+it.name+' · '+brl(it.q*it.price))});
 L.push('','Subtotal: '+brl(r.sub));
-if(mode=='ent'){L.push('Entrega: '+r.b[0]+(r.b[1]!=null?' ('+brl(r.fee)+')':''));L.push('*Total: '+brl(r.sub+r.fee)+'*','','Endereço: '+$('c-end').value.trim())}else{L.push('*Total: '+brl(r.sub)+'*','','Retirada no Mercado Público')}
+if(mode=='ent'){L.push('Entrega: '+brl(r.fee));L.push('*Total: '+brl(r.sub+r.fee)+'*','','Endereço: '+$('c-end').value.trim())}else{L.push('*Total: '+brl(r.sub)+'*','','Retirada no Mercado Público')}
 L.push('Nome: '+$('c-nome').value.trim(),'Pagamento: '+$('c-pag').value+($('c-pag').value=='Dinheiro'&&$('c-troco').value?' (troco para R$ '+$('c-troco').value+')':''));
 if($('c-obs').value.trim())L.push('Obs: '+$('c-obs').value.trim());
 window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(L.join('\n')),'_blank')};
