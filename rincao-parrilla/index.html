@@ -1,0 +1,163 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rincão Parrilla | Garopaba</title>
+<meta name="description" content="Parrilla no Centro de Garopaba: carnes assadas na brasa na frente do cliente, almoço e jantar. Fechado às segundas.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--coal:#1b1715;--coal2:#110e0c;--ember:#e0582b;--ember2:#ff8a4c;--smoke:#d9d2c9;--bone:#f6f2ec;--mute:#9a8f86}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Libre Franklin',system-ui,sans-serif;background:var(--coal);color:var(--bone);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.grate{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 6px,transparent 6px 34px)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-family:'Big Shoulders Display';font-weight:900;font-size:30px;text-decoration:none;letter-spacing:.04em;text-transform:uppercase}
+.logo span{color:var(--ember)}
+nav ul{display:flex;gap:28px;list-style:none;font-weight:600;font-size:15px}
+nav ul a{text-decoration:none;color:var(--smoke)}nav ul a:hover{color:var(--ember2)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:4px;font-weight:700;font-size:15.5px;text-decoration:none;transition:.2s}
+.btn-e{background:var(--ember);color:#fff}.btn-e:hover{background:var(--ember2);transform:translateY(-2px)}
+.btn-o{border:1.5px solid rgba(255,255,255,.4)}.btn-o:hover{border-color:#fff}
+a:focus-visible{outline:3px solid var(--ember2);outline-offset:3px}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end;padding:40px 0 100px;position:relative;z-index:2}
+h1{font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(64px,10vw,150px);line-height:.84;text-transform:uppercase;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--ember);display:block}
+.hero p{font-size:19px;color:var(--smoke);max-width:38ch;margin:26px 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.status{display:flex;align-items:center;gap:9px;margin-top:22px;font-size:14.5px;font-weight:600;color:var(--smoke)}
+.status:before{content:"";width:9px;height:9px;border-radius:50%;background:#ff7b6b}
+.status.is-open:before{background:#6ee39a;box-shadow:0 0 0 4px rgba(110,227,154,.2)}
+.fire{position:relative;border-radius:6px;overflow:hidden}
+.fire img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.fire:after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(0deg,rgba(224,88,43,.55),transparent)}
+.glow{position:absolute;left:50%;bottom:-200px;width:900px;height:400px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(224,88,43,.35),transparent 65%);z-index:1;animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+section{padding:100px 0}
+h2{font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(44px,6vw,84px);line-height:.9;text-transform:uppercase}
+.lead{font-size:18px;color:var(--smoke);max-width:52ch;margin-top:16px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:2px solid var(--ember)}
+.how div{padding:28px 28px 0 0}
+.how b{font-family:'Big Shoulders Display';font-weight:900;font-size:22px;color:var(--ember2);text-transform:uppercase;letter-spacing:.05em}
+.how h3{font-size:22px;margin:6px 0}
+.how p{color:var(--mute)}
+.light{background:var(--bone);color:var(--coal)}
+.light .lead{color:#5c534c}
+.light h2{color:var(--coal)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:50px}
+.duo article{position:relative;border-radius:6px;overflow:hidden;min-height:420px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:30px}
+.duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.duo article:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,14,12,.9),transparent 60%)}
+.duo div{position:relative;z-index:2}
+.duo small{color:var(--ember2);font-weight:700}
+.duo h3{font-family:'Big Shoulders Display';font-weight:900;font-size:40px;text-transform:uppercase;line-height:.95;margin:4px 0 8px}
+.duo p{color:var(--smoke);max-width:36ch}
+.score{display:flex;gap:46px;margin-top:40px;flex-wrap:wrap}
+.score b{font-family:'Big Shoulders Display';font-weight:900;font-size:64px;line-height:1;display:block;color:var(--ember)}
+.score span{color:#5c534c;font-size:15px}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.days{list-style:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;overflow:hidden;margin-top:26px}
+.days li{display:flex;justify-content:space-between;gap:12px;padding:15px 22px;border-bottom:1px solid rgba(255,255,255,.08);color:var(--smoke)}
+.days li:last-child{border:0}
+.days li.today{background:var(--ember);color:#fff;font-weight:700}
+.box{background:var(--coal2);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:38px}
+.box h3{font-family:'Big Shoulders Display';font-weight:900;font-size:36px;text-transform:uppercase;margin-bottom:8px}
+.box p{color:var(--smoke);margin-bottom:22px}
+footer{background:var(--coal2);color:var(--mute);padding:30px 0 110px;font-size:14px}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none}
+.sticky a{width:100%;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.pre{opacity:0;transform:translateY(20px)}.in{opacity:1;transform:none;transition:.8s ease}
+@media (max-width:900px){
+ .hero .wrap,.duo,.visit .wrap{grid-template-columns:1fr;gap:36px}
+ .hero .wrap{padding:16px 0 80px}
+ .fire img{aspect-ratio:4/3}
+ .how{grid-template-columns:1fr}.how div{padding:24px 0 0}
+ nav ul{display:none}.sticky{display:block}
+ section{padding:76px 0}.duo article{min-height:340px}
+}
+@media (max-width:560px){.wrap{width:calc(100% - 36px)}.box{padding:26px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="demo-bar" style="background:#110e0c;color:#ff8a4c;font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;position:relative;z-index:60">Prévia de demonstração criada por Pietro Mathei para o Rincão Parrilla. Não é o site oficial.</div>
+<div class="hero grate">
+<nav><div class="wrap"><a class="logo" href="#">Rincão <span>Parrilla</span></a>
+<ul><li><a href="#parrilla">A parrilla</a></li><li><a href="#mesa">Na mesa</a></li><li><a href="#visita">Horários</a></li></ul></div></nav>
+<header class="wrap">
+ <div>
+  <h1>Brasa,<em>carne e tempo.</em></h1>
+  <p>Parrilla no Centro de Garopaba. A carne vai pra grelha na sua frente e chega no ponto que você pediu.</p>
+  <div class="btns"><a class="btn btn-e" href="https://wa.me/5548991299952?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Rinc%C3%A3o%20Parrilla%20e%20queria%20reservar%20uma%20mesa."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Reservar mesa</a><a class="btn btn-o" href="#parrilla">Conhecer</a></div>
+  <div class="status" data-status></div>
+ </div>
+ <div class="fire" data-reveal><img src="https://images.unsplash.com/photo-1508615263227-c5d58c1e5821?auto=format&fit=crop&w=1000&q=80" alt="Carne sendo virada na grelha com fogo"></div>
+</header>
+<div class="glow" aria-hidden="true"></div>
+</div>
+
+<section id="parrilla"><div class="wrap">
+ <h2 data-reveal>Do fogo pro prato</h2>
+ <p class="lead" data-reveal>Parrilla é paciência: brasa no ponto e a carne virada na hora certa.</p>
+ <div class="how">
+  <div data-reveal><b>A brasa</b><h3>Grelha à vista</h3><p>Dá pra acompanhar o preparo da mesa. O chef assa na sua frente.</p></div>
+  <div data-reveal><b>O corte</b><h3>No ponto certo</h3><p>Mal passada, ao ponto ou bem passada. Você escolhe, a parrilla entrega.</p></div>
+  <div data-reveal><b>A mesa</b><h3>Drinks e acompanhamentos</h3><p>Bar de coquetéis e guarnições pra fechar a refeição do jeito argentino.</p></div>
+ </div>
+</div></section>
+
+<section class="light" id="mesa"><div class="wrap">
+ <h2 data-reveal>Almoço ou jantar</h2>
+ <p class="lead" data-reveal>De terça a sábado tem os dois. Domingo é dia de almoço longo.</p>
+ <div class="duo">
+  <article data-reveal><img src="https://images.unsplash.com/photo-1614119068601-483274e9dcb7?auto=format&fit=crop&w=1000&q=80" alt="Bife selado sendo servido" loading="lazy"><div><small>11h30 às 15h</small><h3>Almoço</h3><p>Uma parada certa no meio do dia de praia, com carne de verdade.</p></div></article>
+  <article data-reveal><img src="https://images.unsplash.com/photo-1558030137-a56c1b004fa3?auto=format&fit=crop&w=1000&q=80" alt="Carne assando na grelha com fogo" loading="lazy"><div><small>A partir das 18h30</small><h3>Jantar</h3><p>Brasa acesa, drink na mão e a noite de Garopaba começando.</p></div></article>
+ </div>
+ <div class="score" data-reveal><div><b>4,8</b><span>de nota no Google</span></div><div><b>450+</b><span>avaliações</span></div></div>
+</div></section>
+
+<section class="visit" id="visita"><div class="wrap">
+ <div data-reveal>
+  <h2>Horários</h2>
+  <p class="lead">Fechado às segundas.</p>
+  <ul class="days"><li class="hrow" data-day="1"><span>Segunda</span><span>Fechado</span></li>
+<li class="hrow" data-day="2"><span>Terça</span><span>11h30 às 15h e 18h30 às 22h</span></li>
+<li class="hrow" data-day="3"><span>Quarta</span><span>11h30 às 15h e 18h30 às 22h</span></li>
+<li class="hrow" data-day="4"><span>Quinta</span><span>11h30 às 15h e 18h30 às 22h</span></li>
+<li class="hrow" data-day="5"><span>Sexta</span><span>11h30 às 15h e 18h30 às 22h</span></li>
+<li class="hrow" data-day="6"><span>Sábado</span><span>11h30 às 16h e 18h30 às 22h</span></li>
+<li class="hrow" data-day="0"><span>Domingo</span><span>11h30 às 16h</span></li></ul>
+ </div>
+ <div class="box" data-reveal>
+  <h3>No Centro</h3>
+  <p>R. Ananias Gustavo Nascimento, 51, Centro, Garopaba, SC.</p>
+  <div class="btns"><a class="btn btn-e" href="https://wa.me/5548991299952?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Rinc%C3%A3o%20Parrilla%20e%20queria%20reservar%20uma%20mesa."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> (48) 99129-9952</a><a class="btn btn-o" href="https://www.google.com/maps/place/?q=place_id:ChIJGSwRN3jRJpURGwVNkOue5fg" target="_blank" rel="noopener">Abrir no mapa</a></div>
+  <div class="status" data-status></div>
+ </div>
+</div></section>
+<footer><div class="wrap">Rincão Parrilla · Garopaba, SC</div></footer>
+<div class="sticky"><a class="btn btn-e" href="https://wa.me/5548991299952?text=Ol%C3%A1%21%20Vi%20o%20site%20do%20Rinc%C3%A3o%20Parrilla%20e%20queria%20reservar%20uma%20mesa."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Reservar mesa</a></div>
+<script>
+(function(){
+var H=[[["11:30", "16:00"]], [], [["11:30", "15:00"], ["18:30", "22:00"]], [["11:30", "15:00"], ["18:30", "22:00"]], [["11:30", "15:00"], ["18:30", "22:00"]], [["11:30", "15:00"], ["18:30", "22:00"]], [["11:30", "16:00"], ["18:30", "22:00"]]];
+function m(s){var p=s.split(':');return +p[0]*60+ +p[1]}
+function fx(s){return s=='00:00'?'à meia-noite':'às '+f(s)}
+function f(s){var p=s.split(':');if(s=='00:00')return 'meia-noite';return p[1]=='00'?(+p[0])+'h':(+p[0])+'h'+p[1]}
+var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+var d=now.getDay(),t=now.getHours()*60+now.getMinutes(),msg='',open=false;
+(H[d]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(t>=o&&(c>o?t<c:true)){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+(H[(d+6)%7]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(c<=o&&t<c){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+if(!open){
+  var today=(H[d]||[]).filter(function(r){return m(r[0])>t})[0];
+  if(today){msg='Fechado agora, abre hoje às '+f(today[0])}
+  else{for(var i=1;i<8;i++){var dd=(d+i)%7;if((H[dd]||[]).length){var nm=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][dd];msg='Fechado agora, abre '+(i==1?'amanhã':nm)+' às '+f(H[dd][0][0]);break}}}
+}
+document.querySelectorAll('[data-status]').forEach(function(e){e.textContent=msg;e.classList.toggle('is-open',open)});
+document.querySelectorAll('[data-day="'+d+'"]').forEach(function(e){e.classList.add('today')});
+})();
+</script><script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(function(e){e.classList.add('pre');io.observe(e)});})();
+</script>
+</body></html>

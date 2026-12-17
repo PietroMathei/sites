@@ -1,0 +1,150 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cozinha da Mamma | Restaurante à beira-mar em Garopaba</title>
+<meta name="description" content="Buffet e pratos à la carte de frente pro mar, na Av. dos Pescadores, em Garopaba. Almoço todos os dias, exceto quarta.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1f4e8c;--blue2:#143766;--coral:#e8664a;--sky:#eaf1fa;--ink:#16243a;--mute:#56627a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Mulish,system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+.tile{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' fill='%23ffffff'/%3E%3Cpath d='M30 4 L36 24 L56 30 L36 36 L30 56 L24 36 L4 30 L24 24Z' fill='%231f4e8c'/%3E%3Ccircle cx='30' cy='30' r='5' fill='%23ffffff'/%3E%3Cpath d='M0 0h10v2H2v8H0zM60 0H50v2h8v8h2zM0 60h10v-2H2v-8H0zM60 60H50v-2h8v-8h2z' fill='%231f4e8c'/%3E%3C/svg%3E");background-size:56px 56px}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-family:'Yeseva One';font-size:27px;text-decoration:none;color:var(--blue2)}
+nav ul{display:flex;gap:28px;list-style:none;font-weight:700;font-size:15px}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--coral)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:12px;font-weight:800;font-size:15.5px;text-decoration:none;transition:.2s}
+.btn-b{background:var(--blue);color:#fff}.btn-b:hover{background:var(--blue2);transform:translateY(-2px)}
+.btn-l{border:2px solid var(--blue);color:var(--blue)}.btn-l:hover{background:var(--sky)}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:30px 0 100px}
+.kick{font-weight:800;color:var(--coral);font-size:15px}
+h1{font-family:'Yeseva One';font-weight:400;font-size:clamp(46px,6vw,86px);line-height:1;color:var(--blue2);margin:14px 0 22px}
+.hero p{font-size:19px;color:var(--mute);max-width:40ch;margin-bottom:30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.status{display:flex;align-items:center;gap:9px;margin-top:22px;font-size:14.5px;font-weight:600;color:var(--mute)}
+.status:before{content:"";width:9px;height:9px;border-radius:50%;background:#d0533f}
+.status.is-open:before{background:#3fa35a;box-shadow:0 0 0 4px rgba(63,163,90,.2)}
+.frame{padding:22px;border-radius:30px}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:6px solid #fff}
+section{padding:100px 0}
+h2{font-family:'Yeseva One';font-weight:400;font-size:clamp(36px,4.6vw,60px);line-height:1.05;color:var(--blue2)}
+.lead{font-size:18px;color:var(--mute);max-width:52ch;margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:50px}
+.card{border-radius:26px;overflow:hidden;background:var(--sky)}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.card div{padding:30px}
+.card small{font-weight:800;color:var(--coral);font-size:14px}
+.card h3{font-family:'Yeseva One';font-weight:400;font-size:32px;color:var(--blue2);margin:4px 0 8px}
+.card p{color:var(--mute)}
+.band{background:var(--blue2);color:#fff}
+.band .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.band h2{color:#fff}
+.band p{color:#c7d6ee;font-size:18px;margin-top:16px;max-width:44ch}
+.quote{background:#fff;color:var(--ink);border-radius:24px;padding:34px;position:relative}
+.quote p{font-family:'Yeseva One';font-size:26px;line-height:1.25;color:var(--blue2)}
+.quote cite{display:block;font-style:normal;color:var(--mute);margin-top:12px;font-size:14.5px}
+.perk{display:inline-block;margin-top:26px;background:var(--coral);color:#fff;font-weight:800;padding:10px 18px;border-radius:12px}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.days{list-style:none;border:2px solid var(--sky);border-radius:20px;overflow:hidden;margin-top:26px}
+.days li{display:flex;justify-content:space-between;padding:15px 22px;border-bottom:1px solid var(--sky)}
+.days li:last-child{border:0}
+.days li.today{background:var(--sky);font-weight:800;color:var(--blue2)}
+.box{border-radius:24px;padding:36px;color:#fff}
+.box .in2{background:#fff;color:var(--ink);border-radius:18px;padding:30px}
+.box h3{font-family:'Yeseva One';font-weight:400;font-size:28px;color:var(--blue2);margin-bottom:8px}
+.box p{color:var(--mute);margin-bottom:22px}
+footer{padding:30px 0 110px;font-size:14px;color:var(--mute);border-top:1px solid var(--sky)}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none}
+.sticky a{width:100%;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pre{opacity:0;transform:translateY(20px)}.in{opacity:1;transform:none;transition:.8s ease}
+@media (max-width:900px){
+ .hero .wrap,.band .wrap,.visit .wrap,.two{grid-template-columns:1fr;gap:36px}
+ .hero .wrap{padding:10px 0 80px}
+ .frame{max-width:440px;margin:0 auto;padding:16px}
+ nav ul{display:none}.sticky{display:block}
+ section{padding:76px 0}
+}
+@media (max-width:560px){.wrap{width:calc(100% - 36px)}.box{padding:18px}.box .in2,.card div{padding:24px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="demo-bar" style="background:#143766;color:#ffffff;font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;position:relative;z-index:60">Prévia de demonstração criada por Pietro Mathei para a Cozinha da Mamma. Não é o site oficial.</div>
+<nav><div class="wrap"><a class="logo" href="#">Cozinha da Mamma</a>
+<ul><li><a href="#almoco">O almoço</a></li><li><a href="#casa">A casa</a></li><li><a href="#visita">Horários</a></li></ul></div></nav>
+<header class="hero"><div class="wrap">
+ <div>
+  <span class="kick">Av. dos Pescadores, de frente pro mar</span>
+  <h1>Almoço de mãe, com o mar na janela.</h1>
+  <p>Buffet caprichado e pratos à la carte no coração de Garopaba, com a dona recebendo cada cliente como se fosse da família.</p>
+  <div class="btns"><a class="btn btn-b" href="https://wa.me/5548999253003?text=Ol%C3%A1%2C%20Andr%C3%A9ia%21%20Vi%20o%20site%20da%20Cozinha%20da%20Mamma%20e%20queria%20uma%20informa%C3%A7%C3%A3o."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Reservar pelo WhatsApp</a><a class="btn btn-l" href="#almoco">Ver o almoço</a></div>
+  <div class="status" data-status></div>
+ </div>
+ <div class="frame tile" data-reveal><img src="https://images.unsplash.com/photo-1651323018466-b36b7df1d2b1?auto=format&fit=crop&w=1000&q=80" alt="Mesa com frutos do mar"></div>
+</div></header>
+
+<section id="almoco" style="padding-top:20px"><div class="wrap">
+ <h2 data-reveal>Dois jeitos de almoçar</h2>
+ <p class="lead" data-reveal>Pra quem quer se servir à vontade ou pra quem veio dividir uma travessa com a família.</p>
+ <div class="two">
+  <article class="card" data-reveal><img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1000&q=80" alt="Buffet com vários pratos" loading="lazy"><div><small>Todo dia no almoço</small><h3>Buffet</h3><p>Comida feita no dia, com opções de frutos do mar, pratos quentes e saladas. Almoço completo de frente pra praia.</p></div></article>
+  <article class="card" data-reveal><img src="https://images.unsplash.com/photo-1557267725-c530b236f446?auto=format&fit=crop&w=1000&q=80" alt="Camarões cozidos" loading="lazy"><div><small>À la carte</small><h3>Sequência de camarão</h3><p>A pedida pra dividir. Bem servida, dá pra três pessoas com folga, segundo quem já provou.</p></div></article>
+ </div>
+</div></section>
+
+<section class="band" id="casa"><div class="wrap">
+ <div data-reveal>
+  <h2>Quem atende é a dona</h2>
+  <p>Na Cozinha da Mamma, é a Andréia quem recebe, indica o prato e confere se está tudo certo. É restaurante de família de verdade, com preço justo e comida com tempero de casa.</p>
+  <span class="perk">Mora em Garopaba? Pergunte pelo desconto</span>
+ </div>
+ <div class="quote" data-reveal><p>"Um luxo ser atendido pela dona."</p><cite>Avaliação no Google · nota 4,6 com quase 600 avaliações</cite></div>
+</div></section>
+
+<section class="visit" id="visita"><div class="wrap">
+ <div data-reveal>
+  <h2>Horários</h2>
+  <p class="lead">Almoço todos os dias, menos quarta.</p>
+  <ul class="days"><li class="hrow" data-day="1"><span>Segunda</span><span>11h às 15h</span></li>
+<li class="hrow" data-day="2"><span>Terça</span><span>11h às 15h</span></li>
+<li class="hrow" data-day="3"><span>Quarta</span><span>Fechado</span></li>
+<li class="hrow" data-day="4"><span>Quinta</span><span>11h às 15h</span></li>
+<li class="hrow" data-day="5"><span>Sexta</span><span>11h às 14h30</span></li>
+<li class="hrow" data-day="6"><span>Sábado</span><span>11h às 15h</span></li>
+<li class="hrow" data-day="0"><span>Domingo</span><span>11h às 15h</span></li></ul>
+ </div>
+ <div class="box tile" data-reveal><div class="in2">
+  <h3>Como chegar</h3>
+  <p>Av. dos Pescadores, 51, Centro, Garopaba, SC. Bem na beira-mar.</p>
+  <div class="btns"><a class="btn btn-b" href="https://wa.me/5548999253003?text=Ol%C3%A1%2C%20Andr%C3%A9ia%21%20Vi%20o%20site%20da%20Cozinha%20da%20Mamma%20e%20queria%20uma%20informa%C3%A7%C3%A3o."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> (48) 99925-3003</a><a class="btn btn-l" href="https://www.google.com/maps/place/?q=place_id:ChIJhxX-t6HRJpUR-FBNlkgGeVg" target="_blank" rel="noopener">Abrir no mapa</a></div>
+  <div class="status" data-status></div>
+ </div></div>
+</div></section>
+<footer><div class="wrap">Cozinha da Mamma Restaurante · Garopaba, SC</div></footer>
+<div class="sticky"><a class="btn btn-b" href="https://wa.me/5548999253003?text=Ol%C3%A1%2C%20Andr%C3%A9ia%21%20Vi%20o%20site%20da%20Cozinha%20da%20Mamma%20e%20queria%20uma%20informa%C3%A7%C3%A3o."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Reservar pelo WhatsApp</a></div>
+<script>
+(function(){
+var H=[[["11:00", "15:00"]], [["11:00", "15:00"]], [["11:00", "15:00"]], [], [["11:00", "15:00"]], [["11:00", "14:30"]], [["11:00", "15:00"]]];
+function m(s){var p=s.split(':');return +p[0]*60+ +p[1]}
+function fx(s){return s=='00:00'?'à meia-noite':'às '+f(s)}
+function f(s){var p=s.split(':');if(s=='00:00')return 'meia-noite';return p[1]=='00'?(+p[0])+'h':(+p[0])+'h'+p[1]}
+var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+var d=now.getDay(),t=now.getHours()*60+now.getMinutes(),msg='',open=false;
+(H[d]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(t>=o&&(c>o?t<c:true)){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+(H[(d+6)%7]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(c<=o&&t<c){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+if(!open){
+  var today=(H[d]||[]).filter(function(r){return m(r[0])>t})[0];
+  if(today){msg='Fechado agora, abre hoje às '+f(today[0])}
+  else{for(var i=1;i<8;i++){var dd=(d+i)%7;if((H[dd]||[]).length){var nm=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][dd];msg='Fechado agora, abre '+(i==1?'amanhã':nm)+' às '+f(H[dd][0][0]);break}}}
+}
+document.querySelectorAll('[data-status]').forEach(function(e){e.textContent=msg;e.classList.toggle('is-open',open)});
+document.querySelectorAll('[data-day="'+d+'"]').forEach(function(e){e.classList.add('today')});
+})();
+</script><script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(function(e){e.classList.add('pre');io.observe(e)});})();
+</script>
+</body></html>
