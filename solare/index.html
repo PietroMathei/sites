@@ -51,17 +51,17 @@ h2 .script{color:var(--orange);font-size:.72em}
 .sizes{list-style:none;margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .sizes li{background:#fff;border:2px solid #efe6d2;border-radius:18px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:500}
 .sizes li b{font-family:'Lilita One';font-weight:400;font-size:22px;color:var(--acai);white-space:nowrap}
-.sizes li:first-child{border-color:var(--acai);background:#f8eef8}
 .gelato{background:var(--navy);color:#fff;border-radius:48px;margin:0 16px}
 .gelato h2{color:#fff}
 .gelato .lead{color:#c9cdf0}
-.flav{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
-.flav span{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.22);padding:10px 18px;border-radius:99px;font-weight:500;font-size:16px}
-.flav span.hl{background:var(--sun);color:var(--navy);border-color:var(--sun);font-weight:700}
+.flav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 24px;margin-top:34px}
+.flav span{display:flex;align-items:center;gap:10px;font-weight:500;font-size:17px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.18)}
+.flav span:before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:var(--sun)}
+.flav span.hl em{font-style:normal;font-size:12px;font-weight:700;background:var(--sun);color:var(--navy);padding:2px 8px;border-radius:99px;white-space:nowrap}
 .gelato .row{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center}
 .gelato img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:30px}
 .pots{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
-.pots div{border:2px solid var(--sun);border-radius:18px;padding:12px 18px}
+.pots div{border-left:3px solid var(--sun);padding:4px 16px}
 .pots b{font-family:'Lilita One';font-weight:400;font-size:26px;color:var(--sun);display:block;line-height:1}
 .pots span{font-size:13px;color:#c9cdf0}
 .order{text-align:center}
@@ -84,7 +84,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  .gelato{margin:0 10px;border-radius:32px}
  .sun{width:min(380px,86%);margin-top:20px}
 }
-@media (max-width:560px){.wrap{width:calc(100% - 36px)}.sizes{grid-template-columns:1fr}.sun .badge{width:96px;height:96px;font-size:11.5px}.sun .badge b{font-size:26px}}
+@media (max-width:560px){.wrap{width:calc(100% - 36px)}.sizes{grid-template-columns:1fr}.flav{grid-template-columns:1fr 1fr}.sun .badge{width:96px;height:96px;font-size:11.5px}.sun .badge b{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .cart{background:#fff;padding:96px 0}
@@ -155,7 +155,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <div data-reveal>
   <h2>Sorvetes para levar <span class="script">pra casa</span></h2>
   <p class="lead">Potes térmicos com dois sabores. O de butiá, fruta da nossa região, é zero lactose.</p>
-  <div class="flav"><span class="hl">Butiá</span><span class="">Ninho trufado</span><span class="">Cupuaçu</span><span class="">Banana trufado</span><span class="">Frutas vermelhas</span><span class="">Iogurte grego</span><span class="">Chocolate ao leite</span><span class="">Flocos</span><span class="">Coco</span><span class="">Morango</span><span class="">Baunilha</span><span class="">Chocolate diet</span><span class="">Morango diet</span></div>
+  <div class="flav"><span class="hl">Butiá <em>zero lactose</em></span><span>Ninho trufado</span><span>Cupuaçu</span><span>Banana trufado</span><span>Frutas vermelhas</span><span>Iogurte grego</span><span>Chocolate ao leite</span><span>Flocos</span><span>Coco</span><span>Morango</span><span>Baunilha</span><span>Chocolate diet</span><span>Morango diet</span></div>
   <div class="pots"><div><b>300 ml</b><span>a partir de R$ 22,80</span></div><div><b>500 ml</b><span>a partir de R$ 30,40</span></div><div><b>720 ml</b><span>a partir de R$ 39,90</span></div></div>
  </div>
  <img src="https://images.unsplash.com/photo-1562790879-dfde82829db0?auto=format&fit=crop&w=900&q=80" alt="Casquinha de sorvete de chocolate" loading="lazy" data-reveal>
