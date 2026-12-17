@@ -228,11 +228,11 @@ $('send').onclick=function(){var r=render(),e=$('err');e.textContent='';
 if(!bag.length){e.textContent='Escolha pelo menos um item.';return}
 if(!$('c-nome').value.trim()){e.textContent='Coloque seu nome.';$('c-nome').focus();return}
 if(mode=='ent'&&!$('c-end').value.trim()){e.textContent='Coloque o endereço de entrega.';$('c-end').focus();return}
-var L=['*Novo pedido pelo site* 🍦',''];bag.forEach(function(it){L.push(it.q+'x '+it.name+' · '+brl(it.q*it.price))});
+var oid=String(Math.floor(100+Math.random()*900));var D={id:oid,t:Date.now(),m:mode=='ent'?'e':'r',f:FEE,n:$('c-nome').value.trim(),a:$('c-end').value.trim(),p:$('c-pag').value,c:$('c-pag').value=='Dinheiro'?$('c-troco').value.trim():'',o:$('c-obs').value.trim(),i:bag.map(function(it){return[it.q,it.name,it.price]})};var by=new TextEncoder().encode(JSON.stringify(D)),bs='';by.forEach(function(x){bs+=String.fromCharCode(x)});var link='https://pietromathei.github.io/sites/solare/comanda/#'+btoa(bs).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');var L=['*Novo pedido pelo site #'+oid+'* 🍦',''];bag.forEach(function(it){L.push(it.q+'x '+it.name+' · '+brl(it.q*it.price))});
 L.push('','Subtotal: '+brl(r.sub));
 if(mode=='ent'){L.push('Entrega: '+brl(r.fee));L.push('*Total: '+brl(r.sub+r.fee)+'*','','Endereço: '+$('c-end').value.trim())}else{L.push('*Total: '+brl(r.sub)+'*','','Retirada no Mercado Público')}
 L.push('Nome: '+$('c-nome').value.trim(),'Pagamento: '+$('c-pag').value+($('c-pag').value=='Dinheiro'&&$('c-troco').value?' (troco para R$ '+$('c-troco').value+')':''));
-if($('c-obs').value.trim())L.push('Obs: '+$('c-obs').value.trim());
+if($('c-obs').value.trim())L.push('Obs: '+$('c-obs').value.trim());L.push('','🖨️ Imprimir comanda:',link);
 window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(L.join('\n')),'_blank')};
 render();
 })();

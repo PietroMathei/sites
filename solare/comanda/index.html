@@ -1,0 +1,58 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comanda · Solare Sorveteria</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eceef4;color:#000;padding:20px}
+.bar{max-width:340px;margin:0 auto 14px;display:flex;gap:8px}
+.bar button{flex:1;padding:14px;border:0;border-radius:12px;background:#26306b;color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}
+.bar select{padding:12px;border-radius:12px;border:0;font:15px system-ui,sans-serif}
+.t{background:#fff;margin:0 auto;width:80mm;max-width:100%;padding:5mm 4mm;font-size:13px;line-height:1.35}
+.t.w58{width:58mm;font-size:11.5px}
+.c{text-align:center}
+.h{font-size:1.35em;font-weight:700;letter-spacing:.04em}
+.n{font-size:2.1em;font-weight:800;margin:2mm 0}
+.m{display:inline-block;border:2px solid #000;padding:1mm 3mm;font-weight:800;font-size:1.2em;margin-top:1mm}
+hr{border:0;border-top:1px dashed #000;margin:3mm 0}
+.it{display:flex;justify-content:space-between;gap:3mm;margin:1.5mm 0}.it span:last-child{white-space:nowrap}
+.it b{font-size:1.15em}
+.r{display:flex;justify-content:space-between}
+.tot{font-size:1.4em;font-weight:800}
+.lbl{font-weight:800}
+.obs{border:2px solid #000;padding:2mm;margin-top:2mm;font-weight:700}
+.err{max-width:340px;margin:40px auto;font:16px system-ui,sans-serif;text-align:center;color:#444}
+@media print{
+ @page{margin:0;size:80mm auto}
+ body{background:#fff;padding:0}
+ .bar{display:none}
+ .t{width:auto;padding:2mm 3mm}
+}
+</style></head><body>
+<div class="bar"><button type="button" onclick="window.print()">🖨️ Imprimir comanda</button><select id="sz" aria-label="Largura da bobina"><option value="80">80 mm</option><option value="58">58 mm</option></select></div>
+<div id="out"></div>
+<script>
+function brl(v){return 'R$ '+Number(v).toFixed(2).replace('.',',')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var o=document.getElementById('out');
+try{
+ var b=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+ var bytes=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)});
+ var d=JSON.parse(new TextDecoder().decode(bytes));
+ var sub=0,items=d.i.map(function(x){sub+=x[0]*x[2];return '<div class="it"><span><b>'+x[0]+'x</b> '+esc(x[1])+'</span><span>'+brl(x[0]*x[2])+'</span></div>'}).join('');
+ var fee=d.m=='e'?d.f:0;
+ var dt=new Date(d.t);
+ o.innerHTML='<div class="t" id="t"><div class="c"><div class="h">SOLARE SORVETERIA</div><div>Pedido pelo site</div><div class="n">#'+esc(d.id)+'</div>'
+ +'<div>'+dt.toLocaleDateString('pt-BR')+' '+dt.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'</div>'
+ +'<div class="m">'+(d.m=='e'?'ENTREGA':'RETIRADA')+'</div></div><hr>'
+ +items+(d.o?'<div class="obs">OBS: '+esc(d.o)+'</div>':'')+'<hr>'
+ +'<div class="r"><span>Subtotal</span><span>'+brl(sub)+'</span></div>'
+ +(d.m=='e'?'<div class="r"><span>Entrega</span><span>'+brl(fee)+'</span></div>':'')
+ +'<div class="r tot"><span>TOTAL</span><span>'+brl(sub+fee)+'</span></div><hr>'
+ +'<div><span class="lbl">Cliente:</span> '+esc(d.n)+'</div>'
+ +(d.m=='e'?'<div><span class="lbl">Endereço:</span> '+esc(d.a)+'</div>':'')
+ +'<div><span class="lbl">Pagamento:</span> '+esc(d.p)+(d.c?' (troco p/ R$ '+esc(d.c)+')':'')+'</div>'
+ +'<hr><div class="c">Obrigado pela preferência!</div></div>';
+ document.getElementById('sz').onchange=function(){document.getElementById('t').classList.toggle('w58',this.value=='58');var st=document.getElementById('pg');if(!st){st=document.createElement('style');st.id='pg';document.head.appendChild(st)}st.textContent='@media print{@page{size:'+this.value+'mm auto}}'};
+}catch(e){o.innerHTML='<p class="err">Comanda não encontrada. Abra pelo link que veio no pedido do WhatsApp.</p>';document.querySelector('.bar').style.display='none'}
+</script>
+</body></html>
