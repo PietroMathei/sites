@@ -97,6 +97,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .ck-item:hover{border-color:var(--sun)}
 .ck-item img{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none}
 .ck-t{flex:1;min-width:0}
+.pag-h{font-size:13px;opacity:.85;margin:6px 0 4px;line-height:1.35}
 .ck-note{background:var(--sun2);border-radius:12px;padding:10px 14px;font-size:14.5px;color:var(--navy);margin-bottom:14px}
 .ck-sub{font-weight:700;color:var(--orange);font-size:14px;margin:18px 0 8px}
 .ck-sub:first-child{margin-top:0}
@@ -201,6 +202,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    </div>
    <label for="c-nome">Seu nome</label><input id="c-nome" autocomplete="name">
    <label for="c-pag">Pagamento</label><select id="c-pag"><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option></select>
+   <p class="pag-h" id="pag-h"></p>
    <div id="troco-box" hidden><label for="c-troco">Troco para quanto?</label><input id="c-troco" inputmode="decimal" placeholder="Ex: 100"></div>
    <label for="c-obs">Observações</label><textarea id="c-obs" placeholder="Ex: interfone não funciona, chamar no portão, açaí bem gelado, mandar colher extra..."></textarea>
    <label for="c-cup">Cupom de desconto</label><div class="cup"><input id="c-cup" autocomplete="off" placeholder="Ex: TESTE5" style="text-transform:uppercase"><button type="button" id="cup-ok">Aplicar</button></div><p class="cupmsg" id="cup-msg"></p><div class="tot"><div><span>Subtotal</span><span id="t-sub">R$ 0,00</span></div><div><span>Entrega</span><span id="t-ent">R$ 0,00</span></div><div id="t-dline" hidden><span id="t-dlab">Cupom</span><span id="t-desc"></span></div><div class="big"><span>Total</span><span id="t-tot">R$ 0,00</span></div></div>
@@ -247,9 +249,10 @@ $('bag-empty').hidden=bag.length>0;
 
 var fee=mode=='ent'?FEE:0;var desc=0;if(cup&&sub>0){desc=cup.tipo=='pct'?sub*cup.v/100:Math.min(cup.v,sub)}$('t-dline').hidden=!desc;if(desc){$('t-dlab').textContent='Cupom '+cup.code;$('t-desc').textContent='- '+brl(desc)}
 $('t-sub').textContent=brl(sub);$('t-ent').textContent=mode=='ret'?'Retirada':brl(fee);$('t-tot').textContent=brl(sub+fee-desc);return{sub:sub,fee:fee,desc:desc}}
-function setMode(m){mode=m;$('m-ent').setAttribute('aria-pressed',m=='ent');$('m-ret').setAttribute('aria-pressed',m=='ret');$('ent-box').hidden=m=='ret';render()}
+function setMode(m){mode=m;setTimeout(pagH);$('m-ent').setAttribute('aria-pressed',m=='ent');$('m-ret').setAttribute('aria-pressed',m=='ret');$('ent-box').hidden=m=='ret';render()}
 $('cup-ok').onclick=function(){var c=$('c-cup').value.trim().toUpperCase(),k=CUPONS[c],m=$('cup-msg');if(!c){cup=null;m.textContent='';render();return}if(!k||(k.ate&&new Date()>new Date(k.ate+'T23:59:59'))){cup=null;m.textContent='Cupom inválido ou expirado.';render();return}cup={code:c,tipo:k.tipo,v:k.v};m.textContent='Cupom aplicado: '+(k.tipo=='pct'?k.v+'% de desconto':brl(k.v)+' de desconto');render()};$('m-ent').onclick=function(){setMode('ent')};$('m-ret').onclick=function(){setMode('ret')};
-$('c-pag').onchange=function(){$('troco-box').hidden=this.value!='Dinheiro'};
+function pagH(){var v=$('c-pag').value,w=mode=='ent'?'na entrega':'na retirada';$('pag-h').textContent=v=='Pix'?'A loja envia a chave Pix pelo WhatsApp quando confirmar o pedido.':(v=='Dinheiro'?'Pagamento em dinheiro '+w+'.':'Pagamento '+w+', na maquininha.')}
+$('c-pag').onchange=function(){$('troco-box').hidden=this.value!='Dinheiro';pagH()};pagH();
 $('send').onclick=function(){var r=render(),e=$('err');e.textContent='';
 if(!bag.length){e.textContent='Escolha pelo menos um item.';return}
 if(!$('c-nome').value.trim()){e.textContent='Coloque seu nome.';$('c-nome').focus();return}
@@ -257,7 +260,7 @@ if(mode=='ent'&&!$('c-end').value.trim()){e.textContent='Coloque o endereço de 
 var oid=String(Math.floor(100+Math.random()*900));var D={id:oid,t:Date.now(),m:mode=='ent'?'e':'r',f:FEE,n:$('c-nome').value.trim(),a:$('c-end').value.trim(),p:$('c-pag').value,c:$('c-pag').value=='Dinheiro'?$('c-troco').value.trim():'',o:$('c-obs').value.trim(),d:r.desc||0,k:cup?cup.code:'',i:bag.map(function(it){return[it.q,it.name,it.price]})};var by=new TextEncoder().encode(JSON.stringify(D)),bs='';by.forEach(function(x){bs+=String.fromCharCode(x)});var link='https://pietromathei.github.io/sites/solare/comanda/#'+btoa(bs).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');var L=['*Novo pedido pelo site #'+oid+'* 🍦',''];bag.forEach(function(it){L.push(it.q+'x '+it.name+' · '+brl(it.q*it.price))});
 L.push('','Subtotal: '+brl(r.sub));if(r.desc)L.push('Cupom '+cup.code+': - '+brl(r.desc));
 if(mode=='ent'){L.push('Entrega: '+brl(r.fee));L.push('*Total: '+brl(r.sub+r.fee-r.desc)+'*','','Endereço: '+$('c-end').value.trim())}else{L.push('*Total: '+brl(r.sub-r.desc)+'*','','Retirada no Mercado Público')}
-L.push('Nome: '+$('c-nome').value.trim(),'Pagamento: '+$('c-pag').value+($('c-pag').value=='Dinheiro'&&$('c-troco').value?' (troco para R$ '+$('c-troco').value+')':''));
+L.push('Nome: '+$('c-nome').value.trim(),'Pagamento: '+$('c-pag').value+($('c-pag').value=='Pix'?' (enviar chave)':(mode=='ent'?' na entrega':' na retirada'))+($('c-pag').value=='Dinheiro'&&$('c-troco').value?' (troco para R$ '+$('c-troco').value+')':''));
 if($('c-obs').value.trim())L.push('Obs: '+$('c-obs').value.trim());L.push('','🖨️ Imprimir comanda:',link);
 window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(L.join('\n')),'_blank')};
 render();
