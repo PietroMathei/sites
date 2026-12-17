@@ -251,7 +251,7 @@ var fee=mode=='ent'?FEE:0;var desc=0;if(cup&&sub>0){desc=cup.tipo=='pct'?sub*cup
 $('t-sub').textContent=brl(sub);$('t-ent').textContent=mode=='ret'?'Retirada':brl(fee);$('t-tot').textContent=brl(sub+fee-desc);return{sub:sub,fee:fee,desc:desc}}
 function setMode(m){mode=m;setTimeout(pagH);$('m-ent').setAttribute('aria-pressed',m=='ent');$('m-ret').setAttribute('aria-pressed',m=='ret');$('ent-box').hidden=m=='ret';render()}
 $('cup-ok').onclick=function(){var c=$('c-cup').value.trim().toUpperCase(),k=CUPONS[c],m=$('cup-msg');if(!c){cup=null;m.textContent='';render();return}if(!k||(k.ate&&new Date()>new Date(k.ate+'T23:59:59'))){cup=null;m.textContent='Cupom inválido ou expirado.';render();return}cup={code:c,tipo:k.tipo,v:k.v};m.textContent='Cupom aplicado: '+(k.tipo=='pct'?k.v+'% de desconto':brl(k.v)+' de desconto');render()};$('m-ent').onclick=function(){setMode('ent')};$('m-ret').onclick=function(){setMode('ret')};
-function pagH(){var v=$('c-pag').value,w=mode=='ent'?'na entrega':'na retirada';$('pag-h').textContent=v=='Pix'?'A loja envia a chave Pix pelo WhatsApp quando confirmar o pedido.':(v=='Dinheiro'?'Pagamento em dinheiro '+w+'.':'Pagamento '+w+', na maquininha.')}
+function pagH(){var v=$('c-pag').value,w=mode=='ent'?'na entrega':'na retirada';$('pag-h').textContent='Você paga '+w+'.'+(v=='Dinheiro'?' Se precisar de troco, avise abaixo.':'')}
 $('c-pag').onchange=function(){$('troco-box').hidden=this.value!='Dinheiro';pagH()};pagH();
 $('send').onclick=function(){var r=render(),e=$('err');e.textContent='';
 if(!bag.length){e.textContent='Escolha pelo menos um item.';return}
@@ -260,7 +260,7 @@ if(mode=='ent'&&!$('c-end').value.trim()){e.textContent='Coloque o endereço de 
 var oid=String(Math.floor(100+Math.random()*900));var D={id:oid,t:Date.now(),m:mode=='ent'?'e':'r',f:FEE,n:$('c-nome').value.trim(),a:$('c-end').value.trim(),p:$('c-pag').value,c:$('c-pag').value=='Dinheiro'?$('c-troco').value.trim():'',o:$('c-obs').value.trim(),d:r.desc||0,k:cup?cup.code:'',i:bag.map(function(it){return[it.q,it.name,it.price]})};var by=new TextEncoder().encode(JSON.stringify(D)),bs='';by.forEach(function(x){bs+=String.fromCharCode(x)});var link='https://pietromathei.github.io/sites/solare/comanda/#'+btoa(bs).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');var L=['*Novo pedido pelo site #'+oid+'* 🍦',''];bag.forEach(function(it){L.push(it.q+'x '+it.name+' · '+brl(it.q*it.price))});
 L.push('','Subtotal: '+brl(r.sub));if(r.desc)L.push('Cupom '+cup.code+': - '+brl(r.desc));
 if(mode=='ent'){L.push('Entrega: '+brl(r.fee));L.push('*Total: '+brl(r.sub+r.fee-r.desc)+'*','','Endereço: '+$('c-end').value.trim())}else{L.push('*Total: '+brl(r.sub-r.desc)+'*','','Retirada no Mercado Público')}
-L.push('Nome: '+$('c-nome').value.trim(),'Pagamento: '+$('c-pag').value+($('c-pag').value=='Pix'?' (enviar chave)':(mode=='ent'?' na entrega':' na retirada'))+($('c-pag').value=='Dinheiro'&&$('c-troco').value?' (troco para R$ '+$('c-troco').value+')':''));
+L.push('Nome: '+$('c-nome').value.trim(),'Pagamento: '+$('c-pag').value+(mode=='ent'?' na entrega':' na retirada')+($('c-pag').value=='Dinheiro'&&$('c-troco').value?' (troco para R$ '+$('c-troco').value+')':''));
 if($('c-obs').value.trim())L.push('Obs: '+$('c-obs').value.trim());L.push('','🖨️ Imprimir comanda:',link);
 window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(L.join('\n')),'_blank')};
 render();
