@@ -92,14 +92,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .ck{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;margin-top:40px;align-items:start}
 .ck-group{margin-bottom:28px}
 .ck-group h3{font-family:'Lilita One';font-size:24px;color:var(--navy);margin-bottom:12px;font-weight:400}
-.ck-item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;border:2px solid #f3ead6;border-radius:16px;margin-bottom:10px;background:var(--white)}
+.ck-item{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 10px;border:2px solid #f3ead6;border-radius:18px;margin-bottom:10px;background:#fff;transition:border-color .2s}
+.ck-item:hover{border-color:var(--sun)}
+.ck-item img{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none}
+.ck-t{flex:1;min-width:0}
+.ck-note{background:var(--sun2);border-radius:12px;padding:10px 14px;font-size:14.5px;color:var(--navy);margin-bottom:14px}
+.ck-sub{font-weight:700;color:var(--orange);font-size:14px;margin:18px 0 8px}
+.ck-sub:first-child{margin-top:0}
 .ck-item b{display:block;font-size:16px}
-.ck-item span{color:#6b6f86;font-size:14.5px}
+.ck-item span{color:var(--navy);font-size:15px;font-weight:700}
 .qty{display:flex;align-items:center;gap:10px;flex:none}
 .qty button{width:36px;height:36px;border-radius:50%;border:0;background:var(--sun);color:var(--navy);font-size:20px;font-weight:700;cursor:pointer}
 .qty button:disabled{opacity:.35;cursor:default}
 .qty output{min-width:18px;text-align:center;font-weight:700}
 .pote{padding:18px;border:2px solid #f3ead6;border-radius:16px;background:var(--white)}
+.pote-h{display:flex;gap:14px;align-items:center}.pote-h img{width:64px;height:64px;border-radius:14px;object-fit:cover}.pote-h b{display:block}.pote-h span{color:#6b6f86;font-size:14px}
 .pote .r{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
 .ck label{display:block;font-size:13.5px;font-weight:700;color:var(--navy);margin:12px 0 6px}
 .ck select,.ck input,.ck textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid #eee3cc;background:#fff;color:#222}
@@ -168,9 +175,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <p class="lead" data-reveal>Escolha, diga se é entrega ou retirada e envie. O pedido chega pronto no WhatsApp da Solare.</p>
  <div class="ck">
   <div>
-   <div class="ck-group"><h3>Açaí</h3><div id="ck-acai"></div><p class="lead" style="font-size:14.5px;margin:6px 0 0">Até 4 acompanhamentos grátis, a partir do 5º é R$ 3,00 cada.</p></div>
+   <div class="ck-group"><h3>Açaí</h3><p class="ck-note">🍓 Todo açaí vem com até 4 acompanhamentos grátis. A partir do 5º, R$ 3,00 cada.</p><div id="ck-acai"></div></div>
    <div class="ck-group"><h3>Pote de sorvete (2 sabores)</h3>
     <div class="pote">
+     <div class="pote-h"><img src="https://images.unsplash.com/photo-1629385744299-74b9cf013f52?auto=format&fit=crop&w=200&q=80" alt=""><div><b>Escolha o tamanho e 2 sabores</b><span>300 ml, 500 ml ou 720 ml</span></div></div>
      <div class="r">
       <div><label for="p-size">Tamanho</label><select id="p-size"></select></div>
       <div><label for="p-f1">1º sabor</label><select id="p-f1"></select></div>
@@ -202,19 +210,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <script>
 (function(){
 var PHONE='5548992169803';
-var ACAI=[["Copo 300 ml", 15.1], ["Copo 500 ml", 22.7], ["Marmitão 500 ml", 26.12], ["Marmitão 750 ml", 35.62], ["Marmitão 1 litro", 44.55], ["Pote térmico 300 ml", 20.9], ["Pote térmico 500 ml", 24.6], ["Pote térmico 720 ml", 31.25], ["Batido c/ banana · copo 300 ml", 17.0], ["Batido c/ banana · copo 500 ml", 22.7], ["Batido c/ banana · pote 300 ml", 21.85], ["Batido c/ banana · pote 500 ml", 23.75], ["Batido c/ banana · pote 720 ml", 32.3]];
-var POTES=[['300 ml',22.80],['500 ml',30.40],['720 ml',39.90]];
+var ACAI=[["Copo 300 ml", 15.1, "copo"], ["Copo 500 ml", 22.7, "copo"], ["Marmitão 500 ml", 26.12, "marm"], ["Marmitão 750 ml", 35.62, "marm"], ["Marmitão 1 litro", 44.55, "marm"], ["Pote térmico 300 ml", 20.9, "pote"], ["Pote térmico 500 ml", 24.6, "pote"], ["Pote térmico 720 ml", 31.25, "pote"], ["Batido c/ banana · copo 300 ml", 17.0, "bat"], ["Batido c/ banana · copo 500 ml", 22.7, "bat"], ["Batido c/ banana · pote 300 ml", 21.85, "bat"], ["Batido c/ banana · pote 500 ml", 23.75, "bat"], ["Batido c/ banana · pote 720 ml", 32.3, "bat"]];
+var POTES=[['300 ml',22.80,24.70],['500 ml',30.40,32.30],['720 ml',39.90,41.80]];
 var FLAV=["Butiá", "Ninho trufado", "Cupuaçu", "Banana trufado", "Frutas vermelhas", "Iogurte grego", "Chocolate ao leite", "Flocos", "Coco", "Morango", "Baunilha", "Chocolate diet", "Morango diet"];
 var FEE=3;var CUPONS={'TESTE5':{tipo:'valor',v:5,ate:'2027-12-31',nome:'cupom de teste'}};var cup=null;
 var bag=[],mode='ent';
 function brl(v){return 'R$ '+v.toFixed(2).replace('.',',')}
 function $(i){return document.getElementById(i)}
 var ac=$('ck-acai');
-var TOPS=["Granola", "Leite em pó", "Leite condensado", "Banana", "Morango", "Kiwi", "Manga", "Uva", "Paçoca", "Amendoim", "Castanha", "Coco ralado", "Confete", "Granulado", "Ovomaltine", "Sucrilhos", "Bis", "Chocoball", "Gotas de chocolate", "Creme de ninho", "Nutella", "Calda de chocolate", "Calda de morango", "Mel"],FREE=4,EXTRA=3,cur=null;ACAI.forEach(function(a,i){var d=document.createElement('div');d.className='ck-item';d.innerHTML='<div><b>'+a[0]+'</b><span>'+brl(a[1])+' · até '+FREE+' acompanhamentos grátis</span></div><button type="button" class="add">Adicionar</button>';d.querySelector('button').onclick=function(){openMod(a)};ac.appendChild(d)});var tops=$('tops');TOPS.forEach(function(t,i){var l=document.createElement('label');l.innerHTML='<input type="checkbox" value="'+t+'"><span>'+t+'</span><small></small>';tops.appendChild(l)});tops.addEventListener('change',upd);function sel(){return [].slice.call(tops.querySelectorAll('input:checked')).map(function(x){return x.value})}function upd(){var n=sel().length,ex=Math.max(0,n-FREE);$('mod-c').textContent=n<=FREE?(n+' de '+FREE+' grátis escolhidos'):(FREE+' grátis + '+ex+' extra'+(ex>1?'s':'')+' (+ '+brl(ex*EXTRA)+')');var full=n>=FREE;tops.querySelectorAll('label').forEach(function(l){var c=l.querySelector('input').checked;l.querySelector('small').textContent=(!c&&full)?'+ '+brl(EXTRA):''});$('mod-ok').textContent='Adicionar · '+brl(cur[1]+ex*EXTRA)}function openMod(a){cur=a;tops.querySelectorAll('input').forEach(function(x){x.checked=false});$('mod-s').textContent=a[0]+' · '+brl(a[1]);upd();$('mod').hidden=false;document.body.style.overflow='hidden';tops.querySelector('input').focus()}function closeMod(){$('mod').hidden=true;document.body.style.overflow=''}$('mod-x').onclick=closeMod;$('mod').addEventListener('click',function(e){if(e.target.id=='mod')closeMod()});document.addEventListener('keydown',function(e){if(e.key=='Escape'&&!$('mod').hidden)closeMod()});$('mod-ok').onclick=function(){var t=sel(),ex=Math.max(0,t.length-FREE);var nm=cur[0]+(t.length?' ('+t.slice(0,FREE).join(', ')+(ex?' + extra: '+t.slice(FREE).join(', '):'')+')':' (sem acompanhamentos)');chg('a'+nm,nm,cur[1]+ex*EXTRA,1);closeMod()};
+var TOPS=["Granola", "Leite em pó", "Leite condensado", "Banana", "Morango", "Kiwi", "Manga", "Uva", "Paçoca", "Amendoim", "Castanha", "Coco ralado", "Confete", "Granulado", "Ovomaltine", "Sucrilhos", "Bis", "Chocoball", "Gotas de chocolate", "Creme de ninho", "Nutella", "Calda de chocolate", "Calda de morango", "Mel"],FREE=4,EXTRA=3,cur=null;var GROUPS=[["copo", "No copo", "https://images.unsplash.com/photo-1615478503562-ec2d8aa0e24e?auto=format&fit=crop&w=200&q=80"], ["marm", "Marmitão", "https://images.unsplash.com/photo-1627308594190-a057cd4bfac8?auto=format&fit=crop&w=200&q=80"], ["pote", "Pote térmico", "https://images.unsplash.com/photo-1771371000586-33abd2ce9e23?auto=format&fit=crop&w=200&q=80"], ["bat", "Batido com banana", "https://images.unsplash.com/photo-1684403620650-81dc661a69db?auto=format&fit=crop&w=200&q=80"]];GROUPS.forEach(function(g){var h=document.createElement('p');h.className='ck-sub';h.textContent=g[1];ac.appendChild(h);ACAI.filter(function(a){return a[2]==g[0]}).forEach(function(a){var d=document.createElement('div');d.className='ck-item';var nm=a[0].replace('Batido c/ banana · ','');nm=nm.charAt(0).toUpperCase()+nm.slice(1);d.innerHTML='<img src="'+g[2]+'" alt="" loading="lazy"><div class="ck-t"><b>'+nm+'</b><span>'+brl(a[1])+'</span></div><button type="button" class="add" aria-label="Adicionar '+a[0]+'">Adicionar</button>';d.querySelector('button').onclick=function(){openMod(a)};ac.appendChild(d)})});var tops=$('tops');TOPS.forEach(function(t,i){var l=document.createElement('label');l.innerHTML='<input type="checkbox" value="'+t+'"><span>'+t+'</span><small></small>';tops.appendChild(l)});tops.addEventListener('change',upd);function sel(){return [].slice.call(tops.querySelectorAll('input:checked')).map(function(x){return x.value})}function upd(){var n=sel().length,ex=Math.max(0,n-FREE);$('mod-c').textContent=n<=FREE?(n+' de '+FREE+' grátis escolhidos'):(FREE+' grátis + '+ex+' extra'+(ex>1?'s':'')+' (+ '+brl(ex*EXTRA)+')');var full=n>=FREE;tops.querySelectorAll('label').forEach(function(l){var c=l.querySelector('input').checked;l.querySelector('small').textContent=(!c&&full)?'+ '+brl(EXTRA):''});$('mod-ok').textContent='Adicionar · '+brl(cur[1]+ex*EXTRA)}function openMod(a){cur=a;tops.querySelectorAll('input').forEach(function(x){x.checked=false});$('mod-s').textContent=a[0]+' · '+brl(a[1]);upd();$('mod').hidden=false;document.body.style.overflow='hidden';tops.querySelector('input').focus()}function closeMod(){$('mod').hidden=true;document.body.style.overflow=''}$('mod-x').onclick=closeMod;$('mod').addEventListener('click',function(e){if(e.target.id=='mod')closeMod()});document.addEventListener('keydown',function(e){if(e.key=='Escape'&&!$('mod').hidden)closeMod()});$('mod-ok').onclick=function(){var t=sel(),ex=Math.max(0,t.length-FREE);var nm=cur[0]+(t.length?' ('+t.slice(0,FREE).join(', ')+(ex?' + extra: '+t.slice(FREE).join(', '):'')+')':' (sem acompanhamentos)');chg('a'+nm,nm,cur[1]+ex*EXTRA,1);closeMod()};
 function opt(sel,arr,fn){arr.forEach(function(x){var o=document.createElement('option');o.textContent=fn?fn(x):x;sel.appendChild(o)})}
 opt($('p-size'),POTES,function(p){return p[0]+' · '+brl(p[1])});opt($('p-f1'),FLAV);opt($('p-f2'),FLAV);$('p-f2').selectedIndex=1;
 
-$('p-add').onclick=function(){var p=POTES[$('p-size').selectedIndex];var n='Pote '+p[0]+' ('+$('p-f1').value+' + '+$('p-f2').value+')';chg('p'+n,n,p[1],1)};
+$('p-add').onclick=function(){var p=POTES[$('p-size').selectedIndex],f1=$('p-f1').value,f2=$('p-f2').value,dt=/diet/i.test(f1+f2);var n='Pote '+p[0]+' ('+f1+' + '+f2+')';chg('p'+n,n,dt?p[2]:p[1],1)};
 function chg(id,name,price,d){var it=bag.find(function(x){return x.id==id});if(!it){if(d<0)return;it={id:id,name:name,price:price,q:0};bag.push(it)}it.q+=d;if(it.q<=0)bag=bag.filter(function(x){return x!==it});render()}
 function render(){var ul=$('bag-list');ul.innerHTML='';var sub=0;
 bag.forEach(function(it){sub+=it.q*it.price;var li=document.createElement('li');li.innerHTML='<span>'+it.q+'x '+it.name+' <button type="button">remover</button></span><span>'+brl(it.q*it.price)+'</span>';li.querySelector('button').onclick=function(){bag=bag.filter(function(x){return x!==it});render()};ul.appendChild(li)});
