@@ -56,11 +56,18 @@ h2 .script{color:var(--orange);font-size:.72em}
 .gelato h2{color:#fff}
 .gelato .lead{color:#c9cdf0}
 .flav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 24px;margin-top:34px}
-.flav span{display:flex;align-items:center;gap:10px;font-weight:500;font-size:17px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.18)}
+.flav span{display:flex;flex-wrap:wrap;min-width:0;align-items:center;gap:4px 10px;font-weight:500;font-size:17px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.18)}
 .flav span:before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:var(--sun)}
 .flav span.hl em{font-style:normal;font-size:12px;font-weight:700;background:var(--sun);color:var(--navy);padding:2px 8px;border-radius:99px;white-space:nowrap}
 .gelato .row{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center}
 .gelato img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:30px}
+.revs{padding:80px 0;background:var(--cream,#fffaf0)}
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:30px}
+.rv blockquote{margin:0;background:#fff;border:2px solid #f3ead6;border-radius:20px;padding:20px 20px 16px;position:relative}
+.rv blockquote:before{content:"C";color:var(--orange);font-family:Georgia,serif;font-size:48px;line-height:.6;display:block;margin:6px 0 2px}
+.rv p{font-size:16.5px;line-height:1.45;color:var(--navy)}
+.rv cite{display:block;margin-top:10px;font-style:normal;font-weight:600;font-size:14px;color:#6b6f86}
+.rv-l{display:inline-block;margin-top:22px;font-weight:600;color:var(--navy)}
 .pots{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
 .pots div{border-left:3px solid var(--sun);padding:4px 16px}
 .pots b{font-family:'Lilita One';font-weight:400;font-size:26px;color:var(--sun);display:block;line-height:1}
@@ -175,6 +182,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </div></section>
 
 
+<section class="revs" id="avaliacoes"><div class="wrap">
+ <h2>Quem toma, <span class="script">volta</span></h2>
+ <p class="lead"><b>4,5</b> no Google, com mais de 180 avaliações.</p>
+ <div class="rv">
+  <blockquote><p>O melhor sorvete de Laguna!! Sempre peço iogurte e butiá!! Eu amo</p><cite>Tatiane O.</cite></blockquote>
+  <blockquote><p>Peço toda semana no iFood e nunca decepciona, top sempre!</p><cite>Carolina V.</cite></blockquote>
+  <blockquote><p>Melhor sorvete que eu já comi na minha vida, o crepe então nem se fala, simplesmente maravilhoso</p><cite>Arthur F.</cite></blockquote>
+  <blockquote><p>Atendimento ótimo, sorvete maravilhoso. Realmente muito bom!</p><cite>Maria Isabelle A.</cite></blockquote>
+ </div>
+ <a class="rv-l" href="https://www.google.com/maps/place/?q=place_id:ChIJr3i9J29TIZURjd-ybcr2RbU" target="_blank" rel="noopener">Ver todas as avaliações no Google</a>
+</div></section>
 <section class="cart" id="pedido"><div class="wrap">
  <h2 data-reveal>Monte seu pedido <span class="script">sem taxa de app</span></h2>
  <p class="lead" data-reveal>Escolha, diga se é entrega ou retirada e envie. O pedido chega pronto no WhatsApp da Solare.</p>
