@@ -86,16 +86,55 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 }
 @media (max-width:560px){.wrap{width:calc(100% - 36px)}.sizes{grid-template-columns:1fr}.sun .badge{width:96px;height:96px;font-size:11.5px}.sun .badge b{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.cart{background:#fff;padding:96px 0}
+.cart h2 .script{color:var(--orange)}
+.ck{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;margin-top:40px;align-items:start}
+.ck-group{margin-bottom:28px}
+.ck-group h3{font-family:'Lilita One';font-size:24px;color:var(--navy);margin-bottom:12px;font-weight:400}
+.ck-item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;border:2px solid #f3ead6;border-radius:16px;margin-bottom:10px;background:var(--white)}
+.ck-item b{display:block;font-size:16px}
+.ck-item span{color:#6b6f86;font-size:14.5px}
+.qty{display:flex;align-items:center;gap:10px;flex:none}
+.qty button{width:36px;height:36px;border-radius:50%;border:0;background:var(--sun);color:var(--navy);font-size:20px;font-weight:700;cursor:pointer}
+.qty button:disabled{opacity:.35;cursor:default}
+.qty output{min-width:18px;text-align:center;font-weight:700}
+.pote{padding:18px;border:2px solid #f3ead6;border-radius:16px;background:var(--white)}
+.pote .r{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
+.ck label{display:block;font-size:13.5px;font-weight:700;color:var(--navy);margin:12px 0 6px}
+.ck select,.ck input,.ck textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid #eee3cc;background:#fff;color:#222}
+.ck textarea{min-height:70px;resize:vertical}
+.addp{margin-top:12px;width:100%;padding:13px;border-radius:12px;border:0;background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.bag{position:sticky;top:20px;background:var(--navy);color:#fff;border-radius:24px;padding:26px}
+.bag h3{font-family:'Lilita One';font-weight:400;font-size:28px;margin-bottom:10px}
+.bag ul{list-style:none;margin-bottom:12px}
+.bag li{display:flex;justify-content:space-between;gap:10px;}.bag li>span:last-child{white-space:nowrap}.bag li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:15px}
+.bag li button{background:none;border:0;color:var(--sun2);cursor:pointer;font:inherit;font-size:13px;text-decoration:underline}
+.bag .empty{color:#c5cae8;font-size:15px;padding:6px 0 12px}
+.bag label{color:var(--sun2)}
+.bag select,.bag input,.bag textarea{border-color:transparent}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{padding:11px;border-radius:12px;border:2px solid rgba(255,255,255,.3);background:none;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sun);color:var(--navy);border-color:var(--sun)}
+.tot{margin-top:16px;padding-top:14px;border-top:2px solid rgba(255,255,255,.25)}
+.tot div{display:flex;justify-content:space-between;font-size:15px;color:#dfe2f5;padding:2px 0}
+.tot .big{font-family:'Lilita One';font-size:30px;color:var(--sun);margin-top:6px}
+.send{margin-top:16px;width:100%;padding:16px;border:0;border-radius:999px;background:#25d366;color:#08331a;font:inherit;font-weight:800;font-size:16px;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px}
+.send:disabled{opacity:.45;cursor:default}
+.hint{font-size:12.5px;color:#c5cae8;margin-top:10px;text-align:center}
+.err{color:#ffb4a6;font-size:13.5px;margin-top:8px;min-height:1em}
+@media (max-width:900px){.ck{grid-template-columns:1fr}.bag{position:static}}
+@media (max-width:560px){.pote .r{grid-template-columns:1fr}}
 </style></head><body>
 <div class="demo-bar" style="background:#26306b;color:#ffe08a;font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;position:relative;z-index:60">Prévia de demonstração criada por Pietro Mathei para a Solare Sorveteria. Não é o site oficial.</div>
 <nav><div class="wrap"><a class="logo" href="#"><b>Solare</b><small>SORVETERIA</small></a>
  <ul><li><a href="#acai">Açaí</a></li><li><a href="#sorvetes">Sorvetes</a></li><li><a href="#pedir">Pedir</a></li></ul>
- <a class="btn b-or" href="https://pedido.anota.ai/loja/solare-sorveteria" target="_blank" rel="noopener">Pedir agora</a></div></nav>
+ <a class="btn b-or" href="#pedido">Fazer pedido</a></div></nav>
 <header class="hero"><div class="wrap">
  <div>
   <h1>Faz sol em Laguna. <span class="script">Bora gelar?</span></h1>
   <p>Açaí, sorvete, sundae, milk shake e picolé no Mercado Público. Para tomar de frente para a lagoa ou receber em casa.</p>
-  <div class="btns"><a class="btn b-navy" href="https://pedido.anota.ai/loja/solare-sorveteria" target="_blank" rel="noopener">Pedir delivery</a><a class="btn b-w" href="#acai">Ver o cardápio</a></div>
+  <div class="btns"><a class="btn b-navy" href="#pedido">Fazer pedido</a><a class="btn b-w" href="#acai">Ver o cardápio</a></div>
   <div class="status" data-status></div>
  </div>
  <div class="sun"><div class="rays"></div><img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=1100&q=80" alt="Casquinha de sorvete contra fundo amarelo" fetchpriority="high"><div class="badge"><span><b>4,5</b>no Google</span></div></div>
@@ -121,9 +160,88 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <img src="https://images.unsplash.com/photo-1562790879-dfde82829db0?auto=format&fit=crop&w=900&q=80" alt="Casquinha de sorvete de chocolate" loading="lazy" data-reveal>
 </div></section>
 
+
+<section class="cart" id="pedido"><div class="wrap">
+ <h2 data-reveal>Monte seu pedido <span class="script">sem taxa de app</span></h2>
+ <p class="lead" data-reveal>Escolha, diga se é entrega ou retirada e envie. O pedido chega pronto no WhatsApp da Solare.</p>
+ <div class="ck">
+  <div>
+   <div class="ck-group"><h3>Açaí</h3><div id="ck-acai"></div></div>
+   <div class="ck-group"><h3>Pote de sorvete (2 sabores)</h3>
+    <div class="pote">
+     <div class="r">
+      <div><label for="p-size">Tamanho</label><select id="p-size"></select></div>
+      <div><label for="p-f1">1º sabor</label><select id="p-f1"></select></div>
+      <div><label for="p-f2">2º sabor</label><select id="p-f2"></select></div>
+     </div>
+     <button class="addp" id="p-add" type="button">Adicionar pote</button>
+    </div>
+   </div>
+  </div>
+  <aside class="bag" aria-live="polite">
+   <h3>Seu pedido</h3>
+   <ul id="bag-list"></ul><p class="empty" id="bag-empty">Nada por aqui ainda. Escolha ao lado.</p>
+   <div class="seg" role="group" aria-label="Entrega ou retirada"><button type="button" id="m-ent" aria-pressed="true">Entrega</button><button type="button" id="m-ret" aria-pressed="false">Retirar</button></div>
+   <div id="ent-box">
+    <label for="c-bairro">Bairro</label><select id="c-bairro"></select>
+    <label for="c-end">Endereço</label><input id="c-end" autocomplete="street-address" placeholder="Rua, número, referência">
+   </div>
+   <label for="c-nome">Seu nome</label><input id="c-nome" autocomplete="name">
+   <label for="c-pag">Pagamento</label><select id="c-pag"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select>
+   <div id="troco-box" hidden><label for="c-troco">Troco para quanto?</label><input id="c-troco" inputmode="decimal" placeholder="Ex: 100"></div>
+   <label for="c-obs">Observações</label><textarea id="c-obs" placeholder="Acompanhamentos do açaí, sem leite condensado..."></textarea>
+   <div class="tot"><div><span>Subtotal</span><span id="t-sub">R$ 0,00</span></div><div><span>Entrega</span><span id="t-ent">R$ 0,00</span></div><div class="big"><span>Total</span><span id="t-tot">R$ 0,00</span></div></div>
+   <p class="err" id="err"></p>
+   <button class="send" id="send" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Enviar pedido pelo WhatsApp</button>
+   <p class="hint">Taxas de entrega de exemplo, a Solare confirma no WhatsApp.</p>
+  </aside>
+ </div>
+</div></section>
+<script>
+(function(){
+var PHONE='5548992169803';
+var ACAI=[["Marmitão 500 ml", 26.12], ["Marmitão 750 ml", 35.62], ["Marmitão 1 litro", 44.55], ["Copo 300 ml", 15.1], ["Copo 500 ml", 22.7], ["Batido com banana 500 ml", 23.75]];
+var POTES=[['300 ml',22.80],['500 ml',30.40],['720 ml',39.90]];
+var FLAV=["Butiá", "Ninho trufado", "Cupuaçu", "Banana trufado", "Frutas vermelhas", "Iogurte grego", "Chocolate ao leite", "Flocos", "Coco", "Morango", "Baunilha", "Chocolate diet", "Morango diet"];
+var BAIRROS=[['Centro',5],['Mar Grosso',7],['Magalhães',7],['Portinho',8],['Outro bairro (a combinar)',null]];
+var bag=[],mode='ent';
+function brl(v){return 'R$ '+v.toFixed(2).replace('.',',')}
+function $(i){return document.getElementById(i)}
+var ac=$('ck-acai');
+ACAI.forEach(function(a,i){var d=document.createElement('div');d.className='ck-item';
+d.innerHTML='<div><b>'+a[0]+'</b><span>'+brl(a[1])+'</span></div><div class="qty"><button type="button" aria-label="Remover '+a[0]+'">−</button><output>0</output><button type="button" aria-label="Adicionar '+a[0]+'">+</button></div>';
+var b=d.querySelectorAll('button');b[0].onclick=function(){chg('a'+i,a[0],a[1],-1)};b[1].onclick=function(){chg('a'+i,a[0],a[1],1)};ac.appendChild(d)});
+function opt(sel,arr,fn){arr.forEach(function(x){var o=document.createElement('option');o.textContent=fn?fn(x):x;sel.appendChild(o)})}
+opt($('p-size'),POTES,function(p){return p[0]+' · '+brl(p[1])});opt($('p-f1'),FLAV);opt($('p-f2'),FLAV);$('p-f2').selectedIndex=1;
+opt($('c-bairro'),BAIRROS,function(b){return b[0]+(b[1]!=null?' · '+brl(b[1]):'')});
+$('p-add').onclick=function(){var p=POTES[$('p-size').selectedIndex];var n='Pote '+p[0]+' ('+$('p-f1').value+' + '+$('p-f2').value+')';chg('p'+n,n,p[1],1)};
+function chg(id,name,price,d){var it=bag.find(function(x){return x.id==id});if(!it){if(d<0)return;it={id:id,name:name,price:price,q:0};bag.push(it)}it.q+=d;if(it.q<=0)bag=bag.filter(function(x){return x!==it});render()}
+function render(){var ul=$('bag-list');ul.innerHTML='';var sub=0;
+bag.forEach(function(it){sub+=it.q*it.price;var li=document.createElement('li');li.innerHTML='<span>'+it.q+'x '+it.name+' <button type="button">remover</button></span><span>'+brl(it.q*it.price)+'</span>';li.querySelector('button').onclick=function(){bag=bag.filter(function(x){return x!==it});render()};ul.appendChild(li)});
+$('bag-empty').hidden=bag.length>0;
+document.querySelectorAll('#ck-acai .ck-item').forEach(function(el,i){var it=bag.find(function(x){return x.id=='a'+i});el.querySelector('output').textContent=it?it.q:0;el.querySelector('button').disabled=!it});
+var b=BAIRROS[$('c-bairro').selectedIndex],fee=(mode=='ent'&&b[1])?b[1]:0;
+$('t-sub').textContent=brl(sub);$('t-ent').textContent=mode=='ret'?'Retirada':(b[1]==null?'A combinar':brl(fee));$('t-tot').textContent=brl(sub+fee);return{sub:sub,fee:fee,b:b}}
+function setMode(m){mode=m;$('m-ent').setAttribute('aria-pressed',m=='ent');$('m-ret').setAttribute('aria-pressed',m=='ret');$('ent-box').hidden=m=='ret';render()}
+$('m-ent').onclick=function(){setMode('ent')};$('m-ret').onclick=function(){setMode('ret')};
+$('c-bairro').onchange=render;$('c-pag').onchange=function(){$('troco-box').hidden=this.value!='Dinheiro'};
+$('send').onclick=function(){var r=render(),e=$('err');e.textContent='';
+if(!bag.length){e.textContent='Escolha pelo menos um item.';return}
+if(!$('c-nome').value.trim()){e.textContent='Coloque seu nome.';$('c-nome').focus();return}
+if(mode=='ent'&&!$('c-end').value.trim()){e.textContent='Coloque o endereço de entrega.';$('c-end').focus();return}
+var L=['*Novo pedido pelo site* 🍦',''];bag.forEach(function(it){L.push(it.q+'x '+it.name+' · '+brl(it.q*it.price))});
+L.push('','Subtotal: '+brl(r.sub));
+if(mode=='ent'){L.push('Entrega: '+r.b[0]+(r.b[1]!=null?' ('+brl(r.fee)+')':''));L.push('*Total: '+brl(r.sub+r.fee)+'*','','Endereço: '+$('c-end').value.trim())}else{L.push('*Total: '+brl(r.sub)+'*','','Retirada no Mercado Público')}
+L.push('Nome: '+$('c-nome').value.trim(),'Pagamento: '+$('c-pag').value+($('c-pag').value=='Dinheiro'&&$('c-troco').value?' (troco para R$ '+$('c-troco').value+')':''));
+if($('c-obs').value.trim())L.push('Obs: '+$('c-obs').value.trim());
+window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(L.join('\n')),'_blank')};
+render();
+})();
+</script>
+
 <section class="order" id="pedir"><div class="wrap">
- <h2 data-reveal>Peça do jeito <span class="script">mais fácil</span></h2>
- <div class="btns" data-reveal><a class="btn b-or" href="https://pedido.anota.ai/loja/solare-sorveteria" target="_blank" rel="noopener">Cardápio e delivery</a><a class="btn b-navy" href="https://www.ifood.com.br/delivery/laguna-sc/solare---acai-e-sorvetes-centro/b5f82616-bb37-4453-8c7e-d5b0f3719d31" target="_blank" rel="noopener">Pedir no iFood</a><a class="btn b-w" href="https://wa.me/5548992169803?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Solare%20e%20quero%20fazer%20um%20pedido."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> WhatsApp</a></div>
+ <h2 data-reveal>Onde e <span class="script">quando</span></h2>
+ <div class="btns" data-reveal><a class="btn b-or" href="#pedido">Fazer pedido pelo site</a><a class="btn b-w" href="https://wa.me/5548992169803?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Solare%20e%20quero%20fazer%20um%20pedido."><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> WhatsApp</a><a class="btn b-w" href="https://www.ifood.com.br/delivery/laguna-sc/solare---acai-e-sorvetes-centro/b5f82616-bb37-4453-8c7e-d5b0f3719d31" target="_blank" rel="noopener">Também no iFood</a></div>
  <div class="info">
   <div data-reveal><h3>Onde estamos</h3><p>Mercado Público de Laguna, Centro, de frente para a Lagoa.</p><p style="margin-top:10px"><a href="https://www.google.com/maps/place/?q=place_id:ChIJr3i9J29TIZURjd-ybcr2RbU" target="_blank" rel="noopener">Abrir no mapa</a></p></div>
   <div data-reveal><h3>Quando</h3><p>Todos os dias, das 11h às 20h.</p><div class="status" data-status></div></div>
@@ -131,7 +249,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  </div>
 </div></section>
 <footer><div class="wrap"><span>Solare Sorveteria, Mercado Público de Laguna, SC</span><span>Preços de referência do cardápio digital.</span></div></footer>
-<div class="sticky"><a class="btn b-or" href="https://pedido.anota.ai/loja/solare-sorveteria" target="_blank" rel="noopener">Pedir delivery</a></div>
+<div class="sticky"><a class="btn b-or" href="#pedido">Fazer pedido</a></div>
 <script>
 (function(){
 var H=[[["11:00", "20:00"]], [["11:00", "20:00"]], [["11:00", "20:00"]], [["11:00", "20:00"]], [["11:00", "20:00"]], [["11:00", "20:00"]], [["11:00", "20:00"]]];
