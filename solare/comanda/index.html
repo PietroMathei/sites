@@ -47,7 +47,8 @@ try{
  +items+(d.o?'<div class="obs">OBS: '+esc(d.o)+'</div>':'')+'<hr>'
  +'<div class="r"><span>Subtotal</span><span>'+brl(sub)+'</span></div>'
  +(d.m=='e'?'<div class="r"><span>Entrega</span><span>'+brl(fee)+'</span></div>':'')
- +'<div class="r tot"><span>TOTAL</span><span>'+brl(sub+fee)+'</span></div><hr>'
+ +(d.d?'<div class="r"><span>Cupom '+esc(d.k)+'</span><span>- '+brl(d.d)+'</span></div>':'')
+ +'<div class="r tot"><span>TOTAL</span><span>'+brl(sub+fee-(d.d||0))+'</span></div><hr>'
  +'<div><span class="lbl">Cliente:</span> '+esc(d.n)+'</div>'
  +(d.m=='e'?'<div><span class="lbl">Endereço:</span> '+esc(d.a)+'</div>':'')
  +'<div><span class="lbl">Pagamento:</span> '+esc(d.p)+(d.c?' (troco p/ R$ '+esc(d.c)+')':'')+'</div>'
