@@ -137,6 +137,9 @@ section.pad{padding-top:96px;padding-bottom:96px}
 .field textarea,.field>input{width:100%;font:inherit;padding:14px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);resize:vertical}
 .rec{display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
 .rec-note{background:var(--mint);color:var(--green-d);font-weight:600;font-size:15px;padding:12px 14px;border-radius:12px;margin:18px 0 0}
+.cupr{display:flex;gap:8px}.cupr input{flex:1;min-width:0;font:inherit;padding:14px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);text-transform:uppercase}
+.cupr .btn{padding:12px 18px}
+.cupmsg{margin:8px 0 0;font-size:14.5px;font-weight:600;min-height:22px}.cupmsg.ok{color:var(--green-d)}.cupmsg.bad{color:#c0392b}
 .sum{position:sticky;top:96px;background:var(--navy);color:#fff;border-radius:22px;padding:28px}
 .sum .launch{background:rgba(14,154,116,.18);color:#7fe7c4;font-weight:700;font-size:13.5px;padding:6px 10px;border-radius:8px;display:inline-block;margin-bottom:16px}
 .sum ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px;font-size:15px;color:#c9d4e2}
@@ -355,6 +358,11 @@ footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px
     <label for="dom">Qual endereço você quer pro site?</label>
     <div class="dom"><span>www.</span><input id="dom" placeholder="seunegocio" autocomplete="off" spellcheck="false"><span>.com.br</span></div>
    </div>
+   <div class="field">
+    <label for="cup">Tem um cupom de desconto?</label>
+    <div class="cupr"><input id="cup" placeholder="Digite o cupom" autocomplete="off" spellcheck="false"><button type="button" class="btn dark" id="cup-go">Aplicar</button></div>
+    <p class="cupmsg" id="cup-msg" aria-live="polite"></p>
+   </div>
   </div>
   <aside class="sum" aria-label="Resumo do seu site">
    <span class="launch">Lançamento: 15% off até 31 de janeiro</span>
@@ -432,7 +440,7 @@ var SETS={
  food:[B.food,["ped","Pedidos pelo WhatsApp","Carrinho com entrega ou retirada e comanda pra imprimir",320],COMMON.cup,COMMON.vid,["pai","Painel de pedidos","Tela de pedidos com impressão automática",280],COMMON.fid,COMMON.qr,COMMON.ava,COMMON.lng],
  book:[B.book,["ped","Agendamento pelo WhatsApp","Cliente escolhe serviço, dia e horário",320],COMMON.cup,COMMON.vid,["pai","Agenda organizada","Tela com os horários marcados do dia",280],COMMON.fid,COMMON.gal,COMMON.ava,COMMON.lng],
  shop:[B.shop,["ped","Catálogo com pedidos","Cliente monta a lista e manda no WhatsApp",320],COMMON.cup,COMMON.vid,["pai","Ofertas da semana","Página de promoções fácil de atualizar",280],COMMON.fid,COMMON.qr,COMMON.gal,COMMON.lng]};
-var LAUNCH=.15,kind='food',other=false,bizName='Restaurante ou lanchonete',styleName='Moderno e limpo',sel={site:1},recs={};
+var COUPONS={FARMACIA15:.15},coupon=null,LAUNCH=.15,kind='food',other=false,bizName='Restaurante ou lanchonete',styleName='Moderno e limpo',sel={site:1},recs={};
 var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>';
 var STEP=[0,.05,.10,.15,.20,.25];
 function stepRate(i){return STEP[Math.min(i,STEP.length-1)]}
@@ -446,9 +454,10 @@ function calc(){var items=SETS[kind].filter(function(o){return sel[o[0]]}),full=
  items.forEach(function(o){full+=o[3];L+='<li><span>'+o[1]+'</span><span>'+brl(o[3])+'</span></li>'});
  var add=items.filter(function(o){return !o[4]}).map(function(o){return o[3]}).sort(function(x,y){return y-x});
  add.forEach(function(p,i){var r=stepRate(i);disc+=p*r;if(r>maxR)maxR=r});
- var afterPack=full-disc,total=afterPack*(1-LAUNCH);
+ var afterPack=full-disc,total=afterPack*(1-LAUNCH)*(coupon?1-COUPONS[coupon]:1);
  if(disc)L+='<li><span>Desconto progressivo</span><span>− '+brl(disc)+'</span></li>';
  L+='<li><span>Lançamento</span><span>− 15%</span></li>';
+ if(coupon)L+='<li><span>Cupom '+coupon+'</span><span>− '+Math.round(COUPONS[coupon]*100)+'%</span></li>';
  document.getElementById('lines').innerHTML=L;
  document.getElementById('was').textContent=brl(full);
  document.getElementById('total').textContent=brl(total);
@@ -477,14 +486,23 @@ document.querySelectorAll('#biz button').forEach(function(b){b.onclick=function(
  other=b.dataset.k=='other';document.getElementById('other').hidden=!other;bizName=b.textContent;
  if(other){guess();if(!document.getElementById('o-desc').value)drawOpts();document.getElementById('o-desc').focus();return}
  recs={};kind=b.dataset.k;drawOpts()}});
+function norm(v){return (v||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]/g,'')}
+function applyCoupon(v,quiet){var c=norm(v),m=document.getElementById('cup-msg');
+ if(!c){coupon=null;m.textContent='';m.className='cupmsg';calc();return}
+ if(COUPONS[c]){coupon=c;document.getElementById('cup').value=c;m.textContent='Cupom '+c+' aplicado: '+Math.round(COUPONS[c]*100)+'% de desconto no seu site.';m.className='cupmsg ok'}
+ else{coupon=null;if(!quiet){m.textContent='Esse cupom não existe ou já expirou.';m.className='cupmsg bad'}}
+ calc()}
+document.getElementById('cup-go').onclick=function(){applyCoupon(document.getElementById('cup').value)};
+document.getElementById('cup').addEventListener('keydown',function(e){if(e.key=='Enter'){e.preventDefault();applyCoupon(this.value)}});
 var dom=document.getElementById('dom');
 dom.addEventListener('input',function(){var v=dom.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9-]/g,'');if(v!=dom.value)dom.value=v;document.getElementById('err').textContent=''});
 document.getElementById('go').onclick=function(){var c=calc(),e=document.getElementById('err'),od=document.getElementById('o-desc');
  if(other&&!od.value.trim()){e.textContent='Conte um pouco sobre o seu negócio no passo 1.1.';od.focus();return}
  if(!dom.value.trim()){e.textContent='Escreva o endereço que você quer pro site.';dom.focus();return}
- var t='Olá! Montei meu site no configurador da SiteFiel 😊\n\nNegócio: '+(other?'Outro – '+od.value.trim()+'\nEstilo: '+styleName+(document.getElementById('o-ref').value.trim()?'\nReferências: '+document.getElementById('o-ref').value.trim():''):bizName)+'\n\n'+c.items.map(function(o){return '• '+o[1]}).join('\n')+'\n\nEndereço desejado: www.'+dom.value+'.com.br\nValor: '+brl(c.total)+' (de '+brl(c.full)+') + R$ 49/mês\n\nPodemos conversar?';
+ var t='Olá! Montei meu site no configurador da SiteFiel 😊\n\nNegócio: '+(other?'Outro – '+od.value.trim()+'\nEstilo: '+styleName+(document.getElementById('o-ref').value.trim()?'\nReferências: '+document.getElementById('o-ref').value.trim():''):bizName)+'\n\n'+c.items.map(function(o){return '• '+o[1]}).join('\n')+'\n\nEndereço desejado: www.'+dom.value+'.com.br\nValor: '+brl(c.total)+' (de '+brl(c.full)+')'+(coupon?' com o cupom '+coupon:'')+' + R$ 49/mês\n\nPodemos conversar?';
  window.open(wa(t),'_blank')};
 drawOpts();
+try{var U=new URLSearchParams(location.search);if(/farm/i.test(U.get('nicho')||'')){var fb=[].filter.call(document.querySelectorAll('#biz button'),function(x){return /Farm/.test(x.textContent)})[0];if(fb)fb.click()}var qp=U.get('cupom');if(qp){applyCoupon(qp,true);if(coupon&&!location.hash)setTimeout(function(){document.getElementById('monte').scrollIntoView()},300)}}catch(e){}
 
 /* reveal */
 var R=[].slice.call(document.querySelectorAll('.reveal'));
