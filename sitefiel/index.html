@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SiteFiel | Sites e sistemas para o seu comércio</title>
+<meta name="description" content="Sites com pedidos, agendamento e catálogo direto no WhatsApp, sem comissão de aplicativo. Feitos à mão, revisados por gente, prontos em até 48h.">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f3b;--navy2:#13294b;--green:#0e9a74;--green-d:#0a7a5c;--mint:#e7f6f0;--paper:#f6f8f7;--line:#dfe6e3;--ink:#0b1f3b;--muted:#4c5b6e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(34px,4.6vw,56px);line-height:1;font-weight:800}
+.sub{color:var(--muted);font-size:18px;max-width:58ch;margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px Figtree,sans-serif;padding:16px 26px;border-radius:12px;border:0;cursor:pointer;text-decoration:none;background:var(--green);color:#fff;transition:background .15s}
+.btn:hover{background:var(--green-d)}
+.btn.dark{background:var(--navy)}.btn.dark:hover{background:var(--navy2)}
+.btn.line{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.btn svg{width:20px;height:20px}
+a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+/* nav */
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+nav .logo img{height:44px;width:auto}
+nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15.5px}
+nav ul a{text-decoration:none;color:var(--muted)}nav ul a:hover{color:var(--navy)}
+nav .btn{padding:12px 20px;font-size:15px}
+/* awning */
+.awning{height:34px;background:radial-gradient(circle at 50% 0,var(--green) 70%,transparent 71%) 0 0/68px 68px repeat-x;position:relative}
+.awning:before{content:'';position:absolute;left:0;right:0;top:0;height:17px;background:var(--green)}
+.awning.sm{height:22px;background-size:44px 44px}.awning.sm:before{height:11px}
+/* hero */
+.hero{background:var(--paper);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:0}
+.hero h1{font-size:clamp(44px,6.4vw,84px);line-height:.95;font-weight:800}
+.hero .lead{font-size:20px;color:var(--muted);max-width:44ch;margin:24px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.proof{display:flex;flex-wrap:wrap;gap:22px;margin:36px 0 64px;font-size:15px;color:var(--muted)}
+.proof b{display:block;font:800 26px 'Bricolage Grotesque',sans-serif;color:var(--navy)}
+.stage{position:relative;align-self:end;display:flex;justify-content:center;min-width:0}
+.store{width:min(420px,100%);background:#fff;border:3px solid var(--navy);border-bottom:0;border-radius:22px 22px 0 0;padding:0 26px;position:relative}
+.store .bar{height:30px;display:flex;gap:7px;align-items:center;padding-left:2px}
+.store .bar i{width:9px;height:9px;border-radius:50%;background:var(--navy)}
+.store .aw{margin:0 -26px;height:44px;background:radial-gradient(circle at 50% 0,var(--green) 69%,transparent 70%) 0 0/74px 74px repeat-x;position:relative}
+.store .aw:before{content:'';position:absolute;inset:0 0 auto;height:20px;background:var(--green)}
+.phone{margin:18px auto 0;width:272px;height:470px;border-radius:34px 34px 0 0;border:10px solid var(--navy);border-bottom:0;overflow:hidden;background:#fff;position:relative}
+.phone iframe{width:390px;height:680px;border:0;transform:scale(.6462);transform-origin:0 0;pointer-events:auto}
+.live{position:absolute;right:-8px;top:118px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:8px 12px;border-radius:10px;display:flex;align-items:center;gap:8px}
+.live:before{content:'';width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.25)}
+/* sections */
+section.pad{padding-top:96px;padding-bottom:96px}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.kind{border:1.5px solid var(--line);border-radius:18px;padding:24px;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;background:#fff}
+.kind .ic{width:48px;height:48px;border-radius:12px;background:var(--mint);display:grid;place-items:center;color:var(--green-d)}
+.kind .ic svg{width:26px;height:26px}
+.kind h3{font-size:20px;font-weight:700}
+.kind p{margin:4px 0 0;color:var(--muted);font-size:15.5px}
+/* how */
+.how{background:var(--navy);color:#fff}
+.how .sub{color:#b9c6d8}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:52px;counter-reset:s}
+.step{border-top:3px solid var(--green);padding-top:22px}
+.step b{font:800 54px/1 'Bricolage Grotesque',sans-serif;color:var(--green)}
+.step h3{font-size:22px;margin:12px 0 6px}
+.step p{margin:0;color:#c9d4e2}
+/* compare */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:44px;border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.vs>div{padding:30px}
+.vs .them{background:var(--paper)}
+.vs h3{font-size:20px;margin-bottom:14px}
+.vs ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.vs li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:16px}
+.vs .them li{color:var(--muted)}
+.vs li svg{width:22px;height:22px;margin-top:2px}
+/* case */
+.case{display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center;margin-top:44px}
+.case .phone{margin:0;height:520px;border-radius:34px;border-bottom:10px solid var(--navy)}
+.case .phone iframe{height:760px}
+.quote{font:500 clamp(24px,2.6vw,32px)/1.25 'Bricolage Grotesque',sans-serif;margin:0 0 20px}
+.feats{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
+.feats span{background:var(--mint);color:var(--green-d);font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px}
+/* plans */
+.plans-sec{background:var(--paper)}
+.toggle{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px;margin-top:28px}
+.toggle button{border:0;background:none;font:700 15px Figtree,sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.toggle button[aria-pressed=true]{background:var(--navy);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px;align-items:stretch}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column}
+.plan.hot{border:3px solid var(--green);position:relative;transform:translateY(-10px);box-shadow:0 24px 50px -30px rgba(11,31,59,.45)}
+.plan.hot .tag{position:absolute;top:-15px;left:30px;background:var(--green);color:#fff;font-weight:700;font-size:13.5px;padding:6px 12px;border-radius:999px}
+.plan h3{font-size:24px}
+.plan .for{color:var(--muted);font-size:15px;margin:4px 0 18px}
+.price{font:800 44px/1 'Bricolage Grotesque',sans-serif}
+.price small{font:600 15px Figtree,sans-serif;color:var(--muted)}
+.price-note{font-size:14px;color:var(--muted);margin:8px 0 22px;min-height:42px}
+.plan ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px;font-size:15.5px}
+.plan li{display:grid;grid-template-columns:22px 1fr;gap:10px}
+.plan li svg{width:20px;height:20px;color:var(--green);margin-top:3px}
+.plan .btn{margin-top:auto}
+/* builder */
+.builder{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;margin-top:44px;align-items:start}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:28px}
+.panel h3{font-size:19px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.panel h3 i{font:800 14px Figtree,sans-serif;font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chips button{border:1.5px solid var(--line);background:#fff;font:600 15px Figtree,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.opt{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;padding:16px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;cursor:pointer;user-select:none}
+.opt .box{width:26px;height:26px;border-radius:8px;border:2px solid #b9c5c0;display:grid;place-items:center}
+.opt .box svg{width:16px;height:16px;color:#fff;opacity:0}
+.opt[aria-checked=true]{border-color:var(--green);background:var(--mint)}
+.opt[aria-checked=true] .box{background:var(--green);border-color:var(--green)}.opt[aria-checked=true] .box svg{opacity:1}
+.opt.base{cursor:default}
+.opt b{display:block;font-size:16px}.opt small{color:var(--muted);font-size:14px}
+.opt .v{font-weight:700;white-space:nowrap}
+.field{margin-top:22px}
+.field label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.dom{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.dom input{flex:1;min-width:0;border:0;font:inherit;padding:14px;color:var(--ink)}
+.dom span{padding:0 14px;color:var(--muted);font-weight:600}
+.sum{position:sticky;top:96px;background:var(--navy);color:#fff;border-radius:22px;padding:28px}
+.sum .launch{background:rgba(14,154,116,.18);color:#7fe7c4;font-weight:700;font-size:13.5px;padding:6px 10px;border-radius:8px;display:inline-block;margin-bottom:16px}
+.sum ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px;font-size:15px;color:#c9d4e2}
+.sum li{display:flex;justify-content:space-between;gap:12px}
+.sum hr{border:0;border-top:1px solid rgba(255,255,255,.15);margin:16px 0}
+.was{color:#8fa0b8;text-decoration:line-through;font-size:16px}
+.total{font:800 46px/1 'Bricolage Grotesque',sans-serif;margin:4px 0}
+.save{color:#7fe7c4;font-weight:700;font-size:15px;min-height:24px}
+.nudge{background:#fff;color:var(--navy);border-radius:12px;padding:12px 14px;font-size:14.5px;font-weight:600;margin:16px 0;display:flex;gap:10px;align-items:flex-start}
+.nudge svg{width:20px;height:20px;flex:none;color:var(--green)}
+.monthly{font-size:14.5px;color:#c9d4e2;margin:0 0 20px}
+.sum .btn{width:100%}
+.err{color:#ffb4a8;font-size:14px;margin-top:10px;min-height:20px}
+/* faq */
+.faq{max-width:820px;margin-top:40px}
+details{border-bottom:1.5px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font:700 19px 'Bricolage Grotesque',sans-serif;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--green);font-size:26px;line-height:1}
+details[open] summary:after{content:'–'}
+details p{margin:12px 0 0;color:var(--muted)}
+/* end */
+.end{background:var(--green);color:#fff;text-align:center}
+.end h2{color:#fff;max-width:18ch;margin:0 auto}
+.end p{color:#d7f5ea;font-size:19px;margin:18px auto 30px;max-width:46ch}
+.end .btn{background:var(--navy)}.end .btn:hover{background:var(--navy2)}
+footer{background:var(--navy);color:#b9c6d8;font-size:14.5px;padding:40px 0 110px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px 10px}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:50;background:#25d366;color:#08331a;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+.wa-float svg{width:30px;height:30px}
+@media(max-width:980px){
+ nav ul{display:none}
+ .hero .wrap,.case,.builder{grid-template-columns:minmax(0,1fr)}
+ .kinds{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps,.plans{grid-template-columns:minmax(0,1fr)}
+ .plan.hot{transform:none}
+ .vs{grid-template-columns:minmax(0,1fr)}
+ .case .phone{margin:0 auto}
+ .sum{position:static}
+}
+@media(max-width:560px){
+ .kinds{grid-template-columns:minmax(0,1fr)}
+ nav .btn span{display:none}
+ nav .logo img{height:38px}
+ .live{right:0}
+ .opt{grid-template-columns:28px 1fr;}.opt .v{grid-column:2}
+}
+@media(prefers-reduced-motion:no-preference){.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+ <nav class="wrap" aria-label="Principal">
+  <a class="logo" href="#"><img src="img/logo.png" alt="SiteFiel, sites e sistemas locais" width="900" height="262"></a>
+  <ul><li><a href="#como">Como funciona</a></li><li><a href="#exemplo">Exemplo real</a></li><li><a href="#planos">Planos</a></li><li><a href="#monte">Monte o seu</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
+  <a class="btn" href="#" data-wa="Olá! Vim pelo site da SiteFiel e quero saber mais 😊"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8m8.4-18.2C18.1 1.3 15.1 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg><span>Falar no WhatsApp</span></a>
+ </nav>
+</header>
+<main>
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <h1>O site que atende seus clientes enquanto você atende o balcão.</h1>
+   <p class="lead">Pedidos, agendamentos e catálogo direto no seu WhatsApp, sem comissão de aplicativo. Feito à mão, revisado por gente de verdade e no ar em até 48 horas.</p>
+   <div class="cta"><a class="btn" href="#monte">Montar meu site</a><a class="btn line" href="#exemplo">Ver um site funcionando</a></div>
+   <div class="proof">
+    <div><b>48h</b>do pedido ao site no ar</div>
+    <div><b>0%</b>de comissão por pedido</div>
+    <div><b>Seu</b>domínio no seu CNPJ</div>
+   </div>
+  </div>
+  <div class="stage" aria-hidden="true">
+   <div class="store">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="aw"></div>
+    <div class="phone"><iframe src="../solare/" title="Site da Solare Sorveteria" loading="lazy" tabindex="-1"></iframe></div>
+    <div class="live">Funcionando agora</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="pad wrap" id="pra-quem">
+ <h2 class="reveal">Feito pro seu tipo de negócio.</h2>
+ <p class="sub reveal">Cada comércio vende de um jeito. O site acompanha: quem vende comida recebe pedidos, quem atende com hora marcada recebe agendamentos, quem tem vitrine mostra os produtos.</p>
+ <div class="kinds">
+  <div class="kind reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18M5 11a7 7 0 0 1 14 0M4 15h16l-1.5 5h-13z"/></svg></div><div><h3>Restaurantes e lanchonetes</h3><p>Cardápio com fotos, carrinho e pedido pronto no WhatsApp, com comanda pra imprimir.</p></div></div>
+  <div class="kind reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21l3-9M17 21l-3-9M8.5 8a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0"/></svg></div><div><h3>Sorveterias e docerias</h3><p>Monte o copo, escolha os sabores e os complementos, com o preço somando na hora.</p></div></div>
+  <div class="kind reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div><div><h3>Barbearias e salões</h3><p>O cliente escolhe o serviço e o horário, e o pedido de agendamento chega no seu WhatsApp.</p></div></div>
+  <div class="kind reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12zM6 6 5 3H2M9 20a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01"/></svg></div><div><h3>Mercados e lojas</h3><p>Catálogo de produtos e ofertas da semana, com pedido de entrega ou retirada.</p></div></div>
+  <div class="kind reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"/></svg></div><div><h3>Pousadas e serviços</h3><p>Fotos, comodidades e pedido de reserva ou orçamento sem precisar de intermediário.</p></div></div>
+  <div class="kind reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><h3>Qualquer comércio de rua</h3><p>Horário que mostra se está aberto agora, mapa, avaliações e botão de WhatsApp em destaque.</p></div></div>
+ </div>
+</section>
+
+<div class="awning" aria-hidden="true"></div>
+<section class="pad how" id="como">
+ <div class="wrap">
+  <h2 class="reveal">Do pedido ao site no ar em 3 passos.</h2>
+  <p class="sub reveal">Você não precisa entender nada de internet. A gente cuida de tudo e você só aprova.</p>
+  <div class="steps">
+   <div class="step reveal"><b>1</b><h3>Você monta</h3><p>Escolhe o que quer no site e manda logo, fotos e cardápio pelo WhatsApp.</p></div>
+   <div class="step reveal"><b>2</b><h3>A gente constrói</h3><p>Montamos o site com o seu visual e revisamos item por item: preço, horário, sabor.</p></div>
+   <div class="step reveal"><b>3</b><h3>Vai pro ar</h3><p>Em até 48h o site está no seu domínio, com cadeado de segurança, pronto pra receber cliente.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="pad wrap" id="exemplo">
+ <h2 class="reveal">Um site de verdade, não um modelo.</h2>
+ <div class="case">
+  <div class="phone reveal"><iframe src="../solare/" title="Site da Solare Sorveteria funcionando" loading="lazy"></iframe></div>
+  <div class="reveal">
+   <p class="quote">A Solare, sorveteria no Mercado Público de Laguna, recebe pedidos de açaí e sorvete montados pelo próprio cliente, direto no WhatsApp da loja.</p>
+   <p class="sub" style="margin:0">Mexe no celular ao lado: escolha um açaí, monte os complementos e veja o pedido sendo montado. É assim que fica o seu.</p>
+   <div class="feats"><span>Monte seu açaí</span><span>Preço na hora</span><span>Comanda impressa</span><span>Aberto ou fechado agora</span><span>Cupom de desconto</span></div>
+   <a class="btn dark" href="../solare/" target="_blank" rel="noopener">Abrir o site completo</a>
+  </div>
+ </div>
+
+ <div class="vs reveal">
+  <div class="them"><h3>Aplicativo de delivery</h3><ul>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Comissão em cada pedido</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Seu cliente vê os concorrentes do lado</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>O contato do cliente fica com o aplicativo</li>
+  </ul></div>
+  <div><h3>Site da SiteFiel</h3><ul>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#0e9a74" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Zero comissão, o valor do pedido é todo seu</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#0e9a74" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Só o seu negócio na tela</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#0e9a74" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>O cliente fala direto com você e volta a pedir</li>
+  </ul></div>
+ </div>
+</section>
+
+<section class="pad plans-sec" id="planos">
+ <div class="wrap">
+  <h2 class="reveal">Planos com preço aberto.</h2>
+  <p class="sub reveal">Sem surpresa e sem letra miúda. Pague à vista ou comece sem entrada, por mês.</p>
+  <div class="toggle" role="group" aria-label="Forma de pagamento"><button type="button" data-pay="vista" aria-pressed="true">À vista + R$ 49/mês</button><button type="button" data-pay="mes" aria-pressed="false">Sem entrada, por mês</button></div>
+  <div class="plans">
+   <div class="plan reveal">
+    <h3>Essencial</h3><p class="for">Pra ser encontrado e chamado no WhatsApp.</p>
+    <div class="price" data-v="497" data-m="69">R$ 497</div><p class="price-note" data-nv="pagamento único + R$ 49/mês de hospedagem e suporte" data-nm="por mês, sem entrada, mínimo de 12 meses">pagamento único + R$ 49/mês de hospedagem e suporte</p>
+    <ul>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Site completo no celular e no computador</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Cardápio ou serviços, horário e mapa</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Mostra se está aberto agora</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Domínio próprio no seu CNPJ</li>
+    </ul>
+    <a class="btn line" href="#" data-wa="Olá! Tenho interesse no plano Essencial da SiteFiel 😊">Quero o Essencial</a>
+   </div>
+   <div class="plan hot reveal">
+    <span class="tag">Mais escolhido</span>
+    <h3>Profissional</h3><p class="for">Pra vender e agendar sem pagar comissão.</p>
+    <div class="price" data-v="897" data-m="99">R$ 897</div><p class="price-note" data-nv="pagamento único + R$ 49/mês de hospedagem e suporte" data-nm="por mês, sem entrada, mínimo de 12 meses">pagamento único + R$ 49/mês de hospedagem e suporte</p>
+    <ul>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Tudo do Essencial</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Pedidos ou agendamentos direto no WhatsApp</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Comanda pronta pra imprimir</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Vídeo animado do seu negócio</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Cupons de desconto</li>
+    </ul>
+    <a class="btn" href="#" data-wa="Olá! Tenho interesse no plano Profissional da SiteFiel 😊">Quero o Profissional</a>
+   </div>
+   <div class="plan reveal">
+    <h3>Completo</h3><p class="for">Pra fazer o cliente voltar sempre.</p>
+    <div class="price" data-v="1497" data-m="149">R$ 1.497</div><p class="price-note" data-nv="pagamento único + R$ 49/mês de hospedagem e suporte" data-nm="por mês, sem entrada, mínimo de 12 meses">pagamento único + R$ 49/mês de hospedagem e suporte</p>
+    <ul>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Tudo do Profissional</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Painel de pedidos com impressão automática</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Programa de fidelidade com pontos</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Perfil do Google organizado</li>
+    </ul>
+    <a class="btn line" href="#" data-wa="Olá! Tenho interesse no plano Completo da SiteFiel 😊">Quero o Completo</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="pad wrap" id="monte">
+ <h2 class="reveal">Ou monte o seu, item por item.</h2>
+ <p class="sub reveal">Escolha só o que faz sentido pro seu negócio e veja o valor na hora. Levando mais itens, o desconto aumenta.</p>
+ <div class="builder">
+  <div class="panel">
+   <h3><i>1</i>Qual é o seu negócio?</h3>
+   <div class="chips" id="biz" role="group" aria-label="Tipo de negócio">
+    <button type="button" data-k="food" aria-pressed="true">Restaurante ou lanchonete</button>
+    <button type="button" data-k="food" aria-pressed="false">Sorveteria ou doceria</button>
+    <button type="button" data-k="book" aria-pressed="false">Barbearia ou salão</button>
+    <button type="button" data-k="shop" aria-pressed="false">Mercado ou loja</button>
+    <button type="button" data-k="book" aria-pressed="false">Pousada ou serviço</button>
+   </div>
+   <h3><i>2</i>O que você quer no site?</h3>
+   <div id="opts"></div>
+   <div class="field">
+    <label for="dom">Qual endereço você quer pro site?</label>
+    <div class="dom"><span>www.</span><input id="dom" placeholder="seunegocio" autocomplete="off" spellcheck="false"><span>.com.br</span></div>
+   </div>
+  </div>
+  <aside class="sum" aria-label="Resumo do seu site">
+   <span class="launch">Lançamento: 15% off até 31 de janeiro</span>
+   <ul id="lines"></ul>
+   <hr>
+   <div class="was" id="was"></div>
+   <div class="total" id="total" aria-live="polite" aria-atomic="true">R$ 0</div>
+   <div class="save" id="save"></div>
+   <div class="nudge" id="nudge" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/></svg><span id="nudge-t"></span></div>
+   <p class="monthly">+ R$ 49/mês de hospedagem, suporte e ajustes.</p>
+   <button class="btn" type="button" id="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8m8.4-18.2C18.1 1.3 15.1 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg>Enviar meu pedido</button>
+   <div class="err" id="err" role="alert"></div>
+  </aside>
+ </div>
+</section>
+
+<section class="pad plans-sec" id="duvidas">
+ <div class="wrap">
+  <h2 class="reveal">Dúvidas comuns</h2>
+  <div class="faq">
+   <details><summary>O domínio fica no meu nome?</summary><p>Sim. O endereço do site é registrado no CNPJ do seu negócio. Ele é seu, mesmo se um dia você sair da SiteFiel.</p></details>
+   <details><summary>Pra que serve a mensalidade?</summary><p>Ela cobre a hospedagem, o cadeado de segurança, o suporte pelo WhatsApp e os ajustes do dia a dia, como trocar um preço, um horário ou um sabor.</p></details>
+   <details><summary>Preciso ter computador ou entender de internet?</summary><p>Não. Tudo é combinado pelo WhatsApp. Você manda as fotos e as informações, aprova o site e pronto.</p></details>
+   <details><summary>Os pedidos chegam como?</summary><p>Direto no WhatsApp do seu negócio, já organizados com itens, valores, endereço e forma de pagamento. No plano Completo, também numa tela de pedidos com impressão automática.</p></details>
+   <details><summary>Em quanto tempo o site fica pronto?</summary><p>Em até 48 horas depois de recebermos as fotos e informações. Sites maiores, com fidelidade ou painel de pedidos, podem levar alguns dias a mais, e a gente avisa antes.</p></details>
+   <details><summary>E se eu não gostar de alguma coisa?</summary><p>Você pode pedir ajustes antes de o site ir pro ar. No primeiro mês, os ajustes estão incluídos sem custo.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="pad end">
+ <div class="wrap">
+  <h2 class="reveal">Seu comércio merece um site que vende.</h2>
+  <p>Conta pra gente o que você faz e mostramos como o seu site pode ficar, sem compromisso.</p>
+  <a class="btn" href="#" data-wa="Olá! Quero ver como ficaria o site do meu negócio 😊">Quero ver o meu site</a>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <img src="img/logo.png" alt="SiteFiel" width="900" height="262">
+  <div>sitefieloficial@gmail.com · WhatsApp (48) 99625-6255<br>Grande Florianópolis e litoral de Santa Catarina</div>
+ </div>
+</footer>
+<a class="wa-float" href="#" data-wa="Olá! Vim pelo site da SiteFiel 😊" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8m8.4-18.2C18.1 1.3 15.1 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg></a>
+<script>
+(function(){
+var PHONE='5548996256255';
+function wa(t){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t)}
+document.querySelectorAll('[data-wa]').forEach(function(a){a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+function brl(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')}
+
+/* planos */
+document.querySelectorAll('[data-pay]').forEach(function(b){b.onclick=function(){var m=b.dataset.pay=='mes';
+ document.querySelectorAll('[data-pay]').forEach(function(x){x.setAttribute('aria-pressed',x==b)});
+ document.querySelectorAll('.plan .price').forEach(function(p){p.innerHTML=m?brl(p.dataset.m)+'<small>/mês</small>':brl(p.dataset.v)});
+ document.querySelectorAll('.price-note').forEach(function(p){p.textContent=m?p.dataset.nm:p.dataset.nv})}});
+
+/* configurador */
+var SETS={
+ food:[["site","Site completo","Cardápio, fotos, horário, mapa e WhatsApp",497,1],["ped","Pedidos pelo WhatsApp","Carrinho com entrega ou retirada, sem comissão",400],["vid","Vídeo animado","Vídeo curto do seu negócio pro site e redes",250],["pai","Painel de pedidos","Tela de pedidos com impressão automática",400],["fid","Programa de fidelidade","Cliente junta pontos e volta a pedir",600],["ggl","Perfil do Google","Fotos, horário e informações certas no Maps",200]],
+ book:[["site","Site completo","Serviços, fotos, horário, mapa e WhatsApp",497,1],["ped","Agendamento pelo WhatsApp","Cliente escolhe serviço, dia e horário",400],["vid","Vídeo animado","Vídeo curto do seu negócio pro site e redes",250],["pai","Agenda organizada","Tela com os horários marcados do dia",400],["fid","Programa de fidelidade","A cada X visitas, um serviço de brinde",600],["ggl","Perfil do Google","Fotos, horário e informações certas no Maps",200]],
+ shop:[["site","Site completo","Produtos, fotos, horário, mapa e WhatsApp",497,1],["ped","Catálogo com pedidos","Cliente monta a lista e manda no WhatsApp",400],["vid","Vídeo animado","Vídeo curto do seu negócio pro site e redes",250],["pai","Ofertas da semana","Página de promoções fácil de atualizar",300],["fid","Programa de fidelidade","Cliente junta pontos e volta a comprar",600],["ggl","Perfil do Google","Fotos, horário e informações certas no Maps",200]]
+};
+var LAUNCH=.15,kind='food',bizName='Restaurante ou lanchonete',sel={site:1};
+var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>';
+function rate(n){return n>=5?.2:n>=3?.1:0}
+function drawOpts(){var h='';SETS[kind].forEach(function(o){var on=!!sel[o[0]];
+ h+='<div class="opt'+(o[4]?' base':'')+'" '+(o[4]?'aria-checked="true"':'role="checkbox" tabindex="0" aria-checked="'+on+'"')+' data-id="'+o[0]+'"><span class="box">'+CHECK+'</span><div><b>'+o[1]+'</b><small>'+o[2]+'</small></div><span class="v">'+(o[4]?brl(o[3]):'+ '+brl(o[3]))+'</span></div>'});
+ document.getElementById('opts').innerHTML=h;
+ document.querySelectorAll('#opts .opt:not(.base)').forEach(function(el){function t(){var id=el.dataset.id;if(sel[id])delete sel[id];else sel[id]=1;el.setAttribute('aria-checked',!!sel[id]);calc()}
+  el.onclick=t;el.onkeydown=function(e){if(e.key==' '||e.key=='Enter'){e.preventDefault();t()}}});
+ calc()}
+function calc(){var items=SETS[kind].filter(function(o){return sel[o[0]]}),full=0,L='';
+ items.forEach(function(o){full+=o[3];L+='<li><span>'+o[1]+'</span><span>'+brl(o[3])+'</span></li>'});
+ var r=rate(items.length),afterPack=full*(1-r),total=afterPack*(1-LAUNCH);
+ if(r)L+='<li><span>Desconto de pacote</span><span>− '+Math.round(r*100)+'%</span></li>';
+ L+='<li><span>Lançamento</span><span>− 15%</span></li>';
+ document.getElementById('lines').innerHTML=L;
+ document.getElementById('was').textContent=brl(full);
+ document.getElementById('total').textContent=brl(total);
+ document.getElementById('save').textContent='Você economiza '+brl(full-total);
+ var n=items.length,nd=document.getElementById('nudge'),nt=document.getElementById('nudge-t');
+ if(n<3){nd.hidden=false;nt.textContent='Escolha mais '+(3-n)+(3-n>1?' itens':' item')+' e ganhe 10% de desconto de pacote.'}
+ else if(n<5){nd.hidden=false;nt.textContent='Mais '+(5-n)+(5-n>1?' itens':' item')+' e o desconto de pacote sobe pra 20%.'}
+ else nd.hidden=true;
+ return{items:items,full:full,total:total,r:r}}
+document.querySelectorAll('#biz button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#biz button').forEach(function(x){x.setAttribute('aria-pressed',x==b)});
+ var nk=b.dataset.k;if(nk!=kind){var keep={};Object.keys(sel).forEach(function(k){keep[k]=1});sel=keep}kind=nk;bizName=b.textContent;drawOpts()}});
+var dom=document.getElementById('dom');
+dom.addEventListener('input',function(){var v=dom.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9-]/g,'');if(v!=dom.value)dom.value=v;document.getElementById('err').textContent=''});
+document.getElementById('go').onclick=function(){var c=calc(),e=document.getElementById('err');
+ if(!dom.value.trim()){e.textContent='Escreva o endereço que você quer pro site.';dom.focus();return}
+ var t='Olá! Montei meu site no configurador da SiteFiel 😊\n\nNegócio: '+bizName+'\n\n'+c.items.map(function(o){return '• '+o[1]}).join('\n')+'\n\nEndereço desejado: www.'+dom.value+'.com.br\nValor: '+brl(c.total)+' (de '+brl(c.full)+') + R$ 49/mês\n\nPodemos conversar?';
+ window.open(wa(t),'_blank')};
+drawOpts();
+
+/* reveal */
+var R=[].slice.call(document.querySelectorAll('.reveal'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});R.forEach(function(el){io.observe(el)})}else R.forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
