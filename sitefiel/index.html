@@ -49,7 +49,8 @@ nav .btn{padding:12px 20px;font-size:15px}
 .store .aw{margin:0 -26px;height:44px;background:radial-gradient(circle at 50% 0,var(--green) 69%,transparent 70%) 0 0/74px 74px repeat-x;position:relative}
 .store .aw:before{content:'';position:absolute;inset:0 0 auto;height:20px;background:var(--green)}
 .phone{margin:18px auto 0;width:272px;height:470px;border-radius:34px 34px 0 0;border:10px solid var(--navy);border-bottom:0;overflow:hidden;background:#fff;position:relative}
-.phone iframe{width:390px;height:680px;border:0;transform:scale(.6462);transform-origin:0 0;pointer-events:auto}
+.phone iframe{width:390px;height:680px;border:0;transform:scale(.6462);transform-origin:0 0;pointer-events:none}
+.phone:after{content:"";position:absolute;inset:0;z-index:2}
 .live{position:absolute;right:-8px;top:118px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:8px 12px;border-radius:10px;display:flex;align-items:center;gap:8px}
 .live:before{content:'';width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.25)}
 /* sections */
@@ -123,6 +124,9 @@ section.pad{padding-top:96px;padding-bottom:96px}
 .dom{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
 .dom input{flex:1;min-width:0;border:0;font:inherit;padding:14px;color:var(--ink)}
 .dom span{padding:0 14px;color:var(--muted);font-weight:600}
+.field textarea,.field>input{width:100%;font:inherit;padding:14px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);resize:vertical}
+.rec{display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.rec-note{background:var(--mint);color:var(--green-d);font-weight:600;font-size:15px;padding:12px 14px;border-radius:12px;margin:18px 0 0}
 .sum{position:sticky;top:96px;background:var(--navy);color:#fff;border-radius:22px;padding:28px}
 .sum .launch{background:rgba(14,154,116,.18);color:#7fe7c4;font-weight:700;font-size:13.5px;padding:6px 10px;border-radius:8px;display:inline-block;margin-bottom:16px}
 .sum ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px;font-size:15px;color:#c9d4e2}
@@ -178,7 +182,7 @@ footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px
 <header class="top">
  <nav class="wrap" aria-label="Principal">
   <a class="logo" href="#"><img src="img/logo.png" alt="SiteFiel, sites e sistemas locais" width="900" height="262"></a>
-  <ul><li><a href="#como">Como funciona</a></li><li><a href="#exemplo">Exemplo real</a></li><li><a href="#planos">Planos</a></li><li><a href="#monte">Monte o seu</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
+  <ul><li><a href="#como">Como funciona</a></li><li><a href="#porque">Por que ter site</a></li><li><a href="#planos">Planos</a></li><li><a href="#monte">Monte o seu</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
   <a class="btn" href="#" data-wa="Olá! Vim pelo site da SiteFiel e quero saber mais 😊"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8m8.4-18.2C18.1 1.3 15.1 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg><span>Falar no WhatsApp</span></a>
  </nav>
 </header>
@@ -188,7 +192,7 @@ footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px
   <div>
    <h1>O site que atende seus clientes enquanto você atende o balcão.</h1>
    <p class="lead">Pedidos, agendamentos e catálogo direto no seu WhatsApp, sem comissão de aplicativo. Feito à mão, revisado por gente de verdade e no ar em até 48 horas.</p>
-   <div class="cta"><a class="btn" href="#monte">Montar meu site</a><a class="btn line" href="#exemplo">Ver um site funcionando</a></div>
+   <div class="cta"><a class="btn" href="#monte">Montar meu site</a><a class="btn line" href="#planos">Ver os planos</a></div>
    <div class="proof">
     <div><b>48h</b>do pedido ao site no ar</div>
     <div><b>0%</b>de comissão por pedido</div>
@@ -232,17 +236,9 @@ footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px
  </div>
 </section>
 
-<section class="pad wrap" id="exemplo">
- <h2 class="reveal">Um site de verdade, não um modelo.</h2>
- <div class="case">
-  <div class="phone reveal"><iframe src="https://pietromathei.github.io/sites/solare/" title="Site da Solare Sorveteria funcionando" loading="lazy"></iframe></div>
-  <div class="reveal">
-   <p class="quote">A Solare, sorveteria no Mercado Público de Laguna, recebe pedidos de açaí e sorvete montados pelo próprio cliente, direto no WhatsApp da loja.</p>
-   <p class="sub" style="margin:0">Mexe no celular ao lado: escolha um açaí, monte os complementos e veja o pedido sendo montado. É assim que fica o seu.</p>
-   <div class="feats"><span>Monte seu açaí</span><span>Preço na hora</span><span>Comanda impressa</span><span>Aberto ou fechado agora</span><span>Cupom de desconto</span></div>
-   <a class="btn dark" href="https://pietromathei.github.io/sites/solare/" target="_blank" rel="noopener">Abrir o site completo</a>
-  </div>
- </div>
+<section class="pad wrap" id="porque">
+ <h2 class="reveal">Por que ter o seu próprio site?</h2>
+ <p class="sub reveal">Aplicativo de delivery é vitrine alugada. O seu site é a sua loja, com o seu nome e sem dividir o lucro.</p>
 
  <div class="vs reveal">
   <div class="them"><h3>Aplicativo de delivery</h3><ul>
@@ -295,7 +291,7 @@ footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px
      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Tudo do Profissional</li>
      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Painel de pedidos com impressão automática</li>
      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Programa de fidelidade com pontos</li>
-     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Perfil do Google organizado</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>QR code de pedidos pra mesa ou vitrine</li>
     </ul>
     <a class="btn line" href="#" data-wa="Olá! Tenho interesse no plano Completo da SiteFiel 😊">Quero o Completo</a>
    </div>
@@ -315,6 +311,19 @@ footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px
     <button type="button" data-k="book" aria-pressed="false">Barbearia ou salão</button>
     <button type="button" data-k="shop" aria-pressed="false">Mercado ou loja</button>
     <button type="button" data-k="book" aria-pressed="false">Pousada ou serviço</button>
+    <button type="button" data-k="other" aria-pressed="false">Outro</button>
+   </div>
+   <div id="other" hidden>
+    <h3><i>1.1</i>Conta como é o seu negócio</h3>
+    <div class="field" style="margin-top:0"><label for="o-desc">O que você vende ou faz, e o que quer que o site faça?</label>
+     <textarea id="o-desc" rows="3" placeholder="Ex: tenho uma loja de açaí e quero que o cliente monte o copo e peça pelo WhatsApp"></textarea></div>
+    <div class="field"><label>Qual estilo combina com você?</label>
+     <div class="chips" id="style" role="group" aria-label="Estilo do site" style="margin-bottom:0">
+      <button type="button" aria-pressed="true">Moderno e limpo</button><button type="button" aria-pressed="false">Colorido e divertido</button><button type="button" aria-pressed="false">Elegante</button><button type="button" aria-pressed="false">Rústico e aconchegante</button><button type="button" aria-pressed="false">Ousado e diferente</button>
+     </div></div>
+    <div class="field"><label for="o-ref">Tem algum site, perfil ou cor que você gosta? (opcional)</label><input id="o-ref" placeholder="Ex: @minhaloja, tons de azul, tipo o site da Apple"></div>
+    <p class="rec-note" id="rec-note" hidden></p>
+    <div style="height:26px"></div>
    </div>
    <h3><i>2</i>O que você quer no site?</h3>
    <div id="opts"></div>
@@ -381,41 +390,72 @@ document.querySelectorAll('[data-pay]').forEach(function(b){b.onclick=function()
  document.querySelectorAll('.price-note').forEach(function(p){p.textContent=m?p.dataset.nm:p.dataset.nv})}});
 
 /* configurador */
+var B={
+ food:["site","Site completo","Cardápio, fotos, horário, mapa e WhatsApp",497,1],
+ book:["site","Site completo","Serviços, fotos, horário, mapa e WhatsApp",497,1],
+ shop:["site","Site completo","Produtos, fotos, horário, mapa e WhatsApp",497,1]};
+var COMMON={
+ cup:["cup","Cupons de desconto","Crie cupons pra datas especiais e clientes novos",50],
+ vid:["vid","Vídeo animado","Vídeo curto do seu negócio pro site e redes",250],
+ fid:["fid","Programa de fidelidade","Cliente junta pontos e volta a comprar",600],
+ qr:["qr","QR code no balcão e nas mesas","Cliente aponta a câmera e já cai no seu site",120],
+ gal:["gal","Galeria de fotos e vídeos","Mostre o ambiente, os pratos ou os trabalhos",150],
+ ava:["ava","Avaliações dos clientes","Comentários reais em destaque no site",100],
+ lng:["lng","Site em português e espanhol","Pra atender turistas argentinos e chilenos",300]};
 var SETS={
- food:[["site","Site completo","Cardápio, fotos, horário, mapa e WhatsApp",497,1],["ped","Pedidos pelo WhatsApp","Carrinho com entrega ou retirada, sem comissão",400],["vid","Vídeo animado","Vídeo curto do seu negócio pro site e redes",250],["pai","Painel de pedidos","Tela de pedidos com impressão automática",400],["fid","Programa de fidelidade","Cliente junta pontos e volta a pedir",600],["ggl","Perfil do Google","Fotos, horário e informações certas no Maps",200]],
- book:[["site","Site completo","Serviços, fotos, horário, mapa e WhatsApp",497,1],["ped","Agendamento pelo WhatsApp","Cliente escolhe serviço, dia e horário",400],["vid","Vídeo animado","Vídeo curto do seu negócio pro site e redes",250],["pai","Agenda organizada","Tela com os horários marcados do dia",400],["fid","Programa de fidelidade","A cada X visitas, um serviço de brinde",600],["ggl","Perfil do Google","Fotos, horário e informações certas no Maps",200]],
- shop:[["site","Site completo","Produtos, fotos, horário, mapa e WhatsApp",497,1],["ped","Catálogo com pedidos","Cliente monta a lista e manda no WhatsApp",400],["vid","Vídeo animado","Vídeo curto do seu negócio pro site e redes",250],["pai","Ofertas da semana","Página de promoções fácil de atualizar",300],["fid","Programa de fidelidade","Cliente junta pontos e volta a comprar",600],["ggl","Perfil do Google","Fotos, horário e informações certas no Maps",200]]
-};
-var LAUNCH=.15,kind='food',bizName='Restaurante ou lanchonete',sel={site:1};
+ food:[B.food,["ped","Pedidos pelo WhatsApp","Carrinho com entrega ou retirada e comanda pra imprimir",400],COMMON.cup,COMMON.vid,["pai","Painel de pedidos","Tela de pedidos com impressão automática",400],COMMON.fid,COMMON.qr,COMMON.ava,COMMON.lng],
+ book:[B.book,["ped","Agendamento pelo WhatsApp","Cliente escolhe serviço, dia e horário",400],COMMON.cup,COMMON.vid,["pai","Agenda organizada","Tela com os horários marcados do dia",400],COMMON.fid,COMMON.gal,COMMON.ava,COMMON.lng],
+ shop:[B.shop,["ped","Catálogo com pedidos","Cliente monta a lista e manda no WhatsApp",400],COMMON.cup,COMMON.vid,["pai","Ofertas da semana","Página de promoções fácil de atualizar",300],COMMON.fid,COMMON.qr,COMMON.gal,COMMON.lng]};
+var LAUNCH=.15,kind='food',other=false,bizName='Restaurante ou lanchonete',styleName='Moderno e limpo',sel={site:1},recs={};
 var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>';
-function rate(n){return n>=5?.2:n>=3?.1:0}
+var TIERS=[[6,.25],[5,.2],[4,.15],[3,.1]];
+function rate(n){for(var i=0;i<TIERS.length;i++)if(n>=TIERS[i][0])return TIERS[i][1];return 0}
+function nextTier(n){for(var i=TIERS.length-1;i>=0;i--)if(TIERS[i][0]>n)return TIERS[i];return null}
 function drawOpts(){var h='';SETS[kind].forEach(function(o){var on=!!sel[o[0]];
- h+='<div class="opt'+(o[4]?' base':'')+'" '+(o[4]?'aria-checked="true"':'role="checkbox" tabindex="0" aria-checked="'+on+'"')+' data-id="'+o[0]+'"><span class="box">'+CHECK+'</span><div><b>'+o[1]+'</b><small>'+o[2]+'</small></div><span class="v">'+(o[4]?brl(o[3]):'+ '+brl(o[3]))+'</span></div>'});
+ h+='<div class="opt'+(o[4]?' base':'')+'" '+(o[4]?'aria-checked="true"':'role="checkbox" tabindex="0" aria-checked="'+on+'"')+' data-id="'+o[0]+'"><span class="box">'+CHECK+'</span><div><b>'+o[1]+(recs[o[0]]&&!o[4]?'<span class="rec">Recomendado</span>':'')+'</b><small>'+o[2]+'</small></div><span class="v">'+(o[4]?brl(o[3]):'+ '+brl(o[3]))+'</span></div>'});
  document.getElementById('opts').innerHTML=h;
  document.querySelectorAll('#opts .opt:not(.base)').forEach(function(el){function t(){var id=el.dataset.id;if(sel[id])delete sel[id];else sel[id]=1;el.setAttribute('aria-checked',!!sel[id]);calc()}
   el.onclick=t;el.onkeydown=function(e){if(e.key==' '||e.key=='Enter'){e.preventDefault();t()}}});
  calc()}
 function calc(){var items=SETS[kind].filter(function(o){return sel[o[0]]}),full=0,L='';
  items.forEach(function(o){full+=o[3];L+='<li><span>'+o[1]+'</span><span>'+brl(o[3])+'</span></li>'});
- var r=rate(items.length),afterPack=full*(1-r),total=afterPack*(1-LAUNCH);
+ var r=rate(items.length),total=full*(1-r)*(1-LAUNCH);
  if(r)L+='<li><span>Desconto de pacote</span><span>− '+Math.round(r*100)+'%</span></li>';
  L+='<li><span>Lançamento</span><span>− 15%</span></li>';
  document.getElementById('lines').innerHTML=L;
  document.getElementById('was').textContent=brl(full);
  document.getElementById('total').textContent=brl(total);
  document.getElementById('save').textContent='Você economiza '+brl(full-total);
- var n=items.length,nd=document.getElementById('nudge'),nt=document.getElementById('nudge-t');
- if(n<3){nd.hidden=false;nt.textContent='Escolha mais '+(3-n)+(3-n>1?' itens':' item')+' e ganhe 10% de desconto de pacote.'}
- else if(n<5){nd.hidden=false;nt.textContent='Mais '+(5-n)+(5-n>1?' itens':' item')+' e o desconto de pacote sobe pra 20%.'}
+ var n=items.length,left=SETS[kind].length-n,nx=nextTier(n),nd=document.getElementById('nudge'),nt=document.getElementById('nudge-t');
+ if(nx&&left>=nx[0]-n){var k=nx[0]-n;nd.hidden=false;nt.textContent=(r?'Mais ':'Escolha mais ')+k+(k>1?' itens':' item')+' e o desconto de pacote '+(r?'sobe pra ':'fica em ')+Math.round(nx[1]*100)+'%.'}
  else nd.hidden=true;
  return{items:items,full:full,total:total,r:r}}
+var KW={food:/comida|lanche|restaur|pizz|hamb|burg|a[cç]a[ií]|sorvet|doce|bolo|caf[eé]|padaria|marmit|sushi|bar\b|cerve|delivery|card[aá]pio|pedido/,
+ book:/barb|sal[aã]o|cabel|unha|est[eé]tic|cl[ií]nic|consult|agend|hor[aá]rio|pousada|hotel|reserva|aula|academia|studio|est[uú]dio|tatu|massag|pet|banho|tosa|servi[cç]o/,
+ shop:/loja|mercad|roupa|moda|cal[cç]ado|produto|cat[aá]logo|vend|farm[aá]cia|material|pe[cç]a|oferta|presente|[oó]tica|perfum/};
+var REC={food:{ped:1,cup:1,qr:1},book:{ped:1,ava:1,gal:1},shop:{ped:1,cup:1,pai:1}};
+function guess(){var t=(document.getElementById('o-desc').value+' '+document.getElementById('o-ref').value).toLowerCase(),best='book',sc=0;
+ for(var k in KW){var m=t.match(new RegExp(KW[k].source,'g'));if(m&&m.length>sc){sc=m.length;best=k}}
+ if(!t.trim()){recs={};document.getElementById('rec-note').hidden=true;return}
+ var nk=sc?best:'book';if(nk!=kind)kind=nk;recs=Object.assign({},REC[kind]);
+ if(/turist|argentin|chilen|espanhol|gringo|praia/.test(t))recs.lng=1;
+ if(/fideli|volta|cliente fiel|pontos/.test(t))recs.fid=1;
+ if(/v[ií]deo|anima|reels|instagram/.test(t))recs.vid=1;
+ var rn=document.getElementById('rec-note');rn.hidden=false;
+ rn.textContent=sc?'Pelo que você contou, separamos os itens que mais combinam com o seu negócio. Estão marcados como "Recomendado".':'Não reconhecemos o tipo de negócio, mas separamos itens que costumam ajudar. A gente ajusta tudo com você no WhatsApp.';
+ drawOpts()}
+var gt;['o-desc','o-ref'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){clearTimeout(gt);gt=setTimeout(guess,450)})});
+document.querySelectorAll('#style button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#style button').forEach(function(x){x.setAttribute('aria-pressed',x==b)});styleName=b.textContent}});
 document.querySelectorAll('#biz button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#biz button').forEach(function(x){x.setAttribute('aria-pressed',x==b)});
- var nk=b.dataset.k;if(nk!=kind){var keep={};Object.keys(sel).forEach(function(k){keep[k]=1});sel=keep}kind=nk;bizName=b.textContent;drawOpts()}});
+ other=b.dataset.k=='other';document.getElementById('other').hidden=!other;bizName=b.textContent;
+ if(other){guess();if(!document.getElementById('o-desc').value)drawOpts();document.getElementById('o-desc').focus();return}
+ recs={};kind=b.dataset.k;drawOpts()}});
 var dom=document.getElementById('dom');
 dom.addEventListener('input',function(){var v=dom.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9-]/g,'');if(v!=dom.value)dom.value=v;document.getElementById('err').textContent=''});
-document.getElementById('go').onclick=function(){var c=calc(),e=document.getElementById('err');
+document.getElementById('go').onclick=function(){var c=calc(),e=document.getElementById('err'),od=document.getElementById('o-desc');
+ if(other&&!od.value.trim()){e.textContent='Conte um pouco sobre o seu negócio no passo 1.1.';od.focus();return}
  if(!dom.value.trim()){e.textContent='Escreva o endereço que você quer pro site.';dom.focus();return}
- var t='Olá! Montei meu site no configurador da SiteFiel 😊\n\nNegócio: '+bizName+'\n\n'+c.items.map(function(o){return '• '+o[1]}).join('\n')+'\n\nEndereço desejado: www.'+dom.value+'.com.br\nValor: '+brl(c.total)+' (de '+brl(c.full)+') + R$ 49/mês\n\nPodemos conversar?';
+ var t='Olá! Montei meu site no configurador da SiteFiel 😊\n\nNegócio: '+(other?'Outro – '+od.value.trim()+'\nEstilo: '+styleName+(document.getElementById('o-ref').value.trim()?'\nReferências: '+document.getElementById('o-ref').value.trim():''):bizName)+'\n\n'+c.items.map(function(o){return '• '+o[1]}).join('\n')+'\n\nEndereço desejado: www.'+dom.value+'.com.br\nValor: '+brl(c.total)+' (de '+brl(c.full)+') + R$ 49/mês\n\nPodemos conversar?';
  window.open(wa(t),'_blank')};
 drawOpts();
 
