@@ -51,6 +51,16 @@ nav .btn{padding:12px 20px;font-size:15px}
 .phone{margin:18px auto 0;width:272px;height:470px;border-radius:34px 34px 0 0;border:10px solid var(--navy);border-bottom:0;overflow:hidden;background:#fff;position:relative}
 .phone iframe{width:390px;height:680px;border:0;transform:scale(.6462);transform-origin:0 0;pointer-events:none}
 .phone:after{content:"";position:absolute;inset:0;z-index:2}
+.mini{padding:14px 14px 0;font-size:12px;color:var(--ink)}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.mh b{font:800 15px 'Bricolage Grotesque',sans-serif}
+.op{background:var(--mint);color:var(--green-d);font-weight:700;font-size:10.5px;padding:4px 8px;border-radius:999px}
+.mhero{height:120px;border-radius:14px;background:linear-gradient(135deg,var(--navy),#1f4f7a);margin-bottom:14px;position:relative;overflow:hidden}
+.mhero:after{content:'';position:absolute;right:-20px;bottom:-30px;width:120px;height:120px;border-radius:50%;background:var(--green);opacity:.85}
+.mt{font-weight:700;font-size:13px;margin-bottom:8px}
+.mi{display:grid;grid-template-columns:40px 1fr 28px;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.mi i{width:40px;height:40px;border-radius:10px}.mi b{display:block;font-size:12.5px}.mi small{color:var(--muted)}
+.mi span{width:28px;height:28px;border-radius:8px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+.mcart{background:#25d366;color:#073b1d;font-weight:800;font-size:12px;text-align:center;padding:12px;border-radius:12px;margin-top:4px}
 .live{position:absolute;right:-8px;top:118px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:8px 12px;border-radius:10px;display:flex;align-items:center;gap:8px}
 .live:before{content:'';width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.25)}
 /* sections */
@@ -205,8 +215,16 @@ footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px
    <div class="store">
     <div class="bar"><i></i><i></i><i></i></div>
     <div class="aw"></div>
-    <div class="phone"><iframe src="https://pietromathei.github.io/sites/solare/" title="Site da Solare Sorveteria" loading="lazy" tabindex="-1"></iframe></div>
-    <div class="live">Funcionando agora</div>
+    <div class="phone"><div class="mini">
+     <div class="mh"><b>Seu Negócio</b><span class="op">Aberto agora</span></div>
+     <div class="mhero"></div>
+     <div class="mt">Mais pedidos</div>
+     <div class="mi"><i style="background:#f2c48d"></i><div><b>Produto da casa</b><small>R$ 24,90</small></div><span>+</span></div>
+     <div class="mi"><i style="background:#a8d5c4"></i><div><b>Combo especial</b><small>R$ 39,90</small></div><span>+</span></div>
+     <div class="mi"><i style="background:#f2a7a0"></i><div><b>Sobremesa</b><small>R$ 12,00</small></div><span>+</span></div>
+     <div class="mcart">Enviar pedido no WhatsApp · R$ 64,80</div>
+    </div></div>
+    <div class="live">Pedido chegando</div>
    </div>
   </div>
  </div>
