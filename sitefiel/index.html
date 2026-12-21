@@ -65,8 +65,8 @@ nav .btn{padding:12px 20px;font-size:15px}
 .live:before{content:'';width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.25)}
 /* sections */
 section.pad{padding-top:96px;padding-bottom:96px}
-.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
-.kind{border:1.5px solid var(--line);border-radius:18px;padding:24px;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;background:#fff}
+.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.kind{border:1.5px solid var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:1fr;gap:16px;align-items:start;background:#fff}
 .kind .ic{width:48px;height:48px;border-radius:12px;background:var(--mint);display:grid;place-items:center;color:var(--green-d)}
 .kind .ic svg{width:26px;height:26px}
 .kind h3{font-size:20px;font-weight:700}
@@ -170,6 +170,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px 10px}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:50;background:#25d366;color:#08331a;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
 .wa-float svg{width:30px;height:30px}
+@media(max-width:1100px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:980px){
  nav ul{display:none}
  .hero .wrap,.case,.builder{grid-template-columns:minmax(0,1fr)}
@@ -238,6 +239,8 @@ footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px
   <div class="kind reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21l3-9M17 21l-3-9M8.5 8a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0"/></svg></div><div><h3>Sorveterias e docerias</h3><p>Monte o copo, escolha os sabores e os complementos, com o preço somando na hora.</p></div></div>
   <div class="kind reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div><div><h3>Barbearias e salões</h3><p>O cliente escolhe o serviço e o horário, e o pedido de agendamento chega no seu WhatsApp.</p></div></div>
   <div class="kind reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12zM6 6 5 3H2M9 20a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01"/></svg></div><div><h3>Mercados e lojas</h3><p>Catálogo de produtos e ofertas da semana, com pedido de entrega ou retirada.</p></div></div>
+  <div class="kind reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></div><div><h3>Farmácias e drogarias</h3><p>Catálogo de produtos e ofertas, com pedido de entrega ou retirada direto no WhatsApp da farmácia.</p></div></div>
+  <div class="kind reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l5-4 5 4v11M13 21V8l4-3 4 3v13M6 14h4M16 12h2M16 16h2"/></svg></div><div><h3>Redes com várias lojas</h3><p>Um site só com todas as unidades. O cliente escolhe a mais perto e o pedido vai pro WhatsApp certo.</p></div></div>
   <div class="kind reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"/></svg></div><div><h3>Pousadas e serviços</h3><p>Fotos, comodidades e pedido de reserva ou orçamento sem precisar de intermediário.</p></div></div>
   <div class="kind reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><h3>Qualquer comércio de rua</h3><p>Horário que mostra se está aberto agora, mapa, avaliações e botão de WhatsApp em destaque.</p></div></div>
  </div>
@@ -330,6 +333,7 @@ footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px
     <button type="button" data-k="food" aria-pressed="false">Sorveteria ou doceria</button>
     <button type="button" data-k="book" aria-pressed="false">Barbearia ou salão</button>
     <button type="button" data-k="shop" aria-pressed="false">Mercado ou loja</button>
+    <button type="button" data-k="shop" aria-pressed="false">Farmácia ou drogaria</button>
     <button type="button" data-k="book" aria-pressed="false">Pousada ou serviço</button>
     <button type="button" data-k="other" aria-pressed="false">Outro</button>
    </div>
