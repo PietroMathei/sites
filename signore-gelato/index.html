@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signore Gelato | Gelato artesanal no Campeche, Florianópolis</title>
+<meta name="description" content="Gelato artesanal feito no Campeche, com muitas opções veganas, bubble waffle e potes para levar. Av. Pequeno Príncipe, 1675.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500;1,6..96,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#eef4e8;--cocoa:#3a2420;--pist:#7f9f45;--straw:#d9585a;--paper:#fffdf8}
+*{box-sizing:border-box}.hero>*,.order .grid>*,.visit>*,.ways>*{min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--mint);color:var(--cocoa);font:16px/1.6 Manrope,system-ui,sans-serif}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.logo{font:italic 700 30px/1 'Bodoni Moda',serif;text-decoration:none;letter-spacing:-.5px}
+.logo small{display:block;font:600 10px/1 Manrope,sans-serif;letter-spacing:.3em;margin-top:4px;color:var(--pist)}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15px}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--straw)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--cocoa);color:var(--paper);text-decoration:none;font-weight:700;padding:15px 24px;border-radius:999px;border:0;cursor:pointer;font-size:15.5px}
+.btn:hover{background:#56362f}.btn.light{background:transparent;color:var(--cocoa);box-shadow:inset 0 0 0 2px var(--cocoa)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--straw);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-top:40px;padding-bottom:70px}
+.kick{font-weight:700;color:var(--pist);font-size:15px}
+h1{font:italic 500 clamp(52px,7.4vw,104px)/.92 'Bodoni Moda',serif;letter-spacing:-2px;margin:14px 0 22px}
+h1 b{font-weight:700;color:var(--straw)}
+.lead{font-size:19px;max-width:44ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.status{display:flex;align-items:center;gap:10px;margin-top:26px;font-weight:600;font-size:15px}
+.status:before{content:'';width:10px;height:10px;border-radius:50%;background:#c3a59c}.status.is-open:before{background:#4d9a3a;box-shadow:0 0 0 5px rgba(77,154,58,.18)}
+.rate{font-size:14px;margin-top:8px;opacity:.8}
+.photo{position:relative}
+.photo img{border-radius:220px 220px 26px 26px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.photo .tag{position:absolute;left:-18px;bottom:34px;background:var(--paper);padding:14px 18px;border-radius:18px;font-weight:700;font-size:14.5px;box-shadow:0 14px 30px -18px rgba(58,36,32,.5)}
+.photo .tag span{display:block;font:italic 500 26px/1 'Bodoni Moda',serif;color:var(--pist)}
+/* vitrine */
+.vitrine{background:#2c1b18;color:var(--paper);padding:56px 0 64px;overflow:hidden}
+.vitrine h2{font:italic 500 clamp(34px,4.4vw,54px)/1 'Bodoni Moda',serif;margin:0 0 8px}
+.vitrine p{margin:0 0 34px;max-width:52ch;color:#e5d6cf}
+.case{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;background:linear-gradient(#4a302b,#3a2521);padding:14px;border-radius:14px;box-shadow:inset 0 2px 0 rgba(255,255,255,.08)}
+.pan{position:relative;height:118px;border-radius:6px;background:linear-gradient(180deg,#d9d6d0,#a8a49e);overflow:hidden}
+.scoop{position:absolute;inset:16px 6px 0;background:var(--c);border-radius:46% 54% 0 0/38% 44% 0 0;box-shadow:inset -8px 10px 0 rgba(255,255,255,.22),inset 6px -6px 0 rgba(0,0,0,.08)}
+.pan em{position:absolute;left:6px;bottom:6px;font:700 11px/1 Manrope,sans-serif;font-style:normal;background:var(--paper);color:var(--cocoa);padding:4px 6px;border-radius:4px}
+.case-note{font-size:14px;color:#cdb9b0;margin-top:14px}
+@media(prefers-reduced-motion:no-preference){.scoop{animation:wob 6s ease-in-out infinite}.pan:nth-child(2n) .scoop{animation-delay:-3s}}
+@keyframes wob{50%{border-radius:52% 48% 0 0/44% 38% 0 0}}
+/* jeitos */
+section.pad{padding-top:84px;padding-bottom:84px}
+h2.t{font:italic 500 clamp(38px,5vw,62px)/1 'Bodoni Moda',serif;margin:0 0 14px;letter-spacing:-1px}
+.sub{max-width:56ch;margin:0 0 40px;font-size:17px}
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.way img{aspect-ratio:1;object-fit:cover;border-radius:22px;margin-bottom:14px}
+.way h3{margin:0 0 4px;font-size:19px}.way p{margin:0;font-size:15px;opacity:.85}
+.vegan{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;background:var(--paper);border-radius:28px;padding:40px 44px;margin-top:70px}
+.leaf{width:96px;height:96px;border-radius:50%;background:var(--pist);display:grid;place-items:center}
+.vegan h3{font:italic 500 34px/1.05 'Bodoni Moda',serif;margin:0 0 8px}.vegan p{margin:0;max-width:60ch}
+/* encomenda */
+.order{background:var(--straw);color:var(--paper)}
+.order .grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.order h2.t{color:var(--paper)}
+.order .sub{color:#fde8e6}
+form{background:var(--paper);color:var(--cocoa);border-radius:24px;padding:30px;display:grid;gap:16px}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:6px}
+input,textarea,select{width:100%;font:inherit;padding:13px 14px;border:2px solid #e6dcd3;border-radius:12px;background:#fff;color:var(--cocoa)}
+textarea{min-height:92px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.seg{display:flex;gap:8px}.seg label{flex:1;margin:0}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;text-align:center;padding:12px;border:2px solid #e6dcd3;border-radius:12px;cursor:pointer;font-weight:700}
+.seg input:checked+span{border-color:var(--cocoa);background:var(--cocoa);color:var(--paper)}
+.seg input:focus-visible+span{outline:3px solid var(--straw);outline-offset:2px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.steps b{width:44px;height:44px;border-radius:50%;background:var(--paper);color:var(--straw);display:grid;place-items:center;font:italic 700 22px 'Bodoni Moda',serif}
+.steps p{margin:8px 0 0}
+/* visita */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.hours{list-style:none;padding:0;margin:0}
+.hrow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #cfdcc4;font-size:16px}
+.hrow.today{font-weight:800;color:var(--straw)}
+.addr{background:var(--paper);border-radius:24px;padding:32px}
+.addr h3{font:italic 500 30px/1.1 'Bodoni Moda',serif;margin:0 0 10px}
+.addr p{margin:0 0 20px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+footer{padding:36px 0 110px;font-size:14px;opacity:.75}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:50;background:#25d366;color:#08331a;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+.wa-float svg{width:30px;height:30px}
+[data-reveal].pre{opacity:0;transform:translateY(18px)}[data-reveal].in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
+@media(max-width:900px){
+ nav ul{display:none}
+ .hero,.order .grid,.visit{grid-template-columns:1fr}
+ .hero{gap:34px;padding-top:16px}
+ .photo .tag{left:12px}
+ nav .btn{padding:12px 16px;font-size:14px}.logo small{letter-spacing:.2em}
+ .case{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vegan{grid-template-columns:1fr;padding:30px}
+ .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar" style="background:#2c1b18;color:#f3e7df;font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;position:relative;z-index:60">Prévia de demonstração criada por Pietro Mathei para Signore Gelato. Não é o site oficial.</div>
+<header class="wrap">
+<nav aria-label="Principal">
+ <a class="logo" href="#">Signore<small>GELATO · CAMPECHE</small></a>
+ <ul><li><a href="#sabores">Sabores</a></li><li><a href="#jeitos">Como servimos</a></li><li><a href="#encomenda">Encomendar</a></li><li><a href="#visite">Visite</a></li></ul>
+ <a class="btn" href="https://wa.me/5548999001990?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Signore%20Gelato%20e%20queria%20saber%20os%20sabores%20de%20hoje%20%F0%9F%8D%A6"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Pedir no WhatsApp</a>
+</nav>
+</header>
+<main>
+<section class="wrap hero">
+ <div>
+  <div class="kick">Gelateria artesanal no Campeche</div>
+  <h1>Gelato feito <b>de verdade</b>, no coração do Campeche.</h1>
+  <p class="lead">Sabores cremosos e de frutas feitos aqui, com muitas opções veganas. Na casquinha, no bubble waffle ou em potes para levar pra casa.</p>
+  <div class="cta"><a class="btn" href="#encomenda">Encomendar potes</a><a class="btn light" href="https://www.google.com/maps/search/?api=1&query=Signore+Gelato+Av.+Pequeno+Pr%C3%ADncipe+1675+Campeche+Florian%C3%B3polis" target="_blank" rel="noopener">Como chegar</a></div>
+  <div class="status" data-status>Consultando horário…</div>
+  <div class="rate">★ 4,8 no Google, com mais de 560 avaliações</div>
+ </div>
+ <div class="photo">
+  <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?auto=format&fit=crop&w=1000&q=80" alt="Vitrine de gelato com vários sabores" width="900" height="1125" fetchpriority="high">
+  <div class="tag"><span>Prove antes</span>a gente deixa você experimentar</div>
+ </div>
+</section>
+
+<section class="vitrine" id="sabores">
+ <div class="wrap">
+  <h2 data-reveal>Uma vitrine cheia de cor.</h2>
+  <p data-reveal>Cremosos, de frutas e veganos, lado a lado. O pistache é um dos mais pedidos da casa, então vale chegar cedo.</p>
+  <div class="case" data-reveal aria-hidden="true"><div class="pan" style="--c:#b9cf8d"><span class="scoop"></span><em>Pistache</em></div><div class="pan" style="--c:#f2a7a0"><span class="scoop"></span></div><div class="pan" style="--c:#5a3a30"><span class="scoop"></span></div><div class="pan" style="--c:#f6e7a1"><span class="scoop"></span></div><div class="pan" style="--c:#fbf6ee"><span class="scoop"></span></div><div class="pan" style="--c:#c9567a"><span class="scoop"></span></div><div class="pan" style="--c:#e9c08c"><span class="scoop"></span></div><div class="pan" style="--c:#a8d5c4"><span class="scoop"></span></div></div>
+  <div class="case-note">Quer saber os sabores de hoje? Chama no WhatsApp que a gente manda a foto da vitrine.</div>
+ </div>
+</section>
+
+<section class="pad wrap" id="jeitos">
+ <h2 class="t" data-reveal>Do jeito que você preferir</h2>
+ <p class="sub" data-reveal>Pra tomar passeando pela praia ou pra dividir em casa com a família.</p>
+ <div class="ways">
+  <div class="way" data-reveal><img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=600&q=80" alt="Casquinha de gelato" loading="lazy" width="600" height="600"><h3>Casquinha</h3><p>O clássico, crocante, pra tomar andando.</p></div>
+  <div class="way" data-reveal><img src="https://images.unsplash.com/photo-1603736029103-dafad0eb0906?auto=format&fit=crop&w=600&q=80" alt="Gelato de pistache no copo" loading="lazy" width="600" height="600"><h3>Copinho</h3><p>Combine sabores sem pressa.</p></div>
+  <div class="way" data-reveal><img src="https://images.unsplash.com/photo-1563147336-0311b604bfa9?auto=format&fit=crop&w=600&q=80" alt="Bubble waffle com gelato" loading="lazy" width="600" height="600"><h3>Bubble waffle</h3><p>Waffle quentinho com gelato por cima.</p></div>
+  <div class="way" data-reveal><img src="https://images.unsplash.com/photo-1773694725698-89c5a0b2ae1b?auto=format&fit=crop&w=600&q=80" alt="Potes de gelato para levar" loading="lazy" width="600" height="600"><h3>Potes para levar</h3><p>Monte seu pote e leve a vitrine pra casa.</p></div>
+ </div>
+ <div class="vegan" data-reveal>
+  <div class="leaf" aria-hidden="true"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fffdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+  <div><h3>Muitos sabores veganos</h3><p>Uma boa parte da vitrine é feita sem leite. Quem tem intolerância à lactose ou é vegano também sai daqui feliz. É só perguntar no balcão quais são.</p></div>
+ </div>
+</section>
+
+<section class="pad order" id="encomenda">
+ <div class="wrap grid">
+  <div>
+   <h2 class="t" data-reveal>Encomende seu pote</h2>
+   <p class="sub" data-reveal>Pra festa, pro almoço de domingo ou pra ter sempre um gelato no congelador. Você manda o pedido aqui e a gente confirma tudo pelo WhatsApp.</p>
+   <ol class="steps">
+    <li data-reveal><b>1</b><p>Diga quantos potes quer e os sabores que prefere.</p></li>
+    <li data-reveal><b>2</b><p>A gente confirma os sabores do dia e o valor.</p></li>
+    <li data-reveal><b>3</b><p>É só passar na loja e retirar.</p></li>
+   </ol>
+  </div>
+  <form id="f" data-reveal>
+   <div><label>Como você prefere?</label>
+    <div class="seg"><label><input type="radio" name="m" value="Retirar na loja" checked><span>Retirar na loja</span></label><label><input type="radio" name="m" value="Quero saber sobre entrega"><span>Perguntar sobre entrega</span></label></div></div>
+   <div class="row">
+    <div><label for="n">Seu nome</label><input id="n" required autocomplete="name"></div>
+    <div><label for="q">Quantos potes</label><select id="q"><option>1 pote</option><option>2 potes</option><option>3 potes</option><option>4 ou mais</option></select></div>
+   </div>
+   <div><label for="s">Sabores que você gostaria</label><textarea id="s" placeholder="Ex: pistache, um de fruta e um vegano"></textarea></div>
+   <div id="endw" hidden><label for="e">Bairro ou endereço</label><input id="e" placeholder="Rua, número, bairro" autocomplete="street-address"></div>
+   <button class="btn" type="submit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Enviar pedido pelo WhatsApp</button>
+  </form>
+ </div>
+</section>
+
+<section class="pad wrap visit" id="visite">
+ <div>
+  <h2 class="t" data-reveal>Horário</h2>
+  <ul class="hours" data-reveal><li class="hrow" data-day="1"><span>Segunda</span><span>11h às 22h</span></li>
+<li class="hrow" data-day="2"><span>Terça</span><span>11h às 22h</span></li>
+<li class="hrow" data-day="3"><span>Quarta</span><span>11h às 22h</span></li>
+<li class="hrow" data-day="4"><span>Quinta</span><span>11h às 22h</span></li>
+<li class="hrow" data-day="5"><span>Sexta</span><span>13h às 22h</span></li>
+<li class="hrow" data-day="6"><span>Sábado</span><span>11h às 22h</span></li>
+<li class="hrow" data-day="0"><span>Domingo</span><span>11h às 22h</span></li></ul>
+ </div>
+ <div class="addr" data-reveal>
+  <h3>Venha provar</h3>
+  <p>Av. Pequeno Príncipe, 1675, loja 01<br>Campeche, Florianópolis</p>
+  <div class="links"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Signore+Gelato+Av.+Pequeno+Pr%C3%ADncipe+1675+Campeche+Florian%C3%B3polis" target="_blank" rel="noopener">Abrir no mapa</a><a class="btn light" href="https://www.instagram.com/signoregelatocampeche/" target="_blank" rel="noopener">Instagram</a></div>
+ </div>
+</section>
+</main>
+<footer class="wrap">Signore Gelato · Campeche, Florianópolis · (48) 99900-1990</footer>
+<a class="wa-float" href="https://wa.me/5548999001990?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Signore%20Gelato%20e%20queria%20saber%20os%20sabores%20de%20hoje%20%F0%9F%8D%A6" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+<script>
+(function(){var f=document.getElementById('f'),ew=document.getElementById('endw');
+f.addEventListener('change',function(){ew.hidden=f.querySelector('input[name=m]:checked').value=='Retirar na loja'});
+f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('input[name=m]:checked').value,
+t='Olá! Quero encomendar gelato 🍦\n\nNome: '+document.getElementById('n').value+'\nPotes: '+document.getElementById('q').value+'\nSabores: '+(document.getElementById('s').value||'quero sugestões')+'\n'+m+(m!='Retirar na loja'?' ('+document.getElementById('e').value+')':'');
+window.open('https://wa.me/5548999001990?text='+encodeURIComponent(t),'_blank')});})();
+</script>
+<script>
+(function(){
+var H=[[["11:00", "22:00"]], [["11:00", "22:00"]], [["11:00", "22:00"]], [["11:00", "22:00"]], [["11:00", "22:00"]], [["13:00", "22:00"]], [["11:00", "22:00"]]];
+function m(s){var p=s.split(':');return +p[0]*60+ +p[1]}
+function fx(s){return s=='00:00'?'à meia-noite':'às '+f(s)}
+function f(s){var p=s.split(':');if(s=='00:00')return 'meia-noite';return p[1]=='00'?(+p[0])+'h':(+p[0])+'h'+p[1]}
+var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+var d=now.getDay(),t=now.getHours()*60+now.getMinutes(),msg='',open=false;
+(H[d]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(t>=o&&(c>o?t<c:true)){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+(H[(d+6)%7]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(c<=o&&t<c){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+if(!open){
+  var today=(H[d]||[]).filter(function(r){return m(r[0])>t})[0];
+  if(today){msg='Fechado agora, abre hoje às '+f(today[0])}
+  else{for(var i=1;i<8;i++){var dd=(d+i)%7;if((H[dd]||[]).length){var nm=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][dd];msg='Fechado agora, abre '+(i==1?'amanhã':nm)+' às '+f(H[dd][0][0]);break}}}
+}
+document.querySelectorAll('[data-status]').forEach(function(e){e.textContent=msg;e.classList.toggle('is-open',open)});
+document.querySelectorAll('[data-day="'+d+'"]').forEach(function(e){e.classList.add('today')});
+})();
+</script><script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(function(e){e.classList.add('pre');io.observe(e)});})();
+</script>
+</body>
+</html>

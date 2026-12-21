@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Solana Pizzaria | Pizza na Barra da Lagoa, Florianópolis</title>
+<meta name="description" content="Pizza bem recheada na Barra da Lagoa, com até três sabores, inclusive doce. Aberto à noite, exceto às terças.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#16203a;--deep:#0f1729;--sun:#f4b53f;--tom:#d8452c;--sand:#f6ead8}
+*{box-sizing:border-box}.split>*,.visit>*,.pz>*{min-width:0}.waves{width:100%}html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--sand);font:16px/1.6 'Work Sans',system-ui,sans-serif}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.mark{font:400 30px/1 'DM Serif Display',serif;text-decoration:none}.mark i{color:var(--sun)}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15px}nav ul a{text-decoration:none}nav ul a:hover{color:var(--sun)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--sun);color:var(--deep);text-decoration:none;font-weight:700;padding:15px 24px;border-radius:999px;border:0;cursor:pointer;font-size:15.5px}
+.btn:hover{background:#ffc75a}.btn.line{background:transparent;color:var(--sand);box-shadow:inset 0 0 0 2px rgba(246,234,216,.5)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hero{position:relative;text-align:center;padding:40px 0 0;overflow:hidden}
+.kick{font-weight:600;letter-spacing:.2em;font-size:13px;color:var(--sun);text-transform:uppercase}
+h1{font:400 clamp(56px,9vw,128px)/.9 'DM Serif Display',serif;margin:16px 0 18px;letter-spacing:-1px}
+h1 i{color:var(--sun)}
+.lead{font-size:19px;max-width:46ch;margin:0 auto 28px;color:#e2d6c3}
+.cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-weight:600;font-size:15px}
+.status:before{content:'';width:10px;height:10px;border-radius:50%;background:#7d8296}.status.is-open:before{background:#5fd068;box-shadow:0 0 0 5px rgba(95,208,104,.2)}
+.rate{font-size:14px;opacity:.75;margin-top:6px}
+.horizon{position:relative;height:clamp(260px,38vw,430px);margin-top:40px}
+.sunpizza{position:absolute;left:50%;bottom:0;width:min(640px,88vw);aspect-ratio:1;transform:translate(-50%,50%);border-radius:50%;background:url(https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1100&q=80) center/cover;box-shadow:0 0 0 14px rgba(244,181,63,.18),0 0 120px 40px rgba(244,181,63,.28)}
+@media(prefers-reduced-motion:no-preference){.sunpizza{animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}}
+@keyframes rise{from{transform:translate(-50%,75%)}}
+.waves{position:absolute;left:0;right:0;bottom:-2px;height:110px}
+.lagoa{background:var(--deep);padding:70px 0 80px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.f{border-top:3px solid var(--sun);padding-top:18px}
+.f h3{font:400 28px/1.1 'DM Serif Display',serif;margin:0 0 8px}.f p{margin:0;color:#cdc2b1}
+section.pad{padding-top:90px;padding-bottom:90px}
+h2{font:400 clamp(40px,5.5vw,68px)/1 'DM Serif Display',serif;margin:0 0 14px}h2 i{color:var(--sun)}
+.sub{max-width:56ch;font-size:17.5px;margin:0 0 40px;color:#dccfbc}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.split img{width:100%;border-radius:18px;aspect-ratio:4/5;object-fit:cover}
+.build{background:var(--sand);color:var(--deep)}
+.build .sub{color:#4d4437}
+.pz{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center}
+.dial{width:260px;height:260px;border-radius:50%;background:conic-gradient(var(--tom) 0 100%);position:relative;box-shadow:inset 0 0 0 14px #e6b27a,0 20px 40px -20px rgba(0,0,0,.4);transition:background .4s}
+.dial span{position:absolute;inset:0;display:grid;place-items:center;font:400 46px 'DM Serif Display',serif;color:#fff}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.opts button{border:2px solid var(--deep);background:#fff;color:var(--deep);font:700 15px 'Work Sans',sans-serif;padding:12px 18px;border-radius:999px;cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--deep);color:var(--sand)}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+textarea,input{width:100%;font:inherit;padding:13px;border:2px solid #dfcfb6;border-radius:12px;background:#fff;color:var(--deep)}
+.sum{background:#fff;border:2px dashed #d9c6a8;border-radius:14px;padding:16px;margin:16px 0;white-space:pre-line;font-size:15px}
+.build .btn{background:var(--tom);color:#fff}.build .btn:hover{background:#bf3a22}
+.small{font-size:13.5px;color:#6a5f50;margin-top:8px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.hours{list-style:none;padding:0;margin:0}
+.hrow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #2d3858}
+.hrow.today{color:var(--sun);font-weight:700}
+.addr{background:var(--deep);border-radius:18px;padding:32px}
+.addr h3{font:400 34px/1.1 'DM Serif Display',serif;margin:0 0 10px}.addr p{margin:0 0 20px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+footer{padding:34px 0 110px;font-size:14px;opacity:.7}
+.call-float{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--sun);color:var(--deep);width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.6)}
+.call-float svg{width:28px;height:28px}
+[data-reveal].pre{opacity:0;transform:translateY(18px)}[data-reveal].in{opacity:1;transform:none;transition:opacity .7s,transform .7s}
+@media(max-width:900px){nav ul{display:none}.feat{grid-template-columns:1fr}.split,.visit,.pz{grid-template-columns:1fr}.dial{width:200px;height:200px;margin:0 auto}}
+</style>
+</head>
+<body>
+<div class="demo-bar" style="background:#0f1729;color:#dccfbc;font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;position:relative;z-index:60">Prévia de demonstração criada por Pietro Mathei para La Solana Pizzaria. Não é o site oficial.</div>
+<header class="wrap">
+<nav aria-label="Principal">
+ <a class="mark" href="#">La <i>Solana</i></a>
+ <ul><li><a href="#pizzas">As pizzas</a></li><li><a href="#monte">Monte a sua</a></li><li><a href="#visite">Onde estamos</a></li></ul>
+ <a class="btn" href="tel:+554832327434"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg> (48) 3232-7434</a>
+</nav>
+</header>
+<main>
+<section class="hero">
+ <div class="wrap">
+  <div class="kick">Pizzaria · Barra da Lagoa</div>
+  <h1>Quando o sol se põe,<br>a <i>pizza</i> nasce.</h1>
+  <p class="lead">Pizza bem recheada, com queijo de sobra e até três sabores na mesma, inclusive doce. Todas as noites na Barra da Lagoa, menos às terças.</p>
+  <div class="cta"><a class="btn" href="tel:+554832327434"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg> Ligar e pedir</a><a class="btn line" href="#monte">Montar minha pizza</a></div>
+  <div class="status" data-status>…</div>
+  <div class="rate">★ 4,6 no Google, com mais de mil avaliações</div>
+ </div>
+ <div class="horizon" aria-hidden="true">
+  <div class="sunpizza"></div>
+  <svg class="waves" viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0 40c120 26 240 26 360 0s240-26 360 0 240 26 360 0 240-26 360 0v70H0Z" fill="#0f1729" opacity=".7"/><path d="M0 70c120 22 240 22 360 0s240-22 360 0 240 22 360 0 240-22 360 0v40H0Z" fill="#0f1729"/></svg>
+ </div>
+</section>
+
+<section class="lagoa" id="pizzas">
+ <div class="wrap feat">
+  <div class="f" data-reveal><h3>Até três sabores</h3><p>Ficou na dúvida? Divida a pizza em três e prove de tudo, até um pedaço doce de chocolate.</p></div>
+  <div class="f" data-reveal><h3>Queijo de sobra</h3><p>Pizza bem servida e recheada. Muita gente diz que nem precisa de uma inteira pra si.</p></div>
+  <div class="f" data-reveal><h3>Atendimento de casa</h3><p>Equipe animada e simpática, daquele jeito que faz você voltar.</p></div>
+ </div>
+</section>
+
+<section class="pad wrap split">
+ <img src="https://images.unsplash.com/photo-1622880833523-7cf1c0bd4296?auto=format&fit=crop&w=900&q=80" alt="Pizza saindo do forno" loading="lazy" width="800" height="1000" data-reveal>
+ <div data-reveal>
+  <h2>Uma noite na <i>Barra</i></h2>
+  <p class="sub">Depois de um dia de praia ou de passear pelo canal, a parada é certa: pizza quentinha, mesa com os amigos e a brisa da Barra da Lagoa.</p>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=La+Solana+Pizzaria+R.+Altamiro+Barcelos+Dutra+1429+Barra+da+Lagoa+Florian%C3%B3polis" target="_blank" rel="noopener">Como chegar</a>
+ </div>
+</section>
+
+<section class="pad build" id="monte">
+ <div class="wrap pz">
+  <div class="dial" id="dial" aria-hidden="true"><span id="dn">1</span></div>
+  <div>
+   <h2 data-reveal>Monte a <i style="color:var(--tom)">sua</i></h2>
+   <p class="sub" data-reveal>Escolha quantos sabores quer e anote. Na hora de ligar, é só ler o pedido pronto.</p>
+   <div class="opts" role="group" aria-label="Quantos sabores"><button type="button" data-n="1" aria-pressed="true">1 sabor</button><button type="button" data-n="2" aria-pressed="false">2 sabores</button><button type="button" data-n="3" aria-pressed="false">3 sabores</button></div>
+   <label for="s">Quais sabores?</label><textarea id="s" rows="3" placeholder="Ex: calabresa, quatro queijos e chocolate"></textarea>
+   <div class="sum" id="sum">Pizza de 1 sabor</div>
+   <a class="btn" href="tel:+554832327434"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg> Ligar e fazer o pedido</a>
+   <p class="small">Valores e sabores disponíveis são confirmados pelo telefone.</p>
+  </div>
+ </div>
+</section>
+
+<section class="pad wrap visit" id="visite">
+ <div><h2 data-reveal>Horário</h2><ul class="hours" data-reveal><li class="hrow" data-day="1"><span>Segunda</span><span>18h às 23h30</span></li>
+<li class="hrow" data-day="2"><span>Terça</span><span>Fechado</span></li>
+<li class="hrow" data-day="3"><span>Quarta</span><span>18h às 23h30</span></li>
+<li class="hrow" data-day="4"><span>Quinta</span><span>18h às 23h30</span></li>
+<li class="hrow" data-day="5"><span>Sexta</span><span>18h às 23h30</span></li>
+<li class="hrow" data-day="6"><span>Sábado</span><span>18h às 23h30</span></li>
+<li class="hrow" data-day="0"><span>Domingo</span><span>18h às 23h30</span></li></ul></div>
+ <div class="addr" data-reveal>
+  <h3>Onde estamos</h3>
+  <p>R. Altamiro Barcelos Dutra, 1429<br>Barra da Lagoa, Florianópolis</p>
+  <div class="links"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=La+Solana+Pizzaria+R.+Altamiro+Barcelos+Dutra+1429+Barra+da+Lagoa+Florian%C3%B3polis" target="_blank" rel="noopener">Abrir no mapa</a><a class="btn line" href="https://www.instagram.com/pizzarialasolana/" target="_blank" rel="noopener">Instagram</a></div>
+ </div>
+</section>
+</main>
+<footer class="wrap">La Solana Pizzaria · Barra da Lagoa, Florianópolis · (48) 3232-7434</footer>
+<a class="call-float" href="tel:+554832327434" aria-label="Ligar para a pizzaria"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></a>
+<script>
+(function(){var n=1,C=['#d8452c','#f4b53f','#8fae4c'],dial=document.getElementById('dial'),s=document.getElementById('s'),sum=document.getElementById('sum');
+function draw(){var st=[],p=100/n;for(var i=0;i<n;i++)st.push(C[i]+' '+(i*p)+'% '+((i+1)*p)+'%');dial.style.background='conic-gradient('+st.join(',')+')';document.getElementById('dn').textContent=n;
+ sum.textContent='Pizza de '+n+(n>1?' sabores':' sabor')+(s.value.trim()?': '+s.value.trim():'');}
+document.querySelectorAll('.opts button').forEach(function(b){b.onclick=function(){n=+b.dataset.n;document.querySelectorAll('.opts button').forEach(function(x){x.setAttribute('aria-pressed',x==b)});draw()}});
+s.addEventListener('input',draw);draw();})();
+</script>
+<script>
+(function(){
+var H=[[["18:00", "23:30"]], [["18:00", "23:30"]], [], [["18:00", "23:30"]], [["18:00", "23:30"]], [["18:00", "23:30"]], [["18:00", "23:30"]]];
+function m(s){var p=s.split(':');return +p[0]*60+ +p[1]}
+function fx(s){return s=='00:00'?'à meia-noite':'às '+f(s)}
+function f(s){var p=s.split(':');if(s=='00:00')return 'meia-noite';return p[1]=='00'?(+p[0])+'h':(+p[0])+'h'+p[1]}
+var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+var d=now.getDay(),t=now.getHours()*60+now.getMinutes(),msg='',open=false;
+(H[d]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(t>=o&&(c>o?t<c:true)){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+(H[(d+6)%7]||[]).forEach(function(r){var o=m(r[0]),c=m(r[1]);if(c<=o&&t<c){open=true;msg='Aberto agora, fecha '+fx(r[1])}});
+if(!open){
+  var today=(H[d]||[]).filter(function(r){return m(r[0])>t})[0];
+  if(today){msg='Fechado agora, abre hoje às '+f(today[0])}
+  else{for(var i=1;i<8;i++){var dd=(d+i)%7;if((H[dd]||[]).length){var nm=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][dd];msg='Fechado agora, abre '+(i==1?'amanhã':nm)+' às '+f(H[dd][0][0]);break}}}
+}
+document.querySelectorAll('[data-status]').forEach(function(e){e.textContent=msg;e.classList.toggle('is-open',open)});
+document.querySelectorAll('[data-day="'+d+'"]').forEach(function(e){e.classList.add('today')});
+})();
+</script><script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(function(e){e.classList.add('pre');io.observe(e)});})();
+</script>
+</body>
+</html>
