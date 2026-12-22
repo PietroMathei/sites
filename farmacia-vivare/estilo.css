@@ -86,3 +86,4 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff}dialog::backdrop{back
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 
 dialog .ava{bottom:auto;top:18px;transform:translate(-50%,-170px)}dialog .ava.on{transform:translate(-50%,0)}
+.parc{background:#fff;border-top:1px solid var(--line);padding:34px 0}.parc .w{display:flex;align-items:center;justify-content:center;gap:20px 44px;flex-wrap:wrap}.parc span{color:var(--mut);font-weight:600}.parc img{height:auto}@media(max-width:700px){.parc .w{flex-direction:column}}
