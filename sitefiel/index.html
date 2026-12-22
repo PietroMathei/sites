@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SiteFiel | Sites e sistemas para o seu comércio</title>
-<meta name="description" content="Sites com pedidos, agendamento e catálogo direto no WhatsApp, sem comissão de aplicativo. Feitos sob medida, revisados antes de publicar, prontos em até 48h.">
+<meta name="description" content="Sites com pedidos, agendamento e catálogo direto no WhatsApp, sem comissão de aplicativo. Feitos sob medida, revisados antes de publicar, com sites simples prontos em até 48h.">
 <link rel="icon" href="img/icon.png">
 <style>
 @font-face{font-family:'Bricolage Grotesque';font-weight:500;font-display:swap;src:url(fonts/bricolage-500.woff2) format('woff2')}@font-face{font-family:'Bricolage Grotesque';font-weight:700;font-display:swap;src:url(fonts/bricolage-700.woff2) format('woff2')}@font-face{font-family:'Bricolage Grotesque';font-weight:800;font-display:swap;src:url(fonts/bricolage-800.woff2) format('woff2')}@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-400.woff2) format('woff2')}@font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(fonts/figtree-500.woff2) format('woff2')}@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-600.woff2) format('woff2')}@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(fonts/figtree-700.woff2) format('woff2')}
@@ -107,6 +107,8 @@ section.pad{padding-top:96px;padding-bottom:96px}
 .plan h3{font-size:24px}
 .plan .for{color:var(--muted);font-size:15px;margin:4px 0 18px}
 .price{font:800 44px/1 'Bricolage Grotesque',sans-serif}
+.price s{display:block;font:600 17px/1.3 Figtree,sans-serif;color:var(--muted);margin-bottom:4px}
+.plan-launch{display:inline-block;background:#dff5ec;color:#075e45;font-weight:700;font-size:15px;padding:8px 14px;border-radius:9px;margin:16px 0 0}
 .price small{font:600 15px Figtree,sans-serif;color:var(--muted)}
 .price-note{font-size:14px;color:var(--muted);margin:8px 0 22px;min-height:42px}
 .plan ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px;font-size:15.5px}
@@ -210,10 +212,10 @@ footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px
  <div class="wrap">
   <div>
    <h1>O site que atende seus clientes enquanto você atende o balcão.</h1>
-   <p class="lead">Pedidos, agendamentos e catálogo direto no seu WhatsApp, sem comissão de aplicativo. Feito sob medida, revisado antes de publicar e no ar em até 48 horas depois de recebermos suas fotos e informações.</p>
+   <p class="lead">Pedidos, agendamentos e catálogo direto no seu WhatsApp, sem comissão de aplicativo. Feito sob medida, revisado antes de publicar. Sites simples ficam no ar em até 48 horas depois de recebermos suas fotos e informações.</p>
    <div class="cta"><a class="btn" href="#monte">Montar meu site</a><a class="btn line" href="#planos">Ver os planos</a></div>
    <div class="proof">
-    <div><b>48h</b>do pedido ao site no ar</div>
+    <div><b>48h</b>pra sites simples irem ao ar</div>
     <div><b>0%</b>de comissão por pedido</div>
     <div><b>Seu</b>domínio no seu CNPJ</div>
    </div>
@@ -260,7 +262,7 @@ footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px
   <div class="steps">
    <div class="step reveal"><b>1</b><h3>Você monta</h3><p>Escolhe o que quer no site e manda logo, fotos e cardápio pelo WhatsApp.</p></div>
    <div class="step reveal"><b>2</b><h3>A gente constrói</h3><p>Montamos o site com o seu visual e revisamos item por item: preço, horário, sabor.</p></div>
-   <div class="step reveal"><b>3</b><h3>Vai pro ar</h3><p>Em até 48h o site está no seu domínio, com cadeado de segurança, pronto pra receber cliente.</p></div>
+   <div class="step reveal"><b>3</b><h3>Vai pro ar</h3><p>Seu site entra no seu domínio, com cadeado de segurança. Sites simples em até 48h. Projetos maiores têm prazo combinado.</p></div>
   </div>
  </div>
 </section>
@@ -288,6 +290,7 @@ footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px
   <h2 class="reveal">Planos com preço aberto.</h2>
   <p class="sub reveal">Sem surpresa e sem letra miúda. Pague à vista ou comece sem entrada, por mês.</p>
   <div class="toggle" role="group" aria-label="Forma de pagamento"><button type="button" data-pay="vista" aria-pressed="true">À vista + R$ 49/mês</button><button type="button" data-pay="mes" aria-pressed="false">Sem entrada, por mês</button></div>
+  <div><span class="plan-launch" id="plan-launch" hidden>Lançamento: 15% off à vista até 31 de janeiro de 2027</span></div>
   <div class="plans">
    <div class="plan reveal">
     <h3>Essencial</h3><p class="for">Pra ser encontrado e chamado no WhatsApp.</p>
@@ -368,14 +371,14 @@ footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px
    </div>
   </div>
   <aside class="sum" aria-label="Resumo do seu site">
-   <span class="launch" id="launch">Lançamento: 15% off até 31 de janeiro</span>
+   <span class="launch" id="launch">Lançamento: 15% off até 31 de janeiro de 2027</span>
    <ul id="lines"></ul>
    <hr>
    <div class="was" id="was"></div>
    <div class="total" id="total" aria-live="polite" aria-atomic="true">R$ 0</div>
    <div class="save" id="save"></div>
    <div class="nudge" id="nudge" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/></svg><span id="nudge-t"></span></div>
-   <p class="monthly">+ R$ 49/mês de hospedagem, suporte e ajustes.</p>
+   <p class="monthly">+ R$ 49/mês de hospedagem, suporte e até 3 pequenos ajustes por mês.</p>
    <button class="btn" type="button" id="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8m8.4-18.2C18.1 1.3 15.1 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg>Enviar meu pedido</button>
    <div class="err" id="err" role="alert"></div>
    <p class="lgpd">Ao clicar, a SiteFiel guarda uma cópia deste pedido, mesmo que você não envie a mensagem no WhatsApp. Usamos só pra preparar sua proposta. Veja a <a href="privacidade.html">Política de Privacidade</a> e os <a href="termos.html">Termos de Uso</a>.</p>
@@ -388,11 +391,11 @@ footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px
   <h2 class="reveal">Dúvidas comuns</h2>
   <div class="faq">
    <details><summary>O domínio fica no meu nome?</summary><p>Sim. O endereço do site é registrado no CNPJ do seu negócio. Ele é seu, mesmo se um dia você sair da SiteFiel.</p></details>
-   <details><summary>Pra que serve a mensalidade?</summary><p>Ela cobre a hospedagem, o cadeado de segurança, o suporte pelo WhatsApp e os ajustes do dia a dia, como trocar um preço, um horário ou um sabor.</p></details>
+   <details><summary>Pra que serve a mensalidade?</summary><p>Ela cobre a hospedagem, o cadeado de segurança, o suporte pelo WhatsApp e até 3 pequenos ajustes por mês, como trocar um preço, uma foto, um texto curto ou um horário. Corrigir um erro nosso não conta. Mudanças maiores, como criar uma página ou função nova, têm orçamento antes.</p></details>
    <details><summary>Preciso ter computador ou entender de internet?</summary><p>Não. Tudo é combinado pelo WhatsApp. Você manda as fotos e as informações, aprova o site e pronto.</p></details>
    <details><summary>Os pedidos chegam como?</summary><p>Direto no WhatsApp do seu negócio, já organizados com itens, valores, endereço e forma de pagamento. No plano Completo, também numa tela de pedidos com impressão automática.</p></details>
-   <details><summary>Em quanto tempo o site fica pronto?</summary><p>Em até 48 horas depois de recebermos as fotos e informações. Sites maiores, com fidelidade ou painel de pedidos, podem levar alguns dias a mais, e a gente avisa antes.</p></details>
-   <details><summary>E se eu não gostar de alguma coisa?</summary><p>Você pode pedir ajustes antes de o site ir pro ar. No primeiro mês, os ajustes estão incluídos sem custo.</p></details>
+   <details><summary>Em quanto tempo o site fica pronto?</summary><p>Sites simples ficam prontos em até 48 horas depois de recebermos as fotos e informações. Projetos maiores, com fidelidade ou painel de pedidos, têm prazo combinado antes de começar.</p></details>
+   <details><summary>E se eu não gostar de alguma coisa?</summary><p>Você pode pedir ajustes antes de o site ir pro ar. No primeiro mês, os pequenos ajustes não contam no limite de 3.</p></details>
    <details><summary>Posso desistir da contratação?</summary><p>Sim. Você tem 7 dias pra desistir e receber de volta o que pagou. Os detalhes estão nos <a href="termos.html">Termos de Uso</a>.</p></details>
   </div>
  </div>
@@ -425,8 +428,10 @@ function brl(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')}
 /* planos */
 document.querySelectorAll('[data-pay]').forEach(function(b){b.onclick=function(){var m=b.dataset.pay=='mes';
  document.querySelectorAll('[data-pay]').forEach(function(x){x.setAttribute('aria-pressed',x==b)});
- document.querySelectorAll('.plan .price').forEach(function(p){p.innerHTML=m?brl(p.dataset.m)+'<small>/mês</small>':brl(p.dataset.v)});
+ document.querySelectorAll('.plan .price').forEach(function(p){p.innerHTML=m?brl(p.dataset.m)+'<small>/mês</small>':cash(p)});var pl=document.getElementById('plan-launch');if(pl)pl.hidden=m||!LAUNCH;
  document.querySelectorAll('.price-note').forEach(function(p){p.textContent=m?p.dataset.nm:p.dataset.nv})}});
+
+function cash(p){return LAUNCH?'<s aria-label="Preço normal">'+brl(p.dataset.v)+'</s>'+brl(p.dataset.v*(1-LAUNCH)):brl(p.dataset.v)}
 
 /* configurador */
 var B={
@@ -448,6 +453,7 @@ var SETS={
 var COUPONS={FARMACIA15:.15},coupon=null,LAUNCH=Date.now()<Date.parse('2027-02-01T00:00:00-03:00')?.15:0,kind='food',other=false,bizName='Restaurante ou lanchonete',styleName='Moderno e limpo',sel={site:1},recs={};
 var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>';
 var STEP=[0,.05,.10,.15,.20,.25];
+document.querySelectorAll('.plan .price').forEach(function(p){p.innerHTML=cash(p)});document.getElementById('plan-launch').hidden=!LAUNCH;
 function stepRate(i){return STEP[Math.min(i,STEP.length-1)]}
 function drawOpts(){var h='';SETS[kind].forEach(function(o){var on=!!sel[o[0]];
  h+='<div class="opt'+(o[4]?' base':'')+'" '+(o[4]?'aria-checked="true"':'role="checkbox" tabindex="0" aria-checked="'+on+'"')+' data-id="'+o[0]+'"><span class="box">'+CHECK+'</span><div><b>'+o[1]+(recs[o[0]]&&!o[4]?'<span class="rec">Recomendado</span>':'')+'</b><small>'+o[2]+'</small></div><span class="v">'+(o[4]?brl(o[3]):'+ '+brl(o[3]))+'</span></div>'});
