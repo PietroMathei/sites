@@ -1,3 +1,8 @@
+@font-face{font-family:'Red Hat Display';font-weight:800;font-display:swap;src:url(fonts/display-800.woff2) format('woff2')}
+@font-face{font-family:'Red Hat Display';font-weight:900;font-display:swap;src:url(fonts/display-900.woff2) format('woff2')}
+@font-face{font-family:'Red Hat Text';font-weight:500;font-display:swap;src:url(fonts/text-500.woff2) format('woff2')}
+@font-face{font-family:'Red Hat Text';font-weight:600;font-display:swap;src:url(fonts/text-600.woff2) format('woff2')}
+@font-face{font-family:'Red Hat Text';font-weight:700;font-display:swap;src:url(fonts/text-700.woff2) format('woff2')}
 :root{--g:#00764f;--gd:#00573a;--ink:#0c2a21;--mut:#4a635a;--led:#19f59a;--mint:#e6f6ee;--wall:#f4f8f6;--tag:#ffd91a;--line:#d5e3dc;--red:#c0261c}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{font-size:16px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}html.maior{font-size:19px}
