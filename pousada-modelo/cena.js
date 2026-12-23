@@ -64,7 +64,7 @@ function pagina(L){var r=document.documentElement.style,ac=Math.max(0,Math.min(1
 function tam(){var d=Math.min(devicePixelRatio||1,W<700?2:1.6);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
 var ult=0,alvo=null,ini=0;function quadro(s,forca){pagina(desenha(s))}
 function passo(t){requestAnimationFrame(passo);if(!visivel||t-ult<30)return;ult=t;if(alvo!=null){if(!ini)ini=t;var p=Math.min(1,(t-ini)/3600),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;hora=6+(alvo-6)*e;$('hr').value=hora;txt();if(p==1)alvo=null}quadro(t/1000)}
-window.vaiPara=function(h){alvo=null;hora=h;$('hr').value=h;txt();quadro(2)};
+window.vaiPara=function(h,s){alvo=null;hora=h;$('hr').value=h;txt();quadro(s==null?2:s)};
 $('hr').addEventListener('input',function(){alvo=null;hora=+this.value;txt();if(calmo)quadro(2)});addEventListener('resize',function(){tam();quadro(2)});
 tam();var ag=new Date(),h=ag.getHours()+ag.getMinutes()/60;h=h<5.5?23:Math.max(5.5,Math.min(23,h));
 if(calmo){hora=h;$('hr').value=h;txt();quadro(2)}else{alvo=h;txt();requestAnimationFrame(passo)}
