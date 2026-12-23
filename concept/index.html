@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Concept: rótulos de alimentos</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A Concept cria, corrige e revisa rótulos de alimentos: design, tabela nutricional, lupa frontal e informações obrigatórias, até o arquivo pronto para a gráfica.">
+<meta name="theme-color" content="#062E26">
+<meta property="og:title" content="Concept: rótulo bonito, dentro da lei">
+<meta property="og:description" content="Criação, correção e revisão de rótulos de alimentos, até o arquivo pronto para a gráfica.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://pietromathei.github.io/sites/concept/compartilhar.jpg">
+<meta property="og:url" content="https://pietromathei.github.io/sites/concept/">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="icone.png">
+<style>
+@font-face{font-family:Montserrat;font-weight:500;src:url(montserrat-500.woff2)format("woff2");font-display:swap}
+@font-face{font-family:Montserrat;font-weight:600;src:url(montserrat-600.woff2)format("woff2");font-display:swap}
+@font-face{font-family:Montserrat;font-weight:700;src:url(montserrat-700.woff2)format("woff2");font-display:swap}
+@font-face{font-family:Montserrat;font-weight:800;src:url(montserrat-800.woff2)format("woff2");font-display:swap}
+@font-face{font-family:M600;src:url(montserrat-600.woff2)format("woff2")}
+@font-face{font-family:M700;src:url(montserrat-700.woff2)format("woff2")}
+@font-face{font-family:M800;src:url(montserrat-800.woff2)format("woff2")}
+:root{color-scheme:light;--verde:#062E26;--verde2:#0E463B;--ouro:#D8AE6B;--creme:#F5EEE2;--tinta:#0A2621;--erro:#A32A18;--goiaba:#E25563}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--verde);color:var(--tinta);font:500 17px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0;border:0}ul,ol{list-style:none}
+h2{font-size:clamp(2rem,4.6vw,3.25rem);line-height:1.06;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+h3{font-size:1.35rem;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+.faixa{padding:clamp(64px,9vw,124px) max(20px,calc((100vw - 1180px)/2))}
+.creme{background:var(--creme)}.verde{background:var(--verde);color:var(--creme)}
+.intro{max-width:58ch;margin-top:18px}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;border:0;border-radius:999px;background:var(--ouro);color:var(--verde);font-weight:800;text-decoration:none;text-align:center;line-height:1.2;cursor:pointer}
+.botao:hover{background:#E8C58B}.botao.escuro{background:var(--verde);color:var(--creme)}.botao.escuro:hover{background:var(--verde2)}
+.elo{font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px;padding:12px 0;display:inline-block}
+:focus-visible{outline:3px solid var(--goiaba);outline-offset:3px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.topo{position:sticky;top:0;z-index:20;background:var(--verde);color:var(--creme);display:flex;align-items:center;gap:28px;padding:12px max(20px,calc((100vw - 1180px)/2))}
+.marca{display:flex;align-items:center;gap:12px;margin-right:auto;min-height:44px}.marca img:first-child{height:44px;width:auto}.marca img:last-child{height:15px;width:auto}
+.topo nav{display:flex;gap:26px}.topo nav a{text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 0}.topo nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.topo .botao{min-height:44px;padding:8px 20px;font-size:.95rem}
+.topo .botao{white-space:nowrap}.topo .botao::first-letter{text-transform:uppercase}
+@media(max-width:860px){.topo nav{display:none}}@media(max-width:480px){.longo{display:none}.topo .botao{display:inline-block;line-height:28px;padding:8px 18px}}
+.hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;gap:24px 40px;padding-top:28px;padding-bottom:64px}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.7rem);line-height:.98;font-weight:800;letter-spacing:-.05em}
+.hero h1 span{display:block}
+.hero .texto p{max-width:44ch;margin:26px 0 30px;font-size:1.12rem}
+.acoes{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+.pote{text-align:center}
+#pote{display:block;width:100%;max-width:520px;margin:0 auto;aspect-ratio:640/700;cursor:grab;touch-action:pan-y}#pote:active{cursor:grabbing}
+.troca{display:inline-flex;background:var(--verde2);border-radius:999px;padding:5px}
+.troca button{border:0;background:none;color:var(--creme);min-height:44px;padding:8px 18px;border-radius:999px;font-weight:700;font-size:.95rem;cursor:pointer}
+.troca button[aria-pressed=true]{background:var(--creme);color:var(--verde)}
+#legenda{min-height:3.2em;max-width:38ch;margin:14px auto 0;font-size:.98rem;line-height:1.5}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);padding-top:20px}.hero .texto p{margin:18px 0 22px;font-size:1.05rem}#pote{max-width:340px}.troca button{padding:8px 13px;font-size:.9rem}}
+</style>
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Concept, início"><img src="logo-simbolo.png" alt="" width="267" height="315"><img src="logo-nome.png" alt="Concept" width="741" height="86"></a>
+  <nav aria-label="Seções"><a href="#servicos">Serviços</a><a href="#checklist">Checklist</a><a href="#lupa">Lupa</a><a href="#casos">Casos</a></nav>
+  <a class="botao" href="#contato"><span class="longo">Pedir&nbsp;</span>diagnóstico</a>
+</header>
+<main>
+<section class="faixa verde hero" id="inicio">
+  <div class="texto">
+    <h1><span>Rótulo bonito,</span><span>dentro da lei.</span></h1>
+    <p>A Concept cria, corrige e revisa rótulos de alimentos. Você recebe o design e as informações obrigatórias no mesmo arquivo, pronto para a gráfica.</p>
+    <div class="acoes"><a class="botao" href="#contato">Pedir diagnóstico</a><a class="elo" href="#checklist">Conferir meu rótulo</a></div>
+  </div>
+  <div class="pote">
+    <canvas id="pote" width="1280" height="1400" tabindex="0" role="img" aria-label="Pote de geleia de goiaba com rótulo. Arraste ou use as setas para girar."></canvas>
+    <div class="troca" role="group" aria-label="Comparar rótulos">
+      <button type="button" data-m="design" aria-pressed="false">Só design</button><button type="button" data-m="lei" aria-pressed="false">Só legislação</button><button type="button" data-m="dois" aria-pressed="true">Os dois</button>
+    </div>
+    <p id="legenda" aria-live="polite">Design e legislação no mesmo rótulo. Arraste o pote para ver a tabela e os ingredientes.</p>
+  </div>
+</section>
+
+<style>
+.dor{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px 64px;margin-top:44px;align-items:start}
+.dor label{display:flex;gap:16px;align-items:flex-start;padding:15px 0;cursor:pointer;font-weight:600;font-size:1.08rem;line-height:1.4;border-bottom:1px solid #d9cdb8}
+.dor input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid var(--verde);border-radius:50%;background:transparent}
+.dor input:checked{background:var(--verde);box-shadow:inset 0 0 0 5px var(--creme)}
+.dor label:has(input:checked){font-weight:800}
+.saida{background:var(--verde);color:var(--creme);padding:36px;border-radius:6px;position:sticky;top:96px}
+.saida h3{font-size:1.6rem}.saida p{margin:14px 0 24px}
+@media(max-width:820px){.dor{grid-template-columns:minmax(0,1fr)}.saida{padding:28px 24px;position:static}}
+</style>
+<section class="faixa creme" id="situacao">
+  <h2>Qual dessas é a sua situação?</h2>
+  <p class="intro">Escolha uma e veja o que a Concept faz por você.</p>
+  <div class="dor">
+    <fieldset id="dores"><legend class="so-leitor">Situação do seu rótulo</legend></fieldset>
+    <div class="saida" aria-live="polite"><h3 id="dor-t"></h3><p id="dor-p"></p><a class="botao" id="dor-a" href="#contato">Pedir ajuda com isso</a></div>
+  </div>
+</section>
+
+<style>
+.custo{background:#5E120D;color:#FFF3EC;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px 72px;align-items:center}
+.custo li{font-size:clamp(1.35rem,3vw,2.1rem);font-weight:800;letter-spacing:-.025em;line-height:1.2;padding:15px 0}
+.barras{display:flex;height:150px;gap:0;margin-top:34px;max-width:380px}
+.barras i{background:#FFF3EC;transform-origin:50% 100%}
+.barras.cai i{animation:cai .9s cubic-bezier(.5,0,.8,.4) both;animation-delay:calc(var(--n)*22ms)}
+@keyframes cai{0%,25%{transform:none;opacity:1}100%{transform:translateY(110px) rotate(var(--g));opacity:.35}}
+@media(max-width:820px){.custo{grid-template-columns:minmax(0,1fr)}.barras{height:96px}}
+</style>
+<section class="faixa custo">
+  <div><h2>Um detalhe errado no rótulo pode custar caro</h2><div class="barras" aria-hidden="true"></div></div>
+  <ul><li>Reimpressão das embalagens</li><li>Notificação ou multa</li><li>Produto recolhido</li><li>Atraso no registro</li><li>Venda perdida</li></ul>
+</section>
+
+<style>
+.porque{background:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:40px 88px;align-items:center}
+.porque p{margin-top:22px;max-width:54ch;font-size:1.1rem}
+.porque video{display:block;width:100%;aspect-ratio:9/16;border-radius:22px;background:var(--verde);object-fit:cover}
+@media(max-width:820px){.porque{grid-template-columns:minmax(0,1fr)}.porque video{max-width:320px;margin:0 auto}}
+</style>
+<section class="faixa porque">
+  <div>
+    <h2>Quem desenha o rótulo também conhece a norma</h2>
+    <p>Quem só faz design não domina a legislação. Quem só domina a legislação não entrega um rótulo atrativo.</p>
+    <p>Na Concept, as duas partes andam juntas desde o começo. A lupa, a tabela e os alergênicos entram no layout desde o primeiro esboço, sem precisar espremer tudo no final.</p>
+    <p>O vídeo mostra isso em 48 segundos.</p>
+  </div>
+  <video controls playsinline preload="none" poster="video-capa.jpg" src="concept-rotulagem.mp4" aria-label="Vídeo da Concept sobre rotulagem de alimentos"></video>
+</section>
+
+<style>
+.info{margin-top:44px;background:#fff;color:#000;border:3px solid #000;padding:0 clamp(14px,2.4vw,28px) 18px}
+.info caption{caption-side:top}
+.info .cab{font-weight:800;font-size:clamp(1.35rem,4.2vw,2.5rem);letter-spacing:-.03em;padding:14px 0 10px;line-height:1.05}
+.info table{width:100%;border-collapse:collapse;border-top:12px solid #000}
+.info th,.info td{text-align:left;vertical-align:top;padding:18px 20px 18px 0;border-bottom:1px solid #000;line-height:1.45}
+.info thead th{font-size:.95rem;font-weight:800;padding-block:10px;border-bottom-width:5px}
+.info tbody th{font-weight:800;font-size:1.18rem;letter-spacing:-.015em;width:25%;line-height:1.25}
+.info tr:last-child>*{border-bottom-width:5px}.info .nota{font-size:.92rem;margin-top:12px}
+@media(max-width:760px){.info thead{display:none}.info tr,.info th,.info td{display:block;width:auto!important}.info tr{padding:16px 0;border-bottom:1px solid #000}.info tr:last-child{border-bottom-width:5px}.info th,.info td{border:0!important;padding:3px 0}.info td::before{content:attr(data-l) ": ";font-weight:800}}
+</style>
+<section class="faixa creme" id="servicos">
+  <h2>O que a Concept faz</h2>
+  <div class="info">
+    <p class="cab">INFORMAÇÃO DOS SERVIÇOS</p>
+    <table>
+      <thead><tr><th>Serviço</th><th>Para quem é</th><th>O que inclui</th><th>O que você recebe</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Criação de rótulo</th><td data-l="Para quem é">Quem vai lançar um produto novo.</td><td data-l="O que inclui">Informações obrigatórias, tabela nutricional e design, do zero.</td><td data-l="O que você recebe">O arquivo pronto para a gráfica.</td></tr>
+        <tr><th scope="row">Correção e adequação</th><td data-l="Para quem é">Quem já tem rótulo e precisa regularizar.</td><td data-l="O que inclui">Diagnóstico, correção legal e ajuste no design.</td><td data-l="O que você recebe">O rótulo corrigido, com a cara da sua marca, pronto para imprimir.</td></tr>
+        <tr><th scope="row">Revisão técnica</th><td data-l="Para quem é">Quem só quer saber se o rótulo está certo.</td><td data-l="O que inclui">Conferência de todas as informações obrigatórias.</td><td data-l="O que você recebe">Um parecer com as não conformidades encontradas.</td></tr>
+        <tr><th scope="row">Tabela nutricional e rotulagem frontal</th><td data-l="Para quem é">Quem precisa da tabela ou tem dúvida sobre a lupa.</td><td data-l="O que inclui">Cálculo a partir da sua formulação e avaliação da lupa.</td><td data-l="O que você recebe">A tabela e, se for exigida, a lupa, prontas para aplicar.</td></tr>
+      </tbody>
+    </table>
+    <p class="nota">A tabela nutricional pode ser contratada separada ou junto com os outros serviços.</p>
+  </div>
+</section>
+
+<style>
+.check{background:var(--ouro);color:var(--verde)}
+.check .grade{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px 56px;margin-top:44px;align-items:start}
+.rot{background:#fff;color:#111;display:grid;grid-template-columns:1.05fr 1fr;font-size:12.5px;line-height:1.35;font-weight:600;box-shadow:0 24px 50px rgba(60,36,4,.28);position:sticky;top:92px}
+.rot .f{background:#7A3B1D;color:#FFF1DC;padding:22px;display:flex;flex-direction:column;min-height:500px;position:relative;overflow:hidden}
+.rot .f svg{position:absolute;right:-34px;bottom:44px;width:78%;z-index:0}.rot .f>*{z-index:1}
+.rot .v{padding:18px;display:flex;flex-direction:column;gap:9px}
+.rot .nome{font-size:clamp(2rem,4vw,3.05rem);font-weight:800;letter-spacing:-.05em;line-height:.92;margin-top:26px;align-self:flex-start}
+.rot .pe{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.selo{width:82px;height:82px;border:3px solid #FFF1DC;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:9.5px;font-weight:800;line-height:1.2;background:#7A3B1D}
+[data-r]{transition:box-shadow .2s,background .2s}
+[data-r].on{box-shadow:0 0 0 4px var(--goiaba);border-radius:3px}
+.lupa{display:inline-grid;grid-template-columns:auto 1fr;gap:2px 7px;align-items:center;background:#fff;color:#000;border:2px solid #000;border-radius:5px;padding:6px 7px;font-weight:800;font-size:13px;line-height:1.1;align-self:flex-end}
+.lupa svg{position:static!important;width:26px!important;grid-row:1}.lupa b{grid-column:2;background:#000;color:#fff;border-radius:3px;padding:3px 6px;text-align:center;font-size:.76em}
+.nut{border:2px solid #000;font-size:10.5px;line-height:1.2;padding:4px 6px}.nut strong{display:block;font-size:12.5px;border-bottom:1px solid #000;padding-bottom:3px;margin-bottom:3px}
+.nut table{width:100%;border-collapse:collapse;border-top:4px solid #000;margin-top:3px}.nut td{border-bottom:1px solid #bbb;padding:2px 0}.nut td+td{text-align:right}.nut .s{padding-left:8px}
+.itens label{display:grid;grid-template-columns:28px 1fr;gap:2px 14px;padding:11px 10px;cursor:pointer;border-radius:6px}
+.itens label:hover,.itens label:focus-within{background:rgba(255,255,255,.28)}
+.itens input{appearance:none;width:26px;height:26px;margin:0;border:2.5px solid var(--verde);border-radius:5px;display:grid;place-items:center}
+.itens input:checked{background:var(--verde)}.itens input:checked::after{content:"";width:13px;height:6px;border:solid var(--ouro);border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.itens b{font-weight:800;line-height:1.35}.itens span{grid-column:2;font-size:.92rem;line-height:1.45}
+.placar{margin-top:22px;padding:22px;background:var(--verde);color:var(--creme);border-radius:6px}.placar p{margin-bottom:16px;font-weight:600}
+.base{margin-top:40px;font-size:.95rem;max-width:80ch}
+@media(max-width:860px){.check .grade{grid-template-columns:minmax(0,1fr)}.rot{position:static}}
+@media(max-width:520px){.rot{grid-template-columns:minmax(0,1fr)}.rot .f{min-height:400px}}
+</style>
+<section class="faixa check" id="checklist">
+  <h2>Confira o seu rótulo agora</h2>
+  <p class="intro">Pegue sua embalagem e marque o que ela já tem. Toque em um item para ver onde ele fica neste rótulo de exemplo.</p>
+  <div class="grade">
+    <div class="rot" aria-label="Rótulo de exemplo de doce de leite, marca fictícia">
+      <div class="f">
+        <div class="lupa" data-r="6"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#000" stroke-width="3"/><path d="m16 16 7 7" stroke="#000" stroke-width="4.5" stroke-linecap="round"/></svg>ALTO EM<b>AÇÚCAR ADICIONADO</b></div>
+        <div class="nome" data-r="0">Doce<br>de leite</div>
+        <svg viewBox="0 0 300 260" aria-hidden="true"><ellipse cx="150" cy="190" rx="140" ry="52" fill="#C97B3A"/><ellipse cx="150" cy="178" rx="140" ry="52" fill="#E9A65A"/><path d="M36 172c30-44 82-20 110-46 20-19 2-46 28-66 16 26 6 44 22 62 20 22 62 12 72 48-40 34-190 38-232 2Z" fill="#F4BE78"/><path d="M84 164c34-20 74-6 98-34" fill="none" stroke="#FFE2B5" stroke-width="9" stroke-linecap="round"/></svg>
+        <div class="pe"><div data-r="4">Peso líquido<br><b style="font-size:1.5em">400 g</b></div><div class="selo" data-r="10">SELO DO<br>SERVIÇO DE<br>INSPEÇÃO</div></div>
+      </div>
+      <div class="v">
+        <div class="nut" data-r="5"><strong>INFORMAÇÃO NUTRICIONAL</strong>Porções por embalagem: 20<br>Porção: 20 g (1 colher de sopa)<table id="nut"></table>*Percentual de valores diários fornecidos pela porção.</div>
+        <div data-r="1"><b>Ingredientes:</b> leite, açúcar e estabilizante bicarbonato de sódio.</div>
+        <div data-r="2"><b>ALÉRGICOS: CONTÉM LEITE.</b></div>
+        <div data-r="3"><b>CONTÉM LACTOSE. NÃO CONTÉM GLÚTEN.</b></div>
+        <div data-r="8">Conservar em local seco e fresco. Depois de aberto, manter refrigerado.</div>
+        <div data-r="9">Fabricado por: razão social, CNPJ e endereço do fabricante.</div>
+        <div data-r="7">Lote e validade: ver na tampa.</div>
+      </div>
+    </div>
+    <div>
+      <div class="itens" id="itens"></div>
+      <div class="placar" aria-live="polite"><p id="placar"></p><a class="botao" href="#contato" id="envia-lista">Mandar minha lista para a Concept</a></div>
+    </div>
+  </div>
+  <p class="base">Base legal: RDC 429/2020 e IN 75/2020 (rotulagem nutricional), RDC 727/2022 (rotulagem geral), RIISPOA e RTIQs para produtos de origem animal. Esta conferência é um primeiro olhar e não substitui a revisão técnica.</p>
+</section>
+
+<style>
+.calc{background:#fff}.calc .duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;margin-top:40px;align-items:center}
+.calc .campos{display:grid;gap:18px}.calc label,.form label{font-weight:700;display:block}
+.calc small{font-weight:500;font-size:.9rem;display:block;color:#40534e}
+.calc input,.form input,.form textarea{width:100%;margin-top:7px;min-height:52px;padding:12px 16px;border:2px solid var(--verde);border-radius:6px;background:#fff;color:var(--tinta);font-weight:600}
+.tipo{display:inline-flex;justify-self:start;border:2px solid var(--verde);border-radius:999px;padding:3px}.tipo button{border:0;background:none;min-height:44px;padding:6px 22px;border-radius:999px;font-weight:700;cursor:pointer}.tipo button[aria-pressed=true]{background:var(--verde);color:var(--creme)}
+.res{text-align:center}.res .lupa{font-size:clamp(1.7rem,4.4vw,2.7rem);border-width:5px;border-radius:14px;padding:18px 20px;gap:8px 16px}
+.res .lupa svg{width:1.9em!important}.res .lupa b{border-radius:7px;padding:8px 14px;font-size:.7em}
+.res .vazia{display:grid;place-items:center;min-height:190px;border:4px dashed #8fa09a;border-radius:14px;padding:24px;font-weight:700;color:#40534e}
+.res p{margin:20px auto 0;max-width:44ch;font-weight:600}.calc .nota{margin-top:36px;font-size:.95rem;max-width:80ch}
+@media(max-width:820px){.calc .duas{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="faixa calc" id="lupa">
+  <h2>Seu produto precisa da lupa?</h2>
+  <p class="intro">Olhe a coluna de 100 g (ou 100 ml) da sua tabela nutricional e preencha os três valores.</p>
+  <div class="duas">
+    <div class="campos">
+      <div class="tipo" role="group" aria-label="Tipo de produto"><button type="button" data-t="s" aria-pressed="true">Sólido</button><button type="button" data-t="l" aria-pressed="false">Líquido</button></div>
+      <label for="l-ac">Açúcares adicionados, em gramas<small id="d0"></small><input id="l-ac" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+      <label for="l-gs">Gorduras saturadas, em gramas<small id="d1"></small><input id="l-gs" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+      <label for="l-so">Sódio, em miligramas<small id="d2"></small><input id="l-so" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+    </div>
+    <div class="res" aria-live="polite"><div id="res"></div><p id="res-p"></p></div>
+  </div>
+  <p class="nota">Limites do Anexo XV da IN 75/2020. Alguns alimentos não levam a lupa mesmo passando do limite, como leite, azeite e queijo sem ingredientes que acrescentem açúcar, gordura saturada ou sódio. Na dúvida, peça a revisão técnica.</p>
+</section>
+
+<style>
+.passos{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px;margin-top:64px}
+.passos::before{content:"";position:absolute;left:0;right:0;top:27px;height:4px;background:var(--ouro);opacity:.45}
+.passos li{position:relative}.passos i{display:grid;place-items:center;width:52px;height:58px;font:800 1.15rem Montserrat;color:var(--verde);background:var(--ouro);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.passos h3{font-size:1.06rem;margin:20px 0 8px}.passos p{font-size:.93rem;line-height:1.5}
+@media(max-width:1000px){.passos{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:44px}.passos::before{left:24px;right:auto;top:0;bottom:40px;width:4px;height:auto}.passos li{padding-left:78px;min-height:58px}.passos i{position:absolute;left:0;top:0}.passos h3{margin:4px 0 4px;font-size:1.2rem}.passos p{font-size:1rem}}
+</style>
+<section class="faixa verde" id="processo">
+  <h2>Do diagnóstico ao arquivo da gráfica</h2>
+  <ol class="passos">
+    <li><i>1</i><h3>Diagnóstico</h3><p>A Concept vê o que você já tem e o que falta.</p></li>
+    <li><i>2</i><h3>Coleta de dados</h3><p>Você envia a formulação, os fornecedores e o processo.</p></li>
+    <li><i>3</i><h3>Análise legal</h3><p>O produto é comparado com as normas que valem para ele.</p></li>
+    <li><i>4</i><h3>Cálculo nutricional</h3><p>Tabela, porção e avaliação da lupa frontal.</p></li>
+    <li><i>5</i><h3>Design</h3><p>O layout nasce com as informações no lugar certo.</p></li>
+    <li><i>6</i><h3>Checklist final</h3><p>Todos os itens são conferidos antes de fechar.</p></li>
+    <li><i>7</i><h3>Arquivo para impressão</h3><p>Você recebe o arquivo pronto para a gráfica.</p></li>
+  </ol>
+</section>
+
+<style>
+.caso{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px 60px;align-items:center;margin-top:64px}
+.caso:nth-of-type(even) .lado{order:2}
+.ver{display:flex;gap:10px;margin-top:16px}.ver button{min-height:44px;padding:8px 22px;border:2px solid var(--verde);border-radius:999px;background:none;font-weight:700;cursor:pointer}.ver button:hover{background:var(--verde);color:var(--creme)}
+.comp{position:relative;--p:50%;aspect-ratio:4/3;container-type:inline-size;box-shadow:0 20px 44px rgba(40,28,8,.2);user-select:none;overflow:hidden}
+.et{position:absolute;inset:0;padding:5cqw 5cqw 5cqw 7cqw;display:flex;flex-direction:column;font-size:3cqw;line-height:1.35;font-weight:600;overflow:hidden}
+.et .dep{font-weight:800}.et big{font-weight:800;letter-spacing:-.05em;line-height:.92;font-size:14cqw;display:block}
+.et svg.arte{position:absolute;right:0;bottom:0;width:52%}.et .obr{margin-top:auto;font-size:2.5cqw;line-height:1.4;max-width:58%;font-weight:700;position:relative}
+.et .lupa{position:absolute;right:4cqw;top:4cqw;font-size:3.1cqw;border-width:.5cqw;padding:1.2cqw 1.4cqw;gap:.6cqw 1.4cqw}.et .lupa svg{width:5.4cqw!important}
+.antes{background:#ECE9E1;color:#3b3b3b;clip-path:inset(0 calc(100% - var(--p)) 0 0);font-family:Arial,sans-serif}
+.antes big{letter-spacing:-.02em;font-size:10cqw;line-height:1}
+.et .selo{position:absolute;left:auto;right:4cqw;top:4cqw;width:15cqw;height:15cqw;font-size:1.75cqw;border:.5cqw solid;background:none}
+.linha{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.linha::after{content:"";position:absolute;top:63%;left:50%;width:46px;height:52px;margin:-26px 0 0 -23px;background:linear-gradient(90deg,transparent 14px,var(--verde) 14px 17px,transparent 17px 29px,var(--verde) 29px 32px,transparent 32px) center/46px 16px no-repeat,#fff;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.comp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.comp:focus-within{outline:3px solid var(--goiaba);outline-offset:4px}
+.caso h3{font-size:1.7rem}.caso .quem{margin:4px 0 20px;color:#40534e}
+.caso dt{font-weight:800;margin-top:14px}.caso dd ul{list-style:disc;padding-left:20px}
+@media(max-width:820px){.caso{grid-template-columns:minmax(0,1fr)}.caso:nth-of-type(even) .lado{order:0}}
+</style>
+<section class="faixa creme" id="casos">
+  <h2>Antes e depois da adequação</h2>
+  <p class="intro">Arraste a linha ou use os botões para comparar. São casos ilustrativos: nomes, marcas e produtos são fictícios.</p>
+
+  <article class="caso">
+    <div class="lado"><div class="comp">
+      <div class="et" style="background:#F2C14B;color:#23391B"><div class="selo">SELO DO<br>SERVIÇO DE<br>INSPEÇÃO</div><div>Serra Dourada</div><big style="margin-top:4cqw">Queijo<br>de coalho</big><svg class="arte" viewBox="0 0 260 200" aria-hidden="true"><path d="M20 112 170 52l70 40-150 66Z" fill="#FFF8E1"/><path d="M20 112v44l70 40v-38Z" fill="#E8D9AE"/><path d="M90 158v38l150-62V92Z" fill="#F6E8BF"/><path d="m58 97 70 40v38M96 82l70 40v40M134 66l70 41v41" fill="none" stroke="#D8C48D" stroke-width="4"/></svg><div class="obr">ALÉRGICOS: CONTÉM LEITE.<br>CONTÉM LACTOSE. NÃO CONTÉM GLÚTEN.<br>Manter refrigerado. Peso líquido 400 g</div></div>
+      <div class="et antes"><div>Laticínio Serra Dourada</div><big style="margin-top:4cqw">Queijinho<br>coalho da<br>serra</big><div class="obr" style="font-weight:400">Produto artesanal. 400 g</div></div>
+      <div class="linha"></div><input type="range" min="2" max="98" value="50" aria-label="Comparar antes e depois do queijo de coalho"></div></div>
+    <div><h3>Laticínio Serra Dourada</h3><p class="quem">Queijaria artesanal de pequeno porte, no agreste</p>
+      <dl><dt>Situação</dt><dd>Queria vender em supermercados, mas o rótulo do queijo foi devolvido para correção.</dd>
+      <dt>O que estava errado</dt><dd><ul><li>Denominação de venda fora do padrão</li><li>Tabela nutricional com porção incorreta</li><li>Sem declaração de lactose e alergênicos</li><li>Lupa frontal não avaliada</li></ul></dd>
+      <dt>O que foi feito</dt><dd>Recálculo nutricional, correção das informações obrigatórias, avaliação da lupa e redesign mantendo a identidade da marca.</dd>
+      <dt>Resultado</dt><dd>Rótulo adequado e produto pronto para o novo canal de venda.</dd></dl></div>
+  </article>
+
+  <article class="caso">
+    <div class="lado"><div class="comp">
+      <div class="et" style="background:#2F5DA8;color:#FFF4DE"><div class="lupa"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#000" stroke-width="3"/><path d="m16 16 7 7" stroke="#000" stroke-width="4.5" stroke-linecap="round"/></svg>ALTO EM<b>AÇÚCAR ADICIONADO</b><b>GORDURA SATURADA</b></div><div>Forno da Vó Lia</div><big style="margin-top:9cqw;font-size:11.4cqw">Biscoito<br>amanteigado</big><svg class="arte" viewBox="0 0 260 170" aria-hidden="true"><g fill="#E8B566" stroke="#C98F3F" stroke-width="5"><circle cx="88" cy="112" r="50"/><circle cx="184" cy="92" r="58"/></g><g fill="#C98F3F"><circle cx="72" cy="100" r="5"/><circle cx="100" cy="98" r="5"/><circle cx="86" cy="126" r="5"/><circle cx="164" cy="76" r="6"/><circle cx="200" cy="74" r="6"/><circle cx="168" cy="110" r="6"/><circle cx="204" cy="108" r="6"/></g></svg><div class="obr">ALÉRGICOS: CONTÉM TRIGO, LEITE E OVOS.<br>CONTÉM LACTOSE. CONTÉM GLÚTEN.<br>Peso líquido 200 g</div></div>
+      <div class="et antes"><div>Forno da Vó Lia</div><big style="margin-top:9cqw">Biscoito<br>caseiro</big><div class="obr" style="font-weight:400">Feito com carinho!<br>Ingredientes: farinha, manteiga, açúcar e ovos</div></div>
+      <div class="linha"></div><input type="range" min="2" max="98" value="50" aria-label="Comparar antes e depois do biscoito"></div></div>
+    <div><h3>Forno da Vó Lia</h3><p class="quem">Panificação caseira que começou a vender em mercados do bairro</p>
+      <dl><dt>Situação</dt><dd>O mercado pediu a adequação do rótulo para colocar o biscoito na prateleira.</dd>
+      <dt>O que estava errado</dt><dd><ul><li>Alergênicos, lactose e glúten não declarados</li><li>Faltava a lupa de açúcar e de gordura saturada</li><li>Sem peso líquido no painel principal</li><li>Sem tabela nutricional</li></ul></dd>
+      <dt>O que foi feito</dt><dd>Cálculo da tabela pela receita, inclusão das declarações obrigatórias e um visual novo, que se destaca na prateleira.</dd>
+      <dt>Resultado</dt><dd>Rótulo adequado e modelo pronto para os próximos sabores.</dd></dl></div>
+  </article>
+
+  <article class="caso">
+    <div class="lado"><div class="comp">
+      <div class="et" style="background:#C8232F;color:#FFF3E2"><div>Quintal Verde</div><big style="margin-top:4cqw">Polpa de<br>acerola</big><svg class="arte" viewBox="0 0 260 190" aria-hidden="true"><path d="M92 84C104 40 150 22 196 26M176 92c0-30 6-50 20-66" fill="none" stroke="#4F7A2E" stroke-width="7" stroke-linecap="round"/><path d="M196 26c26-24 50-16 58-6-14 22-38 24-58 6Z" fill="#8DBB4C"/><circle cx="88" cy="130" r="48" fill="#F2614F"/><circle cx="180" cy="136" r="50" fill="#F98068"/><path d="M62 116c6-12 16-18 28-18M152 120c6-12 18-20 30-20" fill="none" stroke="#FFD9C9" stroke-width="8" stroke-linecap="round"/></svg><div class="obr">NÃO CONTÉM GLÚTEN.<br>Manter congelado a -18 °C.<br>Não recongelar. Peso líquido 100 g</div></div>
+      <div class="et antes"><div>Quintal Verde</div><big style="margin-top:4cqw">Suco natural<br>de acerola</big><div class="obr" style="font-weight:400">Cura gripe e resfriado!<br>100 g</div></div>
+      <div class="linha"></div><input type="range" min="2" max="98" value="50" aria-label="Comparar antes e depois da polpa de acerola"></div></div>
+    <div><h3>Quintal Verde</h3><p class="quem">Produtora de polpa de fruta congelada, de pequeno porte</p>
+      <dl><dt>Situação</dt><dd>Cada sabor tinha um rótulo diferente, e nenhum tinha sido revisado.</dd>
+      <dt>O que estava errado</dt><dd><ul><li>Polpa vendida com o nome de suco</li><li>Promessa de cura, que não é permitida em alimento</li><li>Sem instrução de conservação</li><li>Sem declaração sobre glúten</li></ul></dd>
+      <dt>O que foi feito</dt><dd>Correção do nome e dos textos, inclusão do que faltava e um padrão visual único para todos os sabores.</dd>
+      <dt>Resultado</dt><dd>Linha padronizada, com os rótulos adequados.</dd></dl></div>
+  </article>
+</section>
+
+<style>
+.contato{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px 72px;align-items:start}
+.contato .arroba{display:inline-block;margin-top:26px;font-size:clamp(1.2rem,2.6vw,1.6rem);font-weight:800;color:var(--ouro);text-underline-offset:6px}
+.form{background:var(--creme);color:var(--tinta);padding:clamp(22px,3.4vw,38px);border-radius:6px;display:grid;gap:18px}
+.form textarea{min-height:210px;resize:vertical;font-weight:500;line-height:1.5}
+.form .aviso{font-size:.94rem;line-height:1.5}
+.rodape{padding-top:44px;padding-bottom:44px;background:#04231D;color:var(--creme);display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 56px;align-items:center;font-size:.94rem}
+.rodape img{width:190px;height:auto;display:block}
+@media(max-width:820px){.contato,.rodape{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="faixa verde contato" id="contato">
+  <div>
+    <h2>Seu rótulo está regular? Solicite um diagnóstico</h2>
+    <p class="intro">Conte qual é o produto e o que está acontecendo. Se já tiver o rótulo, mande a foto dele na conversa.</p>
+    <a class="arroba" href="https://www.instagram.com/concept.designlab/" target="_blank" rel="noopener">@concept.designlab</a>
+  </div>
+  <form class="form" id="form">
+    <label for="f-nome">Seu nome<input id="f-nome" autocomplete="name"></label>
+    <label for="f-prod">Produto<input id="f-prod" autocomplete="off" placeholder="Ex.: queijo, geleia, biscoito"></label>
+    <label for="f-msg">Mensagem<textarea id="f-msg"></textarea></label>
+    <a class="botao escuro" id="enviar" target="_blank" rel="noopener" href="https://ig.me/m/concept.designlab">Copiar mensagem e abrir o Instagram</a>
+    <p class="aviso" id="aviso" aria-live="polite">A mensagem é copiada e a conversa da Concept abre. É só colar e enviar.</p>
+  </form>
+</section>
+</main>
+<footer class="faixa rodape">
+  <img src="logo-concept.png" alt="Concept, Artes em Embalagens" width="1263" height="850">
+  <div><p>Criação e adequação de rótulos de alimentos.</p><p>Os produtos e as marcas mostrados neste site são fictícios.</p></div>
+</footer>
+
+<script src="pote.js"></script>
+<script>
+{
+// ===== CONTATO =====
+// Para usar WhatsApp, coloque o número só com dígitos (55 + DDD + número). Vazio = Instagram.
+const WHATSAPP = '';
+const INSTAGRAM = 'concept.designlab';
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ----- pote -----
+const cv=$('#pote'),cx=cv.getContext('2d');let tex={},modo='dois',ant=null,mist=1,ang=calmo?0:-5.6,alvo=0,vel=0,arr=null,roda=0,visto=true;
+const LEG={design:'Só design: bonito, mas sem tabela, ingredientes nem lupa. Assim ele não pode ir para a prateleira.',lei:'Só legislação: está tudo no lugar, mas ninguém repara nele.',dois:'Design e legislação no mesmo rótulo. Arraste o pote para ver a tabela e os ingredientes.'};
+const desenha=()=>{cx.setTransform(2,0,0,2,0,0);cx.clearRect(0,0,640,700);
+  const g=cx.createRadialGradient(320,360,20,320,360,310);g.addColorStop(0,'rgba(216,174,107,.30)');g.addColorStop(1,'rgba(216,174,107,0)');cx.fillStyle=g;cx.fillRect(0,0,640,700);
+  if(ant&&mist<1){Pote.jar(cx,320,372,1.08,ang,tex[ant]);cx.save();cx.globalAlpha=mist;Pote.jar(cx,320,372,1.08,ang,tex[modo],{sh:0});cx.restore()}else Pote.jar(cx,320,372,1.08,ang,tex[modo])};
+const quadro=()=>{roda=0;if(arr===null){if(Math.abs(vel)>.002){ang+=vel;vel*=.94;alvo=ang}else ang+=(alvo-ang)*.075}if(mist<1)mist=Math.min(1,mist+.045);desenha();if(arr!==null||Math.abs(vel)>.002||Math.abs(alvo-ang)>.002||mist<1)gira()};
+const gira=()=>{if(!roda&&visto)roda=requestAnimationFrame(quadro)};
+const monta=()=>{tex={design:Pote.wrap('nice',{so:1,lupa:0,peso:0}),lei:Pote.wrap('plain'),dois:Pote.wrap('nice')};gira();desenha()};
+Promise.all(['M600','M700','M800'].map(f=>document.fonts.load('30px '+f,'Açúcar'))).then(monta,monta);
+new IntersectionObserver(e=>{visto=e[0].isIntersecting;if(visto&&tex.dois)gira()}).observe(cv);
+cv.addEventListener('pointerdown',e=>{arr=e.clientX;vel=0;cv.setPointerCapture(e.pointerId);gira()});
+cv.addEventListener('pointermove',e=>{if(arr===null)return;const d=(e.clientX-arr)/cv.clientWidth*4;arr=e.clientX;ang-=d;vel=-d;alvo=ang});
+for(const x of['pointerup','pointercancel'])cv.addEventListener(x,()=>{arr=null;gira()});
+cv.addEventListener('keydown',e=>{const d={ArrowLeft:-.5,ArrowRight:.5}[e.key];if(d){e.preventDefault();vel=0;alvo+=d;if(calmo)ang=alvo;gira()}});
+$$('.troca button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.m===modo)return;ant=modo;modo=b.dataset.m;mist=calmo?1:0;vel=0;alvo=Math.ceil((ang+.1)/6.28318)*6.28318;if(calmo)ang=alvo;$$('.troca button').forEach(o=>o.setAttribute('aria-pressed',o===b));$('#legenda').textContent=LEG[modo];gira()}));
+
+// ----- situações -----
+const DORES=[
+['Meu rótulo foi reprovado na análise do serviço de inspeção','Correção e adequação','A Concept lê o parecer da inspeção, corrige cada ponto apontado e devolve o rótulo pronto para uma nova análise.'],
+['Não sei se minha tabela nutricional está certa','Tabela nutricional','A porção, os valores e o formato são conferidos com a sua formulação. Se houver erro, a tabela é recalculada.'],
+['Não sei se preciso da lupa frontal','Rotulagem frontal','Os valores do seu produto são comparados com os limites da Anvisa. Você também pode testar na calculadora desta página.'],
+['Esqueci de declarar alergênicos ou lactose','Correção e adequação','Os ingredientes e os dados dos fornecedores são revisados, e as declarações entram no lugar e no formato certos.'],
+['Meu rótulo é bonito, mas está irregular','Correção e adequação','A parte legal é corrigida e o visual que seus clientes já conhecem continua.'],
+['Meu rótulo está regular, mas não chama atenção','Redesign do rótulo','O design é refeito para se destacar na prateleira, sem perder nenhuma informação obrigatória.'],
+['Quero entrar no supermercado e pediram adequação','Diagnóstico e adequação','A Concept levanta o que falta, corrige e entrega o arquivo pronto para você imprimir e apresentar ao mercado.']];
+let dor=null;$('#dores').insertAdjacentHTML('beforeend',DORES.map((d,i)=>`<label for="dor-${i}"><input type="radio" name="dor" id="dor-${i}" value="${i}"${i?'':' checked'}>${d[0]}</label>`).join(''));
+const poeDor=i=>{$('#dor-t').textContent=DORES[i][1];$('#dor-p').textContent=DORES[i][2]};poeDor(0);
+$('#dores').addEventListener('change',e=>{poeDor(+e.target.value);dor=+e.target.value;escreve()});
+$('#dor-a').addEventListener('click',()=>{dor=+$('#dores input:checked').value;escreve()});
+
+// ----- código de barras -----
+const bar=$('.barras');bar.innerHTML=Array.from({length:34},(_,i)=>`<i style="flex:${1+(i*7%5)*.8};margin-right:${3+(i*5%4)*2}px;--n:${i*13%17};--g:${(i%2?1:-1)*(8+i*11%26)}deg"></i>`).join('');
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){bar.classList.add('cai');o.disconnect()}},{threshold:1}).observe(bar);
+
+// ----- checklist -----
+$('#nut').innerHTML=[['','100 g','20 g','%VD*'],['Valor energético (kcal)',307,61,3],['Carboidratos (g)',55,11,4],['_Açúcares totais (g)',52,10,''],['_Açúcares adicionados (g)',30,6,12],['Proteínas (g)',6,'1,2',2],['Gorduras totais (g)',7,'1,4',2],['_Gorduras saturadas (g)','4,5','0,9',5],['_Gorduras trans (g)',0,0,0],['Fibras alimentares (g)',0,0,0],['Sódio (mg)',120,24,1]].map(r=>'<tr>'+r.map((c,i)=>`<td${i==0&&(''+c)[0]=='_'?' class="s"':''}>${(''+c).replace('_','')}</td>`).join('')+'</tr>').join('');
+const ITENS=[['Denominação de venda','O nome oficial do alimento, não só o nome da marca.'],['Lista de ingredientes','Em ordem decrescente de quantidade.'],['Alergênicos','O aviso “Alérgicos: contém…”, em destaque.'],['Lactose e glúten','“Contém” ou “não contém” glúten, e lactose quando houver.'],['Conteúdo líquido','O peso ou o volume, no painel principal.'],['Tabela nutricional','No modelo atual, com a coluna de 100 g ou 100 ml.'],['Lupa frontal','Quando o produto passa dos limites da Anvisa.'],['Lote e validade','Legíveis, mesmo se forem impressos na tampa.'],['Conservação','Como guardar antes e depois de abrir.'],['Identificação do fabricante','Razão social, CNPJ e endereço.'],['Selo do serviço de inspeção','Só para produtos de origem animal.']];
+$('#itens').innerHTML=ITENS.map((d,i)=>`<label for="item-${i}" data-i="${i}"><input type="checkbox" id="item-${i}"><b>${d[0]}</b><span>${d[1]}</span></label>`).join('');
+const falta=()=>ITENS.map((d,i)=>[d[0],$('#item-'+i).checked]).filter(d=>!d[1]).map(d=>d[0]);let usou=false;
+const conta=()=>{const f=falta().length;$('#placar').textContent=!usou?'Marque os itens que você encontrar no seu rótulo.':f?`Você marcou ${11-f} de 11. ${f==1?'Falta 1 item':'Faltam '+f+' itens'} para conferir.`:'Você marcou os 11 itens. Agora vale conferir se cada um está no formato certo.'};conta();
+const acende=i=>$$('[data-r]').forEach(e=>e.classList.toggle('on',e.dataset.r===i));
+for(const x of['pointerover','focusin','click'])$('#itens').addEventListener(x,e=>{const l=e.target.closest('label');if(l)acende(l.dataset.i)});
+$('#itens').addEventListener('change',()=>{usou=true;conta();escreve()});
+
+// ----- lupa -----
+let tipo='s';const LIM={s:[15,6,600],l:[7.5,3,300]},NOM=['AÇÚCAR ADICIONADO','GORDURA SATURADA','SÓDIO'],CAMPO=['#l-ac','#l-gs','#l-so'],br=n=>String(n).replace('.',',');
+const lupa=()=>{const u=tipo=='s'?'100 g':'100 ml',val=CAMPO.map(c=>{const t=$(c).value.trim().replace(/\s|mg|g/gi,'');return t===''?null:Number(t.includes(',')?t.replace(/\./g,'').replace(',','.'):t)});
+  LIM[tipo].forEach((l,i)=>$('#d'+i).textContent=`A lupa vale a partir de ${br(l)} ${i==2?'mg':'g'} por ${u}`);
+  const ruim=val.some(v=>v!==null&&!(v>=0)),alto=NOM.filter((_,i)=>val[i]!==null&&val[i]>=LIM[tipo][i]),nada=val.every(v=>v===null),todos=val.every(v=>v!==null);
+  $('#res').innerHTML=alto.length&&!ruim?`<div class="lupa"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#000" stroke-width="3"/><path d="m16 16 7 7" stroke="#000" stroke-width="4.5" stroke-linecap="round"/></svg>ALTO EM${alto.map(a=>`<b>${a}</b>`).join('')}</div>`:`<div class="vazia">${ruim?'Use só números, como 12,5':nada?'A lupa aparece aqui se passar do limite':todos?'Sem lupa':'Até aqui, sem lupa'}</div>`;
+  $('#res-p').textContent=ruim?'Confira os valores digitados.':alto.length?'Pelos valores informados, o rótulo precisa da lupa na parte da frente, na metade de cima.':nada?'':todos?'Pelos valores informados, o produto fica abaixo dos três limites.':'Preencha os três valores para completar a conferência.'};lupa();
+CAMPO.forEach(c=>$(c).addEventListener('input',lupa));
+$$('.tipo button').forEach(b=>b.addEventListener('click',()=>{tipo=b.dataset.t;$$('.tipo button').forEach(o=>o.setAttribute('aria-pressed',o===b));lupa()}));
+
+// ----- casos -----
+$$('.comp input').forEach(i=>i.addEventListener('input',()=>i.closest('.comp').style.setProperty('--p',i.value+'%')));
+const leva=(c,ate,ms=900)=>{const i=c.querySelector('input'),de=+i.value,t0=performance.now();c.dataset.n=(+c.dataset.n||0)+1;const n=c.dataset.n;
+  const f=t=>{if(c.dataset.n!==n)return;const p=calmo?1:Math.min(1,(t-t0)/ms),e=p<.5?4*p**3:1-Math.pow(-2*p+2,3)/2;i.value=de+(ate-de)*e;c.style.setProperty('--p',i.value+'%');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+$$('.comp').forEach(c=>{c.querySelector('input').value=98;c.style.setProperty('--p','98%');c.addEventListener('pointerdown',()=>c.dataset.n=(+c.dataset.n||0)+1);
+  c.insertAdjacentHTML('afterend','<div class="ver"><button type="button">Ver antes</button><button type="button">Ver depois</button></div>');
+  const[a,d]=c.nextElementSibling.children;a.onclick=()=>leva(c,98);d.onclick=()=>leva(c,2);
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){setTimeout(()=>c.dataset.n||leva(c,2,1500),700);o.disconnect()}},{threshold:.7}).observe(c)});
+
+// ----- mensagem -----
+let mexeu=false;const msg=$('#f-msg');
+const escreve=()=>{if(mexeu)return;const n=$('#f-nome').value.trim(),p=$('#f-prod').value.trim(),f=falta();
+  msg.value=['Oi! Vim pelo site e quero um diagnóstico do meu rótulo.',n&&`Meu nome é ${n}.`,p&&`Produto: ${p}.`,dor!==null&&`Situação: ${DORES[dor][0].toLowerCase()}.`,usou&&f.length&&`No checklist, não encontrei: ${f.join(', ').toLowerCase()}.`].filter(Boolean).join('\n');msg.style.height='auto';msg.style.height=msg.scrollHeight+6+'px'};escreve();
+for(const c of['#f-nome','#f-prod'])$(c).addEventListener('input',escreve);
+msg.addEventListener('input',()=>{mexeu=msg.value.trim()!==''});
+$('#form').addEventListener('submit',e=>{e.preventDefault();$('#enviar').click()});
+const env=$('#enviar');if(WHATSAPP){env.textContent='Enviar pelo WhatsApp';$('#aviso').textContent='O WhatsApp abre com a mensagem pronta. É só enviar.'}
+env.addEventListener('click',()=>{if(WHATSAPP){env.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg.value)}`;return}
+  const ok=()=>$('#aviso').textContent='Mensagem copiada. Cole na conversa do Instagram e envie.',nao=()=>{msg.focus();msg.select();$('#aviso').textContent='Não deu para copiar sozinho. Copie o texto selecionado e cole na conversa do Instagram.'};
+  try{navigator.clipboard.writeText(msg.value).then(ok,nao)}catch{nao()}});
+}
+</script>
+</body>
+</html>
