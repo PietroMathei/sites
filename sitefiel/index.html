@@ -201,7 +201,7 @@ footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px
  .opt{grid-template-columns:28px 1fr;}.opt .v{grid-column:2}
 }
 @media(prefers-reduced-motion:no-preference){.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}}
-</style><style id="ex-css">nav li a,nav .btn{white-space:nowrap}@media(min-width:981px) and (max-width:1180px){nav ul{gap:18px!important}nav ul li:nth-child(2){display:none}}.ex-float{position:fixed;right:18px;bottom:90px;z-index:50;background:var(--navy);color:#fff;font-weight:700;font-size:16px;line-height:1;text-decoration:none;padding:16px 20px;border-radius:999px;box-shadow:0 0 0 2px #fff,0 12px 30px -10px rgba(0,0,0,.5)}.ex-float:hover{background:var(--navy2)}
+</style><style id="ramo-css">#ramos{background:var(--mint);border-radius:18px;padding:18px;margin:-12px 0 28px}#ramos-t{font-weight:700;font-size:16px;margin:0 0 12px}#ramos .chips{margin:0}#ramos .chips button{border-color:#b9dccf}#ramos .chips button[aria-pressed=true]{border-color:var(--green-d);background:var(--green-d)}#ramo-ex{display:inline-block;margin-top:16px;font-weight:700;color:#075f47;text-underline-offset:4px}@media(max-width:600px){#ramos{padding:16px 12px;margin-left:-10px;margin-right:-10px}#ramos .chips{gap:7px}#ramos .chips button{padding:11px 12px;font-size:14.5px}.ex-float{transition:opacity .25s,visibility .25s}.ex-float.some{opacity:0;visibility:hidden}}</style><style id="ex-css">nav li a,nav .btn{white-space:nowrap}@media(min-width:981px) and (max-width:1180px){nav ul{gap:18px!important}nav ul li:nth-child(2){display:none}}.ex-float{position:fixed;right:18px;bottom:90px;z-index:50;background:var(--navy);color:#fff;font-weight:700;font-size:16px;line-height:1;text-decoration:none;padding:16px 20px;border-radius:999px;box-shadow:0 0 0 2px #fff,0 12px 30px -10px rgba(0,0,0,.5)}.ex-float:hover{background:var(--navy2)}
 .exs{background:var(--navy);color:#fff;overflow:hidden}.exs .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center;padding-top:76px;padding-bottom:76px}.exs p{color:#c3cfdf;font-size:19px;margin:18px 0 28px;max-width:34ch}.exs .btn{font-size:19px;padding:19px 34px;background:#fff;color:var(--navy)}.exs .btn:hover{background:var(--mint)}.exs .pi{display:block;position:relative;aspect-ratio:1.42}.exs .pi img{position:absolute;width:64%;height:auto;border-radius:14px;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.16,1,.3,1)}.exs .pi img:nth-child(1){left:0;top:0}.exs .pi img:nth-child(2){right:0;top:19%}.exs .pi img:nth-child(3){left:12%;bottom:0}.exs .pi:hover img:nth-child(1){transform:translate(-8px,-8px)}.exs .pi:hover img:nth-child(2){transform:translate(10px,-4px)}.exs .pi:hover img:nth-child(3){transform:translate(-4px,8px)}@media(max-width:820px){.exs .wrap{grid-template-columns:minmax(0,1fr);gap:34px;padding-top:58px;padding-bottom:58px}.exs .btn{width:100%}}@media(prefers-reduced-motion:reduce){.exs .pi img{transition:none}}</style><style id="bolha-css">.bolha{display:block;width:236px;height:236px;margin:34px auto -34px;position:relative;border-radius:50%;transition:transform .5s cubic-bezier(.16,1,.3,1);-webkit-tap-highlight-color:transparent}.bolha canvas{width:100%;height:100%;display:block}.bolha:hover{transform:scale(1.06)}.bolha:active{transform:scale(.97)}.bolha:focus-visible{outline-offset:-8px}.bolha span{position:absolute;inset:26px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#1aa886,#0b1f3b 75%);color:#fff;display:grid;place-content:center;text-align:center;font:italic 700 30px/1.1 Georgia,serif}.bolha small{font-size:17px;font-weight:400}.bolha.viva span{opacity:0}@media(prefers-reduced-motion:reduce){.bolha{transition:none}}</style></head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -348,15 +348,8 @@ footer img{height:38px;width:auto;background:#fff;border-radius:10px;padding:6px
  <div class="builder">
   <div class="panel">
    <h3><i>1</i>Qual é o seu negócio?</h3>
-   <div class="chips" id="biz" role="group" aria-label="Tipo de negócio">
-    <button type="button" data-k="food" aria-pressed="true">Restaurante ou lanchonete</button>
-    <button type="button" data-k="food" aria-pressed="false">Sorveteria ou doceria</button>
-    <button type="button" data-k="book" aria-pressed="false">Barbearia ou salão</button>
-    <button type="button" data-k="shop" aria-pressed="false">Mercado ou loja</button>
-    <button type="button" data-k="shop" aria-pressed="false">Farmácia ou drogaria</button>
-    <button type="button" data-k="book" aria-pressed="false">Pousada ou serviço</button>
-    <button type="button" data-k="other" aria-pressed="false">Outro</button>
-   </div>
+   <div class="chips" id="biz" role="group" aria-label="Tipo de negócio"></div>
+   <div id="ramos" hidden><p id="ramos-t"></p><div class="chips" id="ramo" role="group" aria-labelledby="ramos-t"></div><a id="ramo-ex" target="_blank" rel="noopener" hidden></a></div>
    <div id="other" hidden>
     <h3><i>1.1</i>Conta como é o seu negócio</h3>
     <div class="field" style="margin-top:0"><label for="o-desc">O que você vende ou faz, e o que quer que o site faça?</label>
@@ -449,7 +442,10 @@ function cash(p){return LAUNCH?'<s aria-label="Preço normal">'+brl(p.dataset.v)
 var B={
  food:["site","Site completo","Cardápio, fotos, horário, mapa e WhatsApp",497,1],
  book:["site","Site completo","Serviços, fotos, horário, mapa e WhatsApp",497,1],
- shop:["site","Site completo","Produtos, fotos, horário, mapa e WhatsApp",497,1]};
+ shop:["site","Site completo","Produtos, fotos, horário, mapa e WhatsApp",497,1],
+ ini:["site","Site completo","Fotos, horário, mapa e WhatsApp",497,1],
+ orc:["site","Site completo","Trabalhos, serviços, sobre você e WhatsApp",497,1],
+ festa:["site","Site completo","Convite, fotos, horário e como chegar",497,1]};
 var COMMON={
  cup:["cup","Cupons de desconto","Crie cupons pra datas especiais e clientes novos",50],
  vid:["vid","Site animado","Animações no próprio site que dão vida ao seu produto",180],
@@ -462,8 +458,19 @@ var COMMON={
 var SETS={
  food:[B.food,["ped","Pedidos pelo WhatsApp","Carrinho com entrega ou retirada e comanda pra imprimir",320],COMMON.goo,COMMON.cup,COMMON.vid,["pai","Painel de pedidos","Tela de pedidos com impressão automática",280],COMMON.fid,COMMON.qr,COMMON.ava,COMMON.lng],
  book:[B.book,["ped","Agendamento pelo WhatsApp","Cliente escolhe serviço, dia e horário",320],COMMON.goo,COMMON.cup,COMMON.vid,["pai","Agenda organizada","Tela com os horários marcados do dia",280],COMMON.fid,COMMON.gal,COMMON.ava,COMMON.lng],
- shop:[B.shop,["ped","Catálogo com pedidos","Cliente monta a lista e manda no WhatsApp",320],COMMON.goo,COMMON.cup,COMMON.vid,["pai","Ofertas da semana","Página de promoções fácil de atualizar",280],COMMON.fid,COMMON.qr,COMMON.gal,COMMON.lng]};
-var COUPONS={FARMACIA15:.15,RESTAURANTE15:.15,LANCHE15:.15,PIZZA15:.15,PADARIA15:.15,CAFE15:.15,BARBEARIA15:.15,SALAO15:.15,PET15:.15,MODA15:.15,MERCADO15:.15,OFICINA15:.15,POUSADA15:.15,ACADEMIA15:.15,CLINICA15:.15,ADVOGADO15:.15,OTICA15:.15,CELULAR15:.15,CHAVEIRO15:.15,OBRA15:.15},FESTA={NATALSF:{t:.30,de:'2026-12-23T00:00:00-03:00',ate:'2026-12-26T00:00:00-03:00'},ANONOVOSF:{t:.30,de:'2026-12-31T00:00:00-03:00',ate:'2027-01-02T00:00:00-03:00'}},coupon=null,LAUNCH=Date.now()<Date.parse('2027-02-01T00:00:00-03:00')?.15:0,kind='food',other=false,bizName='Restaurante ou lanchonete',styleName='Moderno e limpo',sel={site:1},recs={};
+ shop:[B.shop,["ped","Catálogo com pedidos","Cliente monta a lista e manda no WhatsApp",320],COMMON.goo,COMMON.cup,COMMON.vid,["pai","Ofertas da semana","Página de promoções fácil de atualizar",280],COMMON.fid,COMMON.qr,COMMON.gal,COMMON.lng],
+ orc:[B.orc,["ped","Orçamento pelo WhatsApp","Cliente responde umas perguntas e o pedido já chega explicado",320],COMMON.goo,COMMON.gal,COMMON.vid,["pai","Agenda organizada","Tela com os horários marcados do dia",280],COMMON.ava,["qr","QR code pronto pra imprimir","Arte em PDF pro cartão ou vitrine: apontou a câmera, abriu o site",80],COMMON.lng],
+ festa:[B.festa,["ped","Confirmação de presença","Convidado confirma e a resposta chega pronta no WhatsApp",320],["vid","Site animado","Animações que dão vida ao convite",180],["gal","Galeria de fotos e vídeos","A história de vocês ou as fotos da festa",120],["qr","QR code pronto pra imprimir","Arte em PDF pro convite: apontou a câmera, abriu o site",80],["lng","Site em português e espanhol","Pra convidados de fora",300]]};
+SETS.ini=[B.ini].concat(SETS.shop.slice(1));SETS.ini[1]=["ped","Pedidos pelo WhatsApp","Cliente escolhe no site e manda tudo pronto",320];
+/* ramos: nome, conjunto de itens, exemplo */
+var RAMOS={
+ 'Comida':[['Restaurante','food','restaurante'],['Hamburgueria ou lanchonete','food','hamburgueria'],['Pizzaria','food','pizzaria'],['Marmitaria','food','restaurante'],['Cafeteria','food','cafeteria'],['Padaria','food','cafeteria'],['Sorveteria ou açaí','food','sorveteria'],['Doces e bolos','food','confeitaria'],['Salgados e festas','food','confeitaria'],['Bar','food'],['Sushi','food'],['Food truck','food','hamburgueria']],
+ 'Lojas':[['Mercado ou hortifruti','shop','mercado'],['Farmácia','shop','farmacia'],['Roupas','shop','moda'],['Calçados','shop','moda'],['Pet shop','shop','petshop'],['Floricultura','shop','floricultura'],['Ótica','shop'],['Celulares e assistência','shop'],['Cosméticos e perfumes','shop'],['Presentes e papelaria','shop'],['Móveis e decoração','shop','moveis'],['Material de construção','shop'],['Bebidas','shop']],
+ 'Beleza':[['Barbearia','book','barbearia'],['Salão de beleza','book','salao'],['Manicure','book','salao'],['Sobrancelha e cílios','book','estetica'],['Clínica de estética','book','estetica'],['Massagem','book','estetica'],['Tatuagem e piercing','orc','tatuagem']],
+ 'Saúde':[['Dentista','book','dentista'],['Psicologia','book','psicologia'],['Fisioterapia','book','fisioterapia'],['Nutrição','book'],['Clínica médica','book'],['Veterinária','book','petshop'],['Academia','book','academia'],['Personal trainer','book','academia'],['Pilates ou yoga','book','fisioterapia']],
+ 'Serviços':[['Pousada ou hotel','book','pousada'],['Casa de temporada','book','pousada'],['Imobiliária ou corretor','book','imobiliaria'],['Oficina','book','oficina'],['Lavação de carros','book','oficina'],['Advocacia','book','advocacia'],['Contabilidade','orc','advocacia'],['Marcenaria e planejados','orc','moveis'],['Obras e reformas','orc'],['Arquitetura','orc','moveis'],['Elétrica ou hidráulica','orc'],['Chaveiro','orc'],['Aulas e cursos','book','musica'],['Eventos e buffet','orc'],['Frete e mudança','orc']],
+ 'Pessoal':[['Portfólio','orc','portfolio'],['Currículo online','orc','portfolio'],['Fotógrafo ou videomaker','orc','fotografo'],['Artista ou músico','orc'],['Criador de conteúdo','orc','portfolio'],['Casamento','festa','casamento'],['Aniversário','festa','aniversario'],['Chá de bebê ou formatura','festa','aniversario']]};
+var COUPONS={FARMACIA15:.15,RESTAURANTE15:.15,LANCHE15:.15,PIZZA15:.15,PADARIA15:.15,CAFE15:.15,BARBEARIA15:.15,SALAO15:.15,PET15:.15,MODA15:.15,MERCADO15:.15,OFICINA15:.15,POUSADA15:.15,ACADEMIA15:.15,CLINICA15:.15,ADVOGADO15:.15,OTICA15:.15,CELULAR15:.15,CHAVEIRO15:.15,OBRA15:.15},FESTA={NATALSF:{t:.30,de:'2026-12-23T00:00:00-03:00',ate:'2026-12-26T00:00:00-03:00'},ANONOVOSF:{t:.30,de:'2026-12-31T00:00:00-03:00',ate:'2027-01-02T00:00:00-03:00'}},coupon=null,LAUNCH=Date.now()<Date.parse('2027-02-01T00:00:00-03:00')?.15:0,kind='ini',other=false,bizName='',styleName='Moderno e limpo',sel={site:1},recs={};
 var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>';
 var STEP=[0,.05,.10,.15,.20,.25];
 document.querySelectorAll('.plan .price').forEach(function(p){p.innerHTML=cash(p)});document.getElementById('plan-launch').hidden=!LAUNCH;
@@ -493,12 +500,14 @@ function calc(){var items=SETS[kind].filter(function(o){return sel[o[0]]}),full=
  return{items:items,full:full,total:total}}
 var KW={food:/comida|lanche|restaur|pizz|hamb|burg|a[cç]a[ií]|sorvet|doce|bolo|caf[eé]|padaria|marmit|sushi|bar\b|cerve|delivery|card[aá]pio|pedido/,
  book:/barb|sal[aã]o|cabel|unha|est[eé]tic|cl[ií]nic|consult|agend|hor[aá]rio|pousada|hotel|reserva|aula|academia|studio|est[uú]dio|tatu|massag|pet|banho|tosa|servi[cç]o/,
- shop:/loja|mercad|roupa|moda|cal[cç]ado|produto|cat[aá]logo|vend|farm[aá]cia|material|pe[cç]a|oferta|presente|[oó]tica|perfum/};
-var REC={food:{ped:1,goo:1,cup:1,qr:1},book:{ped:1,goo:1,ava:1,gal:1},shop:{ped:1,goo:1,cup:1,pai:1}};
-function guess(){var t=(document.getElementById('o-desc').value+' '+document.getElementById('o-ref').value).toLowerCase(),best='book',sc=0;
+ shop:/loja|mercad|roupa|moda|cal[cç]ado|produto|cat[aá]logo|vend|farm[aá]cia|material|pe[cç]a|oferta|presente|[oó]tica|perfum/,
+ orc:/portf|curr[ií]culo|foto|v[ií]deo|marcen|obra|reforma|or[cç]amento|projeto|arquitet|design|artista|m[uú]sic/,
+ festa:/casament|anivers|festa|convite|noiv|formatura|ch[aá] de/};
+var REC={ini:{ped:1,goo:1},orc:{ped:1,goo:1,gal:1,ava:1},festa:{ped:1,gal:1,qr:1},food:{ped:1,goo:1,cup:1,qr:1},book:{ped:1,goo:1,ava:1,gal:1},shop:{ped:1,goo:1,cup:1,pai:1}};
+function guess(){var t=(document.getElementById('o-desc').value+' '+document.getElementById('o-ref').value).toLowerCase(),best='ini',sc=0;
  for(var k in KW){var m=t.match(new RegExp(KW[k].source,'g'));if(m&&m.length>sc){sc=m.length;best=k}}
  if(!t.trim()){recs={};document.getElementById('rec-note').hidden=true;return}
- var nk=sc?best:'book';if(nk!=kind)kind=nk;recs=Object.assign({},REC[kind]);
+ var nk=sc?best:'ini';if(nk!=kind)kind=nk;recs=Object.assign({},REC[kind]);
  if(/turist|argentin|chilen|espanhol|gringo|praia/.test(t))recs.lng=1;
  if(/fideli|volta|cliente fiel|pontos/.test(t))recs.fid=1;
  if(/google|maps|encontr|achar|aparec/.test(t))recs.goo=1;
@@ -508,10 +517,14 @@ function guess(){var t=(document.getElementById('o-desc').value+' '+document.get
  drawOpts()}
 var gt;['o-desc','o-ref'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){clearTimeout(gt);gt=setTimeout(guess,450)})});
 document.querySelectorAll('#style button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#style button').forEach(function(x){x.setAttribute('aria-pressed',x==b)});styleName=b.textContent}});
-document.querySelectorAll('#biz button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#biz button').forEach(function(x){x.setAttribute('aria-pressed',x==b)});
- other=b.dataset.k=='other';document.getElementById('other').hidden=!other;bizName=b.textContent;
- if(other){guess();if(!document.getElementById('o-desc').value)drawOpts();document.getElementById('o-desc').focus();return}
- recs={};kind=b.dataset.k;drawOpts()}});
+var bz=document.getElementById('biz'),rm=document.getElementById('ramo'),rx=document.getElementById('ramo-ex');
+function bt(n,p){var b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed','false');p.appendChild(b);return b}
+function so(b){[].forEach.call(b.parentNode.children,function(x){x.setAttribute('aria-pressed',x==b)})}
+function cat(n,b){so(b);document.getElementById('err').textContent='';recs={};bizName='';rx.hidden=true;rm.textContent='';other=n=='Outro';document.getElementById('other').hidden=!other;document.getElementById('ramos').hidden=other;
+ if(other){bizName='Outro';guess();if(!document.getElementById('o-desc').value)drawOpts();document.getElementById('o-desc').focus();return}
+ document.getElementById('ramos-t').textContent=n+': qual é o seu?';RAMOS[n].forEach(function(r){var x=bt(r[0],rm);x.onclick=function(){ramo(r,x)}});bt('Não achei o meu',rm).onclick=function(){cat('Outro',bz.lastChild)}}
+function ramo(r,b){so(b);document.getElementById('err').textContent='';bizName=r[0];kind=r[1];rx.hidden=!r[2];if(r[2]){rx.href='/exemplos/exemplo-'+r[2]+'-profissional';rx.textContent='Ver um exemplo parecido'}drawOpts()}
+Object.keys(RAMOS).concat('Outro').forEach(function(n){var b=bt(n,bz);b.onclick=function(){cat(n,b)}});
 function norm(v){return (v||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]/g,'')}
 function applyCoupon(v,quiet){var c=norm(v),m=document.getElementById('cup-msg');
  if(!c){coupon=null;m.textContent='';m.className='cupmsg';calc();return}
@@ -525,13 +538,15 @@ var dom=document.getElementById('dom');
 dom.addEventListener('input',function(){var v=dom.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9-]/g,'');if(v!=dom.value)dom.value=v;document.getElementById('err').textContent=''});
 document.getElementById('go').onclick=function(){var c=calc(),e=document.getElementById('err'),od=document.getElementById('o-desc');
  if(other&&!od.value.trim()){e.textContent='Conte um pouco sobre o seu negócio no passo 1.1.';od.focus();return}
+ if(!bizName){e.textContent='Escolha qual é o seu negócio no passo 1.';(rm.firstChild||bz.firstChild).focus();return}
  if(!dom.value.trim()){e.textContent='Escreva o endereço que você quer pro site.';dom.focus();return}
  var t='Olá! Montei meu site no configurador da SiteFiel\n\nNegócio: '+(other?'Outro – '+od.value.trim()+'\nEstilo: '+styleName+(document.getElementById('o-ref').value.trim()?'\nReferências: '+document.getElementById('o-ref').value.trim():''):bizName)+'\n\n'+c.items.map(function(o){return '• '+o[1]}).join('\n')+'\n\nEndereço desejado: www.'+dom.value+'.com.br\nValor: '+brl(c.total)+' (de '+brl(c.full)+')'+(coupon?' com o cupom '+coupon:'')+' + R$ 49/mês\n\nPodemos conversar?';
  try{if(/sitefiel\.com\.br$/.test(location.hostname))fetch('/api/lead',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({negocio:other?'Outro':bizName,descricao:other?od.value.trim():'',estilo:other?styleName:'',referencias:other?document.getElementById('o-ref').value.trim():'',itens:c.items.map(function(o){return o[1]}),dominio:dom.value+'.com.br',valor:Math.round(c.total),valor_cheio:Math.round(c.full),cupom:coupon||''})}).catch(function(){})}catch(x){}
  window.open(wa(t),'_blank')};
 drawOpts();
-try{var U=new URLSearchParams(location.search);if(/farm/i.test(U.get('nicho')||'')){var fb=[].filter.call(document.querySelectorAll('#biz button'),function(x){return /Farm/.test(x.textContent)})[0];if(fb)fb.click()}var qp=U.get('cupom');if(qp){applyCoupon(qp,true);if(coupon&&!location.hash)setTimeout(function(){document.getElementById('monte').scrollIntoView()},300)}}catch(e){}
+try{var U=new URLSearchParams(location.search);if(/farm/i.test(U.get('nicho')||'')){bz.children[1].click();[].filter.call(rm.children,function(x){return x.textContent=='Farmácia'})[0].click()}var qp=U.get('cupom');if(qp){applyCoupon(qp,true);if(coupon&&!location.hash)setTimeout(function(){document.getElementById('monte').scrollIntoView()},300)}}catch(e){}
 
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){document.querySelector('.ex-float').classList.toggle('some',e[0].isIntersecting)},{rootMargin:'-45% 0px -45% 0px'}).observe(document.querySelector('.builder'));
 /* reveal */
 var R=[].slice.call(document.querySelectorAll('.reveal'));
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});R.forEach(function(el){io.observe(el)})}else R.forEach(function(el){el.classList.add('in')});
