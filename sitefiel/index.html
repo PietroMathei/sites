@@ -450,10 +450,11 @@ var SETS={
  food:[B.food,["ped","Pedidos pelo WhatsApp","Carrinho com entrega ou retirada e comanda pra imprimir",320],COMMON.cup,COMMON.vid,["pai","Painel de pedidos","Tela de pedidos com impressão automática",280],COMMON.fid,COMMON.qr,COMMON.ava,COMMON.lng],
  book:[B.book,["ped","Agendamento pelo WhatsApp","Cliente escolhe serviço, dia e horário",320],COMMON.cup,COMMON.vid,["pai","Agenda organizada","Tela com os horários marcados do dia",280],COMMON.fid,COMMON.gal,COMMON.ava,COMMON.lng],
  shop:[B.shop,["ped","Catálogo com pedidos","Cliente monta a lista e manda no WhatsApp",320],COMMON.cup,COMMON.vid,["pai","Ofertas da semana","Página de promoções fácil de atualizar",280],COMMON.fid,COMMON.qr,COMMON.gal,COMMON.lng]};
-var COUPONS={FARMACIA15:.15},coupon=null,LAUNCH=Date.now()<Date.parse('2027-02-01T00:00:00-03:00')?.15:0,kind='food',other=false,bizName='Restaurante ou lanchonete',styleName='Moderno e limpo',sel={site:1},recs={};
+var COUPONS={FARMACIA15:.15,RESTAURANTE15:.15,LANCHE15:.15,PIZZA15:.15,PADARIA15:.15,CAFE15:.15,BARBEARIA15:.15,SALAO15:.15,PET15:.15,MODA15:.15,MERCADO15:.15,OFICINA15:.15,POUSADA15:.15,ACADEMIA15:.15,CLINICA15:.15,ADVOGADO15:.15,OTICA15:.15,CELULAR15:.15,CHAVEIRO15:.15,OBRA15:.15},FESTA={NATALSF:{t:.30,de:'2026-12-23T00:00:00-03:00',ate:'2026-12-26T00:00:00-03:00'},ANONOVOSF:{t:.30,de:'2026-12-31T00:00:00-03:00',ate:'2027-01-02T00:00:00-03:00'}},coupon=null,LAUNCH=Date.now()<Date.parse('2027-02-01T00:00:00-03:00')?.15:0,kind='food',other=false,bizName='Restaurante ou lanchonete',styleName='Moderno e limpo',sel={site:1},recs={};
 var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>';
 var STEP=[0,.05,.10,.15,.20,.25];
 document.querySelectorAll('.plan .price').forEach(function(p){p.innerHTML=cash(p)});document.getElementById('plan-launch').hidden=!LAUNCH;
+function festa(c){var f=Object.prototype.hasOwnProperty.call(FESTA,c)&&FESTA[c],n=Date.now();return f&&n>=Date.parse(f.de)&&n<Date.parse(f.ate)?f:null}
 function stepRate(i){return STEP[Math.min(i,STEP.length-1)]}
 function drawOpts(){var h='';SETS[kind].forEach(function(o){var on=!!sel[o[0]];
  h+='<div class="opt'+(o[4]?' base':'')+'" '+(o[4]?'aria-checked="true"':'role="checkbox" tabindex="0" aria-checked="'+on+'"')+' data-id="'+o[0]+'"><span class="box">'+CHECK+'</span><div><b>'+o[1]+(recs[o[0]]&&!o[4]?'<span class="rec">Recomendado</span>':'')+'</b><small>'+o[2]+'</small></div><span class="v">'+(o[4]?brl(o[3]):'+ '+brl(o[3]))+'</span></div>'});
@@ -465,10 +466,10 @@ function calc(){var items=SETS[kind].filter(function(o){return sel[o[0]]}),full=
  items.forEach(function(o){full+=o[3];L+='<li><span>'+o[1]+'</span><span>'+brl(o[3])+'</span></li>'});
  var add=items.filter(function(o){return !o[4]}).map(function(o){return o[3]}).sort(function(x,y){return y-x});
  add.forEach(function(p,i){var r=stepRate(i);disc+=p*r;if(r>maxR)maxR=r});
- var afterPack=full-disc,total=afterPack*(1-LAUNCH)*(coupon?1-COUPONS[coupon]:1);
+ var afterPack=full-disc,fx=coupon&&festa(coupon),total=fx?afterPack*(1-fx.t):afterPack*(1-LAUNCH)*(coupon&&COUPONS[coupon]?1-COUPONS[coupon]:1);
  if(disc)L+='<li><span>Desconto progressivo</span><span>− '+brl(disc)+'</span></li>';
- if(LAUNCH)L+='<li><span>Lançamento</span><span>− 15%</span></li>';else document.getElementById('launch').hidden=true;
- if(coupon)L+='<li><span>Cupom '+coupon+'</span><span>− '+Math.round(COUPONS[coupon]*100)+'%</span></li>';
+ if(LAUNCH&&!fx)L+='<li><span>Lançamento</span><span>− 15%</span></li>';document.getElementById('launch').hidden=!LAUNCH||!!fx;
+ if(coupon)L+='<li><span>Cupom '+coupon+'</span><span>− '+Math.round((fx?fx.t:COUPONS[coupon])*100)+'%</span></li>';
  document.getElementById('lines').innerHTML=L;
  document.getElementById('was').textContent=full-total>.5?brl(full):'';
  document.getElementById('total').textContent=brl(total);
@@ -500,8 +501,9 @@ document.querySelectorAll('#biz button').forEach(function(b){b.onclick=function(
 function norm(v){return (v||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]/g,'')}
 function applyCoupon(v,quiet){var c=norm(v),m=document.getElementById('cup-msg');
  if(!c){coupon=null;m.textContent='';m.className='cupmsg';calc();return}
- if(COUPONS[c]){coupon=c;document.getElementById('cup').value=c;m.textContent='Cupom '+c+' aplicado: '+Math.round(COUPONS[c]*100)+'% de desconto no seu site.';m.className='cupmsg ok'}
- else{coupon=null;if(!quiet){m.textContent='Esse cupom não existe ou já expirou.';m.className='cupmsg bad'}}
+ if(festa(c)){coupon=c;document.getElementById('cup').value=c;m.textContent='Cupom '+c+' aplicado: '+Math.round(FESTA[c].t*100)+'% de desconto no total, no lugar dos 15% de lançamento.';m.className='cupmsg ok'}
+ else if(COUPONS[c]){coupon=c;document.getElementById('cup').value=c;m.textContent='Cupom '+c+' aplicado: '+Math.round(COUPONS[c]*100)+'% de desconto no seu site.';m.className='cupmsg ok'}
+ else{coupon=null;if(!quiet){m.textContent=FESTA[c]&&Date.now()<Date.parse(FESTA[c].de)?'Esse cupom começa a valer em '+FESTA[c].de.slice(8,10)+'/'+FESTA[c].de.slice(5,7)+'.':'Esse cupom não existe ou já expirou.';m.className='cupmsg bad'}}
  calc()}
 document.getElementById('cup-go').onclick=function(){applyCoupon(document.getElementById('cup').value)};
 document.getElementById('cup').addEventListener('keydown',function(e){if(e.key=='Enter'){e.preventDefault();applyCoupon(this.value)}});
