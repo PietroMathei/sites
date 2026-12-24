@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self'; frame-src https://www.google.com; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Comanda · Solare Sorveteria</title>
 <meta name="robots" content="noindex">
 <style>
@@ -32,12 +32,14 @@ hr{border:0;border-top:1px dashed #000;margin:3mm 0}
 <div id="out"></div>
 <script>
 function brl(v){return 'R$ '+Number(v).toFixed(2).replace('.',',')}
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var o=document.getElementById('out');
 try{
  var b=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
  var bytes=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)});
  var d=JSON.parse(new TextDecoder().decode(bytes));
+ var num=function(v){v=Number(v);return isFinite(v)&&v>=0&&v<1e5?v:0};
+ d.i=d.i.slice(0,200).map(function(x){return [Math.floor(num(x[0])),String(x[1]),num(x[2])]});d.f=num(d.f);d.d=num(d.d);
  var sub=0,items=d.i.map(function(x){sub+=x[0]*x[2];return '<div class="it"><span><b>'+x[0]+'x</b> '+esc(x[1])+'</span><span>'+brl(x[0]*x[2])+'</span></div>'}).join('');
  var fee=d.m=='e'?d.f:0;
  var dt=new Date(d.t);
