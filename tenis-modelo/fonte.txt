@@ -5,7 +5,7 @@ import {EXRLoader} from 'three/examples/jsm/loaders/EXRLoader.js';
 import exr from '@pmndrs/assets/hdri/studio.exr.js';
 import {nv,ni,b64} from './src_modelo.js';
 const $=i=>document.getElementById(i),raiz=document.documentElement,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mx=(a,b,p)=>a+(b-a)*p,io=v=>{v=cl(v);return v*v*v*(v*(6*v-15)+10)};
-const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,bin=s=>{const a=atob(s),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return u.buffer};
+const calmo=raiz.classList.contains('calmo'),bin=s=>{const a=atob(s),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return u.buffer};
 const cv=$('cena');let R;try{R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:!/sem-aa/.test(location.search),powerPreference:'high-performance'})}catch(e){raiz.classList.add('sem3d');throw e}
 const gl=R.getContext(),ge=gl.getExtension('WEBGL_debug_renderer_info'),fraco=!/completo/.test(location.search)&&/basic render|swiftshader|llvmpipe|software/i.test(ge?gl.getParameter(ge.UNMASKED_RENDERER_WEBGL):'');
 R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=!fraco;R.shadowMap.type=T.PCFSoftShadowMap;
@@ -49,7 +49,7 @@ function letras(t){if(!X.nome)return;if(!pc&&t-lt<.045&&t>lt)return;lt=t;noms.fo
 const eti=[...document.querySelectorAll('.eti')].map(e=>({e,p:e.dataset.p.split(',').map(Number)})),v3=new T.Vector3;
 const suave=(a,b,k)=>a.map((v,i)=>mx(v,b[i],k));let est=null;
 function meta(){const m=innerHeight*.5,tb=port?cel:web;let i=0;secs.forEach((s,k)=>{s.b={top:s.t0-rolY,height:s.h};if(s.b.top<=m)i=k});const s=secs[i],n=secs[i+1];let p=tb[s.n],pr=cl((m-s.b.top)/s.b.height);if(n){const d=n.b.top-innerHeight*.5,z=innerHeight*.62;const k=io(1-d/z)*.5;if(k>0)p=suave(p,tb[n.n],k)}if(i>0){const d=innerHeight*.5-s.b.top,z=innerHeight*.62;if(d<z)p=suave(tb[secs[i-1].n],p,.5+.5*io(d/z))}if(!port){const k=Math.min(1,C.aspect/1.62);p=p.slice();if(p[0]>0)p[0]*=Math.min(1,C.aspect/1.78);else if(p[0]<-.5)p[0]-=.1*(1-k)/.18;p[2]*=k}return{p,s,pr}}
-function passo(dt,t,mudo){const a=meta(),z=calmo?1:1-Math.exp(-dt*7);est=est?suave(est,a.p,z):a.p.slice();if(cur!=a.s){cur=a.s;raiz.dataset.cena=a.s.n}
+function passo(dt,t,mudo){const a=meta(),z=1-Math.exp(-dt*(calmo?12:7));est=est?suave(est,a.p,z):a.p.slice();if(cur!=a.s){cur=a.s;raiz.dataset.cena=a.s.n}
  ent=calmo?1:Math.min(1,ent+dt/1.5);const en=1-Math.pow(1-ent,4),e=est,giro=a.s.n=='trama'?(a.pr-.5)*.9:a.s.n=='leve'?(a.pr-.5)*1.3:0;passo.g=mx(passo.g||0,giro,z);
  if(!arr){vx*=.94;gx+=vx;if(Math.abs(vx)<.002)gx=mx(gx,Math.round(gx/6.2832)*6.2832,1-Math.exp(-dt*1.6))}
  const fl=calmo?0:1;P.position.set(e[0]+(1-en)*3.2,e[1]+fl*Math.sin(t*1.15)*.045,0);P.scale.setScalar(e[2]);
@@ -64,8 +64,8 @@ let t0=0,som1=0,qt=0,ini=0,nafoto=null;function loop(n){const real=(n-t0)/1000,d
  if(n-ini>3500&&real<1&&!X.teste){som1+=real;if(++qt>=60){if(som1/qt>.024&&niv>.5){niv=niv>.8?.75:.5;tam()}som1=qt=0}}
  const f=fT-rolY<50&&fB-rolY>50;if(f!==nafoto)raiz.classList.toggle('nafoto',nafoto=f);passo(dt,n/1000,fT<=rolY&&fB>=rolY+innerHeight);if(!window.__parado)requestAnimationFrame(loop)}
 /* rolagem macia com a roda do mouse */
-let alvoY=null;function rola(dt){if(alvoY==null)return;const y=rolY+(alvoY-rolY)*(1-Math.exp(-dt*9));if(Math.abs(alvoY-y)<.6){scrollTo(0,alvoY);rolY=alvoY;alvoY=null}else{rolY=y;scrollTo(0,y)}}
-if(pc&&!calmo){raiz.style.scrollBehavior='auto';addEventListener('wheel',e=>{if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();const d=e.deltaY*(e.deltaMode==1?34:e.deltaMode==2?innerHeight:1);alvoY=cl((alvoY==null?scrollY:alvoY)+d,0,raiz.scrollHeight-innerHeight)},{passive:false});addEventListener('mousedown',()=>alvoY=null);addEventListener('keydown',()=>alvoY=null);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const d=document.querySelector(a.getAttribute('href'));if(d){e.preventDefault();alvoY=d.getBoundingClientRect().top+scrollY}}))}
+let alvoY=null;function rola(dt){if(alvoY==null)return;const y=rolY+(alvoY-rolY)*(1-Math.exp(-dt*(calmo?15:9)));if(Math.abs(alvoY-y)<.6){scrollTo(0,alvoY);rolY=alvoY;alvoY=null}else{rolY=y;scrollTo(0,y)}}
+if(pc){raiz.style.scrollBehavior='auto';addEventListener('wheel',e=>{if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();const d=e.deltaY*(e.deltaMode==1?34:e.deltaMode==2?innerHeight:1);alvoY=cl((alvoY==null?scrollY:alvoY)+d,0,raiz.scrollHeight-innerHeight)},{passive:false});addEventListener('mousedown',()=>alvoY=null);addEventListener('keydown',()=>alvoY=null);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const d=document.querySelector(a.getAttribute('href'));if(d){e.preventDefault();alvoY=d.getBoundingClientRect().top+scrollY}}))}
 window.__passo=(n=60)=>{for(let i=0;i<n;i++)passo(1/60,2+i/60,i<n-1)};
 Promise.all([tx('cor-'+CORES[0].id,1),tx('normal'),tx('orm')]).then(([c,n,r])=>{mapas[CORES[0].id]=mat.map=uB.value=c;mat.normalMap=n;mat.roughnessMap=mat.metalnessMap=mat.aoMap=r;P.visible=true;mede();R.compile(S,C);raiz.classList.add('pronto');if(window.__parado)__passo(2);else requestAnimationFrame(loop);setTimeout(()=>CORES.slice(1).forEach(async k=>{if(!mapas[k.id]){mapas[k.id]=await tx('cor-'+k.id,1);R.initTexture(mapas[k.id])}}),1500);if(/teste/.test(location.search))setTimeout(teste,4000)}).catch(()=>raiz.classList.add('sem3d'));
 
