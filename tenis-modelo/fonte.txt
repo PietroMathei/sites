@@ -1,0 +1,77 @@
+/* Modelo 3D: "Materials Variants Shoe", (c) Shopify, CC BY 4.0, Khronos glTF Sample Assets */
+import './pedido.js';
+import * as T from 'three';
+import {EXRLoader} from 'three/examples/jsm/loaders/EXRLoader.js';
+import exr from '@pmndrs/assets/hdri/studio.exr.js';
+import {nv,ni,b64} from './src_modelo.js';
+const $=i=>document.getElementById(i),raiz=document.documentElement,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mx=(a,b,p)=>a+(b-a)*p,io=v=>{v=cl(v);return v*v*v*(v*(6*v-15)+10)};
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,bin=s=>{const a=atob(s),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return u.buffer};
+const cv=$('cena');let R;try{R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'})}catch(e){raiz.classList.add('sem3d');throw e}
+R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const S=new T.Scene(),C=new T.PerspectiveCamera(28,1,.1,60);C.position.z=7;
+{const d=new EXRLoader().parse(bin(exr.split(',')[1])),t=new T.DataTexture(d.data,d.width,d.height,d.format,d.type);t.mapping=T.EquirectangularReflectionMapping;t.colorSpace=T.LinearSRGBColorSpace;t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;const p=new T.PMREMGenerator(R);S.environment=p.fromEquirectangular(t).texture;t.dispose()}
+S.environmentIntensity=.85;S.environmentRotation.y=.9;
+const L=new T.DirectionalLight('#fff6ea',2.6);L.position.set(-2.5,6,4.5);L.castShadow=true;L.shadow.mapSize.set(2048,2048);L.shadow.radius=5;L.shadow.bias=-.0004;L.shadow.normalBias=.012;Object.assign(L.shadow.camera,{left:-2.4,right:2.4,top:2.4,bottom:-2.4,near:1,far:14});S.add(L);
+const K=new T.DirectionalLight('#ffffff',2);K.position.set(4,2,-5);S.add(K);
+/* tenis */
+const buf=bin(b64),geo=new T.BufferGeometry();let o=0;geo.setAttribute('position',new T.BufferAttribute(new Int16Array(buf,o,nv*3),3,true));o+=nv*6;geo.setAttribute('uv',new T.BufferAttribute(new Uint16Array(buf,o,nv*2),2,true));o+=nv*4;geo.setIndex(new T.BufferAttribute(new Uint16Array(buf,o,ni),1));o+=ni*2;geo.setAttribute('normal',new T.BufferAttribute(new Int8Array(buf,o,nv*3),3,true));
+/* normal em 3 bytes desalinha em alguns aparelhos: passa pra float */
+{const n=geo.attributes.normal,f=new Float32Array(nv*3);for(let i=0;i<nv*3;i++)f[i]=n.array[i]/127;geo.setAttribute('normal',new T.BufferAttribute(f,3));const p=geo.attributes.position,g=new Float32Array(nv*3);for(let i=0;i<nv*3;i++)g[i]=p.array[i]/32767;geo.setAttribute('position',new T.BufferAttribute(g,3))}
+const TL=new T.TextureLoader(),tx=(n,s)=>new Promise((ok,no)=>TL.load(n+'.jpg',t=>{t.flipY=false;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());if(s)t.colorSpace=T.SRGBColorSpace;ok(t)},0,no));
+const uK={value:0},uB={value:null},mapas={},mat=new T.MeshPhysicalMaterial({roughness:1,metalness:1,envMapIntensity:1,sheen:.25,sheenRoughness:.6,sheenColor:new T.Color('#ffffff')});mat.normalScale.set(1.25,1.25);
+mat.onBeforeCompile=s=>{s.uniforms.uK=uK;s.uniforms.uB=uB;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying float vX;').replace('#include <begin_vertex>','#include <begin_vertex>\nvX=position.x+position.y*.35;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vX;uniform float uK;uniform sampler2D uB;').replace('#include <map_fragment>','{vec4 a=texture2D(map,vMapUv),b=texture2D(uB,vMapUv);float k=smoothstep(-.12,.12,uK*2.9-1.45+vX);diffuseColor*=mix(a,b,k);}')};
+const mesh=new T.Mesh(geo,mat);mesh.castShadow=mesh.receiveShadow=true;const G=new T.Group(),P=new T.Group();G.add(mesh);P.add(G);S.add(P);P.visible=false;
+/* sombra no chao */
+const som=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{a:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;uniform float a;void main(){float d=length(v);gl_FragColor=vec4(0.,0.,0.,a*pow(max(0.,1.-d),2.2));}'}));som.rotation.x=-Math.PI/2+.12;S.add(som);
+/* vento: fitas que desviam do tenis */
+const uV={t:{value:0},f:{value:0},c:{value:new T.Color('#fff')},w:{value:.006}},NF=110,NS=64;{const pos=[],sd=[],ix=[];let q=7;const rnd=()=>{q=(q*16807)%2147483647;return q/2147483647};for(let i=0;i<NF;i++){const a=rnd()*6.283,r=.12+Math.pow(rnd(),.8)*1.25,s=[Math.cos(a)*r,Math.sin(a)*r,rnd(),.35+rnd()*.65],b=pos.length/3;for(let k=0;k<=NS;k++)for(let e=-1;e<2;e+=2){pos.push(k/NS,e,0);sd.push(...s)}for(let k=0;k<NS;k++){const n=b+k*2;ix.push(n,n+1,n+2,n+1,n+3,n+2)}}
+const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('sd',new T.Float32BufferAttribute(sd,4));g.setIndex(ix);const m=new T.Mesh(g,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:uV,vertexShader:`attribute vec4 sd;uniform float t,w;varying float vU,vP,vR;
+vec3 fl(float u){float x=mix(3.4,-3.8,u);float b=exp(-pow(abs(x)/1.12,4.));vec2 e=sd.xy/vec2(.56,.44);float r0=length(e);float r=sqrt(r0*r0+1.12*b);e*=r/max(r0,.05);vec2 y=e*vec2(.56,.44);float k=smoothstep(-.7,-3.2,x);y+=k*vec2(sin(x*3.+t*3.+sd.z*30.),cos(x*2.4+t*2.6+sd.z*21.))*.07;return vec3(x,y);}
+void main(){float u=position.x;vec4 a=modelViewMatrix*vec4(fl(u),1.),b=modelViewMatrix*vec4(fl(u+.01),1.);vec2 d=normalize(b.xy-a.xy+1e-5);a.xy+=vec2(-d.y,d.x)*position.y*w*sd.w*min(1.,-a.z/7.);vU=u;vP=sd.z;vR=sd.w;gl_Position=projectionMatrix*a;}`,
+fragmentShader:`uniform float t,f;uniform vec3 c;varying float vU,vP,vR;void main(){float h=fract(t*.32*(.6+vR*.7)+vP)*1.6-.2;float d=h-vU;float a=smoothstep(.0,.015,d)*(1.-smoothstep(.02,.16+.3*vR,d));a*=smoothstep(0.,.1,vU)*(1.-smoothstep(.85,1.,vU));gl_FragColor=vec4(c,a*f*(.35+.65*vR));}`}));m.frustumCulled=false;m.renderOrder=2;G.add(m)}
+/* poses: x, y, escala, rotacao x y z, vento, sombra */
+const web={topo:[.05,-.22,1.4,.22,-.55,.2,.35,.5],trama:[1.25,-.35,3.3,.45,-1.0,.12,1,0],partes:[0,-.22,1.3,.05,0,0,0,.5],leve:[0,.05,1.42,-1.0,.55,.42,.7,0],pedido:[-1.15,.05,1.1,.3,-.6,.12,.2,.5],fim:[0,.45,1.0,.2,-.7,.22,.6,.0]};
+const cel={topo:[-.02,-.1,.8,.35,-.75,.5,.4,.45],trama:[.25,.68,2.0,.5,-1.05,.2,1,0],partes:[0,-.02,.7,.05,0,0,0,.5],leve:[0,-.1,.86,-.95,.6,.75,.7,0],pedido:[0,1.02,.62,.3,-.6,.12,.2,.45],fim:[0,.75,.66,.25,-.7,.3,.6,0]};
+const secs=[...document.querySelectorAll('[data-pose]')].map(e=>({e,n:e.dataset.pose,f:e.dataset.fundo,t:e.dataset.tinta}));let port=false,cur=null;
+function tam(){const w=raiz.clientWidth,h=innerHeight;port=w/h<.85;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(w,cv.clientHeight||h,false);C.aspect=w/(cv.clientHeight||h);C.updateProjectionMatrix()}
+let la=0;addEventListener('resize',()=>{if(raiz.clientWidth!=la||Math.abs(innerHeight-tam.h)>140){la=raiz.clientWidth;tam.h=innerHeight;tam()}});tam.h=innerHeight;la=raiz.clientWidth;tam();
+/* arrastar */
+let gx=0,vx=0,arr=null,mxx=0,myy=0;addEventListener('pointerdown',e=>{if(e.target.closest('a,button,.painel,.fotos'))return;arr=[e.clientX,gx]});addEventListener('pointermove',e=>{mxx=e.clientX/innerWidth-.5;myy=e.clientY/innerHeight-.5;if(arr){const n=arr[1]+(e.clientX-arr[0])*.008;vx=n-gx;gx=n}});['pointerup','pointercancel'].forEach(k=>addEventListener(k,()=>arr=null));
+/* cores */
+const CORES=window.__cores;let atual=0,alvoK=0,ent=0;
+async function troca(i){if(i==atual&&uK.value==0)return;const n=CORES[i].id;raiz.style.setProperty('--marca',CORES[i].fundo);raiz.style.setProperty('--letra',CORES[i].letra);if(!mapas[n])mapas[n]=await tx('cor-'+n,1);if(uK.value>0){mat.map=uB.value;uK.value=0}atual=i;uB.value=mapas[n];alvoK=1}
+addEventListener('cor',e=>troca(e.detail));
+/* nome com rajada: as letras abrem quando o vento passa */
+const noms=[...document.querySelectorAll('.nome')].map(e=>{const w=e.textContent;e.textContent='';const l=[...w].map(c=>{const s=document.createElement('span');s.textContent=c;e.append(s);return s});return{e,l}});
+function letras(t){noms.forEach(({e,l})=>{const b=e.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;const g=calmo?-9:((t*.55)%2.6)*l.length/1.6-1.5;l.forEach((s,i)=>{const p=Math.exp(-Math.pow((i-g)/.9,2));s.style.fontVariationSettings='"wdth" '+(84+p*50).toFixed(1)+',"wght" '+(860-p*260).toFixed(0)})})}
+const eti=[...document.querySelectorAll('.eti')].map(e=>({e,p:e.dataset.p.split(',').map(Number)})),v3=new T.Vector3;
+const suave=(a,b,k)=>a.map((v,i)=>mx(v,b[i],k));let est=null;
+function meta(){const m=innerHeight*.5,tb=port?cel:web;let i=0;secs.forEach((s,k)=>{s.b=s.e.getBoundingClientRect();if(s.b.top<=m)i=k});const s=secs[i],n=secs[i+1];let p=tb[s.n],pr=cl((m-s.b.top)/s.b.height);if(n){const d=n.b.top-innerHeight*.5,z=innerHeight*.62;const k=io(1-d/z)*.5;if(k>0)p=suave(p,tb[n.n],k)}if(i>0){const d=innerHeight*.5-s.b.top,z=innerHeight*.62;if(d<z)p=suave(tb[secs[i-1].n],p,.5+.5*io(d/z))}return{p,s,pr}}
+function passo(dt,t,mudo){const a=meta(),z=calmo?1:1-Math.exp(-dt*7);est=est?suave(est,a.p,z):a.p.slice();if(cur!=a.s){cur=a.s;raiz.dataset.cena=a.s.n}
+ ent=calmo?1:Math.min(1,ent+dt/1.5);const en=1-Math.pow(1-ent,4),e=est,giro=a.s.n=='trama'?(a.pr-.5)*.9:a.s.n=='leve'?(a.pr-.5)*1.3:0;passo.g=mx(passo.g||0,giro,z);
+ if(!arr){vx*=.94;gx+=vx;if(Math.abs(vx)<.002)gx=mx(gx,Math.round(gx/6.2832)*6.2832,1-Math.exp(-dt*1.6))}
+ const fl=calmo?0:1;P.position.set(e[0]+(1-en)*3.2,e[1]+fl*Math.sin(t*1.15)*.045,0);P.scale.setScalar(e[2]);
+ G.rotation.set(e[3]+myy*.12*fl,e[4]+gx+passo.g+mxx*.3*fl+(1-en)*-2.2+fl*Math.sin(t*.6)*.05,e[5]+(1-en)*.5);
+ if(alvoK){uK.value=Math.min(1,uK.value+dt/.75);if(uK.value>=1){mat.map=uB.value;uK.value=0;alvoK=0}}
+ uV.t.value=t;uV.f.value=e[6]*(calmo?0:1);uV.w.value=.0055;
+ som.position.set(P.position.x,e[1]-e[2]*.78-.02,-.1);som.scale.set(e[2]*2.7,e[2]*1.25,1);som.material.uniforms.a.value=e[7]*en*.75;
+ letras(t);
+ if(raiz.dataset.cena=='partes'){G.updateWorldMatrix(true,false);const W=cv.clientWidth,H=cv.clientHeight;eti.forEach(x=>{v3.set(...x.p).applyMatrix4(G.matrixWorld).project(C);x.e.style.transform='translate('+((v3.x*.5+.5)*W).toFixed(1)+'px,'+((-v3.y*.5+.5)*H).toFixed(1)+'px)'})}
+ if(!mudo)R.render(S,C)}
+let t0=0;function loop(n){const dt=Math.min(.04,(n-t0)/1000||.016);t0=n;const f=$('fotos').getBoundingClientRect();passo(dt,n/1000,f.top<=0&&f.bottom>=innerHeight);if(!window.__parado)requestAnimationFrame(loop)}
+window.__passo=(n=60)=>{for(let i=0;i<n;i++)passo(1/60,2+i/60,i<n-1)};
+Promise.all([tx('cor-'+CORES[0].id,1),tx('normal'),tx('orm')]).then(([c,n,r])=>{mapas[CORES[0].id]=mat.map=uB.value=c;mat.normalMap=n;mat.roughnessMap=mat.metalnessMap=mat.aoMap=r;P.visible=true;raiz.classList.add('pronto');if(window.__parado)__passo(2);else requestAnimationFrame(loop);setTimeout(()=>CORES.slice(1).forEach(async k=>{if(!mapas[k.id])mapas[k.id]=await tx('cor-'+k.id,1)}),1500)}).catch(()=>raiz.classList.add('sem3d'));
+const CORES=[{id:'azul',nome:'Azul mar',fundo:'#EC4510',letra:'#FFE4D6',amostra:'#2388B4'},{id:'areia',nome:'Rosa areia',fundo:'#5E1D2C',letra:'#F1BDB5',amostra:'#C9A5A2'},{id:'preto',nome:'Preto asfalto',fundo:'#D5D9DA',letra:'#E22F43',amostra:'#2B2B2B'}];window.__cores=CORES;
+const $=i=>document.getElementById(i),PRECO=489.9;let cor=0,tam=0;
+document.querySelectorAll('.cores').forEach(b=>CORES.forEach((c,i)=>{const x=document.createElement('button');x.type='button';x.style.setProperty('--a',c.amostra);x.setAttribute('aria-label','Cor '+c.nome);x.dataset.i=i;x.onclick=()=>{cor=i;pinta();dispatchEvent(new CustomEvent('cor',{detail:i}))};b.append(x)}));
+[34,35,36,37,38,39,40,41,42,43,44].forEach(n=>{const x=document.createElement('button');x.type='button';x.textContent=n;x.dataset.n=n;x.onclick=()=>{tam=n;pinta()};$('tams').append(x)});
+function pinta(){const c=CORES[cor];document.documentElement.dataset.cor=c.id;document.querySelectorAll('.cores button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==cor));document.querySelectorAll('#tams button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==tam));document.querySelectorAll('.qual').forEach(e=>e.textContent=c.nome);const a=$('pedir');if(tam){a.href='https://wa.me/?text='+encodeURIComponent('Oi! Quero o Rajada 1.\n\nCor: '+c.nome+'\nTamanho: '+tam+'\nPreço: R$ '+PRECO.toFixed(2).replace('.',',')+'\n\nTem pronta entrega?\n\n(Exemplo de site da SiteFiel)');a.textContent='Pedir no WhatsApp';a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.textContent='Escolha o tamanho';a.setAttribute('aria-disabled','true')}}pinta();
+/* geometria: geo.py */
+# geometria compacta: posicao i16, normal i8, uv u16, indice u16
+import json,struct,base64,numpy as np
+b=open('m/MaterialsVariantsShoe.glb','rb').read();n=struct.unpack('<I',b[12:16])[0];j=json.loads(b[20:20+n]);bi=b[28+n:]
+def ac(i,dt,k):
+    a=j['accessors'][i];v=j['bufferViews'][a['bufferView']];return np.frombuffer(bi,dt,a['count']*k,v.get('byteOffset',0)+a.get('byteOffset',0)).reshape(-1,k)
+P=ac(1,'<f4',3);N=ac(0,'<f4',3);U=ac(2,'<f4',2);I=ac(3,'<u4',1).ravel()
+s=b''.join([np.round(P.clip(-1,1)*32767).astype('<i2').tobytes(),np.round(U*65535).astype('<u2').tobytes(),I.astype('<u2').tobytes(),np.round(N.clip(-1,1)*127).astype('i1').tobytes()])
+open('src_modelo.js','w').write(f'export const nv={len(P)},ni={len(I)},b64="{base64.b64encode(s).decode()}";');print(len(s))
