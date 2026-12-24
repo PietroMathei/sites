@@ -1,0 +1,11 @@
+# SiteFiel
+
+> Sites e sistemas para comércios e serviços locais. Atende todo o Brasil a distância e a Grande Florianópolis e o litoral de Santa Catarina.
+
+- Planos: Essencial R$ 497, Profissional R$ 897, Completo R$ 1.497 (pagamento único), mais R$ 49 por mês de hospedagem e suporte.
+- Funções: pedidos e agendamento pelo WhatsApp, catálogo, cupons, programa de fidelidade, painel de pedidos, QR code e Pacote Google.
+- Contato: WhatsApp (48) 99625-6255, sitefieloficial@gmail.com
+
+## Páginas
+- [Início e configurador com preço na hora](https://sitefiel.com.br/)
+- [Exemplos de sites](https://sitefiel.com.br/exemplos/)

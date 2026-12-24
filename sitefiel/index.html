@@ -6,6 +6,11 @@
 <title>SiteFiel | Sites e sistemas para o seu comércio</title>
 <meta name="description" content="Sites com pedidos, agendamento e catálogo direto no WhatsApp, sem comissão de aplicativo. Feitos sob medida, revisados antes de publicar, com sites simples prontos em até 48h.">
 <link rel="icon" href="img/icon.png">
+<link rel="canonical" href="https://sitefiel.com.br/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SiteFiel"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://sitefiel.com.br/">
+<meta property="og:title" content="SiteFiel: um site com a cara da tua loja"><meta property="og:description" content="Pedidos, agendamento e catálogo direto no WhatsApp, sem comissão. Monte o teu e veja o preço na hora.">
+<meta property="og:image" content="https://sitefiel.com.br/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"SiteFiel","description":"Sites e sistemas para comércios e serviços locais","url":"https://sitefiel.com.br/","logo":"https://sitefiel.com.br/img/logo.png","image":"https://sitefiel.com.br/img/og.jpg","telephone":"+55 48 99625-6255","email":"sitefieloficial@gmail.com","areaServed":["Florianópolis","São José","Palhoça","Laguna","Santa Catarina"],"priceRange":"R$ 497 a R$ 1.497","sameAs":["https://www.instagram.com/sitefiel/","https://www.tiktok.com/@sitefiel"]}</script>
 <style>
 @font-face{font-family:'Bricolage Grotesque';font-weight:500;font-display:swap;src:url(fonts/bricolage-500.woff2) format('woff2')}@font-face{font-family:'Bricolage Grotesque';font-weight:700;font-display:swap;src:url(fonts/bricolage-700.woff2) format('woff2')}@font-face{font-family:'Bricolage Grotesque';font-weight:800;font-display:swap;src:url(fonts/bricolage-800.woff2) format('woff2')}@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-400.woff2) format('woff2')}@font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(fonts/figtree-500.woff2) format('woff2')}@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-600.woff2) format('woff2')}@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(fonts/figtree-700.woff2) format('woff2')}
 :root{--navy:#0b1f3b;--navy2:#13294b;--green:#0e9a74;--green-d:#0a7a5c;--mint:#e7f6f0;--paper:#f6f8f7;--line:#dfe6e3;--ink:#0b1f3b;--muted:#4c5b6e}
@@ -445,11 +450,12 @@ var COMMON={
  qr:["qr","QR code pronto pra imprimir","Arte em PDF pro balcão e mesas: apontou a câmera, caiu no seu site",80],
  gal:["gal","Galeria de fotos e vídeos","Mostre o ambiente, os pratos ou os trabalhos",120],
  ava:["ava","Avaliações dos clientes","Comentários reais em destaque no site",80],
+ goo:["goo","Pacote Google","Perfil no Google e no Maps, site enviado pra busca, título, descrição e foto quando compartilham o link",150],
  lng:["lng","Site em português e espanhol","Pra atender turistas argentinos e chilenos",300]};
 var SETS={
- food:[B.food,["ped","Pedidos pelo WhatsApp","Carrinho com entrega ou retirada e comanda pra imprimir",320],COMMON.cup,COMMON.vid,["pai","Painel de pedidos","Tela de pedidos com impressão automática",280],COMMON.fid,COMMON.qr,COMMON.ava,COMMON.lng],
- book:[B.book,["ped","Agendamento pelo WhatsApp","Cliente escolhe serviço, dia e horário",320],COMMON.cup,COMMON.vid,["pai","Agenda organizada","Tela com os horários marcados do dia",280],COMMON.fid,COMMON.gal,COMMON.ava,COMMON.lng],
- shop:[B.shop,["ped","Catálogo com pedidos","Cliente monta a lista e manda no WhatsApp",320],COMMON.cup,COMMON.vid,["pai","Ofertas da semana","Página de promoções fácil de atualizar",280],COMMON.fid,COMMON.qr,COMMON.gal,COMMON.lng]};
+ food:[B.food,["ped","Pedidos pelo WhatsApp","Carrinho com entrega ou retirada e comanda pra imprimir",320],COMMON.goo,COMMON.cup,COMMON.vid,["pai","Painel de pedidos","Tela de pedidos com impressão automática",280],COMMON.fid,COMMON.qr,COMMON.ava,COMMON.lng],
+ book:[B.book,["ped","Agendamento pelo WhatsApp","Cliente escolhe serviço, dia e horário",320],COMMON.goo,COMMON.cup,COMMON.vid,["pai","Agenda organizada","Tela com os horários marcados do dia",280],COMMON.fid,COMMON.gal,COMMON.ava,COMMON.lng],
+ shop:[B.shop,["ped","Catálogo com pedidos","Cliente monta a lista e manda no WhatsApp",320],COMMON.goo,COMMON.cup,COMMON.vid,["pai","Ofertas da semana","Página de promoções fácil de atualizar",280],COMMON.fid,COMMON.qr,COMMON.gal,COMMON.lng]};
 var COUPONS={FARMACIA15:.15,RESTAURANTE15:.15,LANCHE15:.15,PIZZA15:.15,PADARIA15:.15,CAFE15:.15,BARBEARIA15:.15,SALAO15:.15,PET15:.15,MODA15:.15,MERCADO15:.15,OFICINA15:.15,POUSADA15:.15,ACADEMIA15:.15,CLINICA15:.15,ADVOGADO15:.15,OTICA15:.15,CELULAR15:.15,CHAVEIRO15:.15,OBRA15:.15},FESTA={NATALSF:{t:.30,de:'2026-12-23T00:00:00-03:00',ate:'2026-12-26T00:00:00-03:00'},ANONOVOSF:{t:.30,de:'2026-12-31T00:00:00-03:00',ate:'2027-01-02T00:00:00-03:00'}},coupon=null,LAUNCH=Date.now()<Date.parse('2027-02-01T00:00:00-03:00')?.15:0,kind='food',other=false,bizName='Restaurante ou lanchonete',styleName='Moderno e limpo',sel={site:1},recs={};
 var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>';
 var STEP=[0,.05,.10,.15,.20,.25];
@@ -481,13 +487,14 @@ function calc(){var items=SETS[kind].filter(function(o){return sel[o[0]]}),full=
 var KW={food:/comida|lanche|restaur|pizz|hamb|burg|a[cç]a[ií]|sorvet|doce|bolo|caf[eé]|padaria|marmit|sushi|bar\b|cerve|delivery|card[aá]pio|pedido/,
  book:/barb|sal[aã]o|cabel|unha|est[eé]tic|cl[ií]nic|consult|agend|hor[aá]rio|pousada|hotel|reserva|aula|academia|studio|est[uú]dio|tatu|massag|pet|banho|tosa|servi[cç]o/,
  shop:/loja|mercad|roupa|moda|cal[cç]ado|produto|cat[aá]logo|vend|farm[aá]cia|material|pe[cç]a|oferta|presente|[oó]tica|perfum/};
-var REC={food:{ped:1,cup:1,qr:1},book:{ped:1,ava:1,gal:1},shop:{ped:1,cup:1,pai:1}};
+var REC={food:{ped:1,goo:1,cup:1,qr:1},book:{ped:1,goo:1,ava:1,gal:1},shop:{ped:1,goo:1,cup:1,pai:1}};
 function guess(){var t=(document.getElementById('o-desc').value+' '+document.getElementById('o-ref').value).toLowerCase(),best='book',sc=0;
  for(var k in KW){var m=t.match(new RegExp(KW[k].source,'g'));if(m&&m.length>sc){sc=m.length;best=k}}
  if(!t.trim()){recs={};document.getElementById('rec-note').hidden=true;return}
  var nk=sc?best:'book';if(nk!=kind)kind=nk;recs=Object.assign({},REC[kind]);
  if(/turist|argentin|chilen|espanhol|gringo|praia/.test(t))recs.lng=1;
  if(/fideli|volta|cliente fiel|pontos/.test(t))recs.fid=1;
+ if(/google|maps|encontr|achar|aparec/.test(t))recs.goo=1;
  if(/v[ií]deo|anima|reels|instagram/.test(t))recs.vid=1;
  var rn=document.getElementById('rec-note');rn.hidden=false;
  rn.textContent=sc?'Pelo que você contou, separamos os itens que mais combinam com o seu negócio. Estão marcados como "Recomendado".':'Não reconhecemos o tipo de negócio, mas separamos itens que costumam ajudar. A gente ajusta tudo com você no WhatsApp.';
