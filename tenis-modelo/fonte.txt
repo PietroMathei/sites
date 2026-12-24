@@ -32,8 +32,8 @@ fragmentShader:`uniform float t,f;uniform vec3 c;varying float vU,vP,vR;void mai
 /* poses: x, y, escala, rotacao x y z, vento, sombra */
 const web={topo:[.05,-.22,1.4,.22,-.55,.2,.35,.5],trama:[1.25,-.35,3.3,.45,-1.0,.12,1,0],partes:[0,-.22,1.3,.05,0,0,0,.5],leve:[0,.05,1.42,-1.0,.55,.42,.7,0],pedido:[-1.15,.05,1.1,.3,-.6,.12,.2,.5],fim:[0,.45,1.0,.2,-.7,.22,.6,.0]};
 const cel={topo:[-.02,-.1,.8,.35,-.75,.5,.4,.45],trama:[.25,.68,2.0,.5,-1.05,.2,1,0],partes:[0,-.02,.7,.05,0,0,0,.5],leve:[0,-.1,.86,-.95,.6,.75,.7,0],pedido:[0,1.02,.62,.3,-.6,.12,.2,.45],fim:[0,.75,.66,.25,-.7,.3,.6,0]};
-const secs=[...document.querySelectorAll('[data-pose]')].map(e=>({e,n:e.dataset.pose,f:e.dataset.fundo,t:e.dataset.tinta}));let port=false,cur=null;
-function tam(){const w=raiz.clientWidth,h=innerHeight;port=w/h<.85;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(w,cv.clientHeight||h,false);C.aspect=w/(cv.clientHeight||h);C.updateProjectionMatrix()}
+const secs=[...document.querySelectorAll('[data-pose]')].map(e=>({e,n:e.dataset.pose,f:e.dataset.fundo,t:e.dataset.tinta}));let port=false,cur=null,niv=1;
+function tam(){const w=raiz.clientWidth,h=innerHeight;port=w/h<.85;R.setPixelRatio(Math.min(devicePixelRatio||1,port?2:1.5)*niv);R.setSize(w,cv.clientHeight||h,false);C.aspect=w/(cv.clientHeight||h);C.updateProjectionMatrix()}
 let la=0;addEventListener('resize',()=>{if(raiz.clientWidth!=la||Math.abs(innerHeight-tam.h)>140){la=raiz.clientWidth;tam.h=innerHeight;tam()}});tam.h=innerHeight;la=raiz.clientWidth;tam();
 /* arrastar */
 let gx=0,vx=0,arr=null,mxx=0,myy=0;addEventListener('pointerdown',e=>{if(e.target.closest('a,button,.painel,.fotos'))return;arr=[e.clientX,gx]});addEventListener('pointermove',e=>{mxx=e.clientX/innerWidth-.5;myy=e.clientY/innerHeight-.5;if(arr){const n=arr[1]+(e.clientX-arr[0])*.008;vx=n-gx;gx=n}});['pointerup','pointercancel'].forEach(k=>addEventListener(k,()=>arr=null));
@@ -43,7 +43,7 @@ async function troca(i){if(i==atual&&uK.value==0)return;const n=CORES[i].id;raiz
 addEventListener('cor',e=>troca(e.detail));
 /* nome com rajada: as letras abrem quando o vento passa */
 const noms=[...document.querySelectorAll('.nome')].map(e=>{const w=e.textContent;e.textContent='';const l=[...w].map(c=>{const s=document.createElement('span');s.textContent=c;e.append(s);return s});return{e,l}});
-function letras(t){noms.forEach(({e,l})=>{const b=e.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;const g=calmo?-9:((t*.55)%2.6)*l.length/1.6-1.5;l.forEach((s,i)=>{const p=Math.exp(-Math.pow((i-g)/.9,2));s.style.fontVariationSettings='"wdth" '+(84+p*50).toFixed(1)+',"wght" '+(860-p*260).toFixed(0)})})}
+let lt=0;function letras(t){if(t-lt<.045&&t>lt)return;lt=t;noms.forEach(({e,l})=>{const b=e.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;const g=calmo?-9:((t*.55)%2.6)*l.length/1.6-1.5;l.forEach((s,i)=>{const p=Math.exp(-Math.pow((i-g)/.9,2));s.style.fontVariationSettings='"wdth" '+(84+p*50).toFixed(1)+',"wght" '+(860-p*260).toFixed(0)})})}
 const eti=[...document.querySelectorAll('.eti')].map(e=>({e,p:e.dataset.p.split(',').map(Number)})),v3=new T.Vector3;
 const suave=(a,b,k)=>a.map((v,i)=>mx(v,b[i],k));let est=null;
 function meta(){const m=innerHeight*.5,tb=port?cel:web;let i=0;secs.forEach((s,k)=>{s.b=s.e.getBoundingClientRect();if(s.b.top<=m)i=k});const s=secs[i],n=secs[i+1];let p=tb[s.n],pr=cl((m-s.b.top)/s.b.height);if(n){const d=n.b.top-innerHeight*.5,z=innerHeight*.62;const k=io(1-d/z)*.5;if(k>0)p=suave(p,tb[n.n],k)}if(i>0){const d=innerHeight*.5-s.b.top,z=innerHeight*.62;if(d<z)p=suave(tb[secs[i-1].n],p,.5+.5*io(d/z))}return{p,s,pr}}
@@ -58,7 +58,7 @@ function passo(dt,t,mudo){const a=meta(),z=calmo?1:1-Math.exp(-dt*7);est=est?sua
  letras(t);
  if(raiz.dataset.cena=='partes'){G.updateWorldMatrix(true,false);const W=cv.clientWidth,H=cv.clientHeight;eti.forEach(x=>{v3.set(...x.p).applyMatrix4(G.matrixWorld).project(C);x.e.style.transform='translate('+((v3.x*.5+.5)*W).toFixed(1)+'px,'+((-v3.y*.5+.5)*H).toFixed(1)+'px)'})}
  if(!mudo)R.render(S,C)}
-let t0=0;function loop(n){const dt=Math.min(.04,(n-t0)/1000||.016);t0=n;const f=$('fotos').getBoundingClientRect();passo(dt,n/1000,f.top<=0&&f.bottom>=innerHeight);if(!window.__parado)requestAnimationFrame(loop)}
+let t0=0,som1=0,qt=0;function loop(n){const real=(n-t0)/1000,dt=Math.min(.04,real||.016);t0=n;if(real<.4){som1+=real;if(++qt==45){if(som1/45>.025&&niv>.5){niv*=.75;if(niv<.8)mesh.receiveShadow=false,mat.needsUpdate=true;tam()}som1=qt=0}}const f=$('fotos').getBoundingClientRect();raiz.classList.toggle('nafoto',f.top<50&&f.bottom>50);passo(dt,n/1000,f.top<=0&&f.bottom>=innerHeight);if(!window.__parado)requestAnimationFrame(loop)}
 window.__passo=(n=60)=>{for(let i=0;i<n;i++)passo(1/60,2+i/60,i<n-1)};
 Promise.all([tx('cor-'+CORES[0].id,1),tx('normal'),tx('orm')]).then(([c,n,r])=>{mapas[CORES[0].id]=mat.map=uB.value=c;mat.normalMap=n;mat.roughnessMap=mat.metalnessMap=mat.aoMap=r;P.visible=true;raiz.classList.add('pronto');if(window.__parado)__passo(2);else requestAnimationFrame(loop);setTimeout(()=>CORES.slice(1).forEach(async k=>{if(!mapas[k.id])mapas[k.id]=await tx('cor-'+k.id,1)}),1500)}).catch(()=>raiz.classList.add('sem3d'));
 const CORES=[{id:'azul',nome:'Azul mar',fundo:'#EC4510',letra:'#FFE4D6',amostra:'#2388B4'},{id:'areia',nome:'Rosa areia',fundo:'#5E1D2C',letra:'#F1BDB5',amostra:'#C9A5A2'},{id:'preto',nome:'Preto asfalto',fundo:'#D5D9DA',letra:'#E22F43',amostra:'#2B2B2B'}];window.__cores=CORES;
@@ -66,7 +66,7 @@ const $=i=>document.getElementById(i),PRECO=489.9;let cor=0,tam=0;
 document.querySelectorAll('.cores').forEach(b=>CORES.forEach((c,i)=>{const x=document.createElement('button');x.type='button';x.style.setProperty('--a',c.amostra);x.setAttribute('aria-label','Cor '+c.nome);x.dataset.i=i;x.onclick=()=>{cor=i;pinta();dispatchEvent(new CustomEvent('cor',{detail:i}))};b.append(x)}));
 [34,35,36,37,38,39,40,41,42,43,44].forEach(n=>{const x=document.createElement('button');x.type='button';x.textContent=n;x.dataset.n=n;x.onclick=()=>{tam=n;pinta()};$('tams').append(x)});
 function pinta(){const c=CORES[cor];document.documentElement.dataset.cor=c.id;document.querySelectorAll('.cores button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==cor));document.querySelectorAll('#tams button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==tam));document.querySelectorAll('.qual').forEach(e=>e.textContent=c.nome);const a=$('pedir');if(tam){a.href='https://wa.me/?text='+encodeURIComponent('Oi! Quero o Rajada 1.\n\nCor: '+c.nome+'\nTamanho: '+tam+'\nPreço: R$ '+PRECO.toFixed(2).replace('.',',')+'\n\nTem pronta entrega?\n\n(Exemplo de site da SiteFiel)');a.textContent='Pedir no WhatsApp';a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.textContent='Escolha o tamanho';a.setAttribute('aria-disabled','true')}}pinta();
-/* geometria: geo.py */
+/* geometria: geo.py
 # geometria compacta: posicao i16, normal i8, uv u16, indice u16
 import json,struct,base64,numpy as np
 b=open('m/MaterialsVariantsShoe.glb','rb').read();n=struct.unpack('<I',b[12:16])[0];j=json.loads(b[20:20+n]);bi=b[28+n:]
@@ -75,3 +75,4 @@ def ac(i,dt,k):
 P=ac(1,'<f4',3);N=ac(0,'<f4',3);U=ac(2,'<f4',2);I=ac(3,'<u4',1).ravel()
 s=b''.join([np.round(P.clip(-1,1)*32767).astype('<i2').tobytes(),np.round(U*65535).astype('<u2').tobytes(),I.astype('<u2').tobytes(),np.round(N.clip(-1,1)*127).astype('i1').tobytes()])
 open('src_modelo.js','w').write(f'export const nv={len(P)},ni={len(I)},b64="{base64.b64encode(s).decode()}";');print(len(s))
+*/
