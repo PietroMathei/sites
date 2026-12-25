@@ -1,0 +1,14 @@
+'use strict';(()=>{const{T,$,raiz,cl,mx,io,calmo,mouse,modelo,luzes,poe,peca,copia,mat,vai,tela,sombra,escolhe,zap,R$,dias,nome,cena}=K;const oi='Oi! ';
+const CAM=[['Carne','carne',0],['Queijo','queijo',4],['Alface','alface',2],['Tomate','tomate',2],['Molho','molho',2]],on=[1,1,1,1,1],L=$('l');CAM.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=c[0];b.setAttribute('aria-pressed',true);b.onclick=()=>{on[i]^=1;b.setAttribute('aria-pressed',!!on[i]);u()};L.append(b)});
+const C=escolhe('c',[['Só o burger',0],['Batata',14],['Batata e refri',21]],u);
+function u(){const f=CAM.filter((c,i)=>on[i]),v=22+f.reduce((a,c)=>a+c[2],0)+C.v[1];$('v').textContent=R$(v);zap($('ir'),oi+'Quero um burger com: '+(f.map(c=>c[0].toLowerCase()).join(', ')||'só o pão')+'.\n'+(C.v[1]?'Junto: '+C.v[0].toLowerCase()+'\n':'')+'Total: '+R$(v))}u();
+const web={topo:[0,-.1,2.5,.14,-.35,0,0,0],camadas:[0,-.1,1.62,.12,.5,0,1,0],prensa:[0,-.35,2.3,.05,.2,0,0,1],pedido:[1.45,-.05,2.2,.16,-.4,0,.12,0],fim:[1.35,.25,2,.2,-.5,.08,0,0]},cel={topo:[0,-.12,1.5,.14,-.35,0,0,0],camadas:[.36,.06,.92,.12,.5,0,1.3,0],prensa:[0,.05,1.42,.05,.2,0,0,1],pedido:[0,.86,1.2,.2,-.4,0,.12,0],fim:[0,.6,1.3,.2,-.5,.08,0,0]};
+let o,P={},so,al={};const ORD=['pao_baixo','alface','carne','queijo','tomate','molho','pao_cima'],E=[-.62,-.4,-.14,.08,.26,.44,.66],bs=[...document.querySelectorAll('#camadas b')],LB=['pao_cima','molho','tomate','queijo','carne','alface'],pr=document.querySelector('#prensa .n');
+cena({web,cel,luz:.9,async monta(M){luzes(M.S);o=await modelo('burger',{por:'largura'});M.S.add(o);ORD.forEach(n=>{P[n]=peca(o,new RegExp('^'+n));al[n]=1});so=sombra(M.S)},
+quadro(M,dt,t){const p=M.pose;poe(o,p,mouse.g+t*(calmo?0:.1));const ab=M.cena=='camadas'?cl(Math.sin(cl(M.pr2*1.15+.02)*Math.PI)*1.6):0;P.ab=vai(P.ab||0,ab,dt,7);const e=Math.max(P.ab*p[6],p[6]<.5?p[6]:0);
+ const sq=M.cena=='prensa'?cl(Math.sin(cl((M.pr2-.25)/.5)*Math.PI)):0;P.sq=vai(P.sq||0,sq*p[7],dt,14);o.scale.y*=1-P.sq*.42;o.scale.x*=1+P.sq*.12;o.scale.z*=1+P.sq*.12;
+ ORD.forEach((n,i)=>{const k=CAM.findIndex(c=>c[1]==n),v=k<0||M.cena!='pedido'?1:on[k];al[n]=vai(al[n],v,dt,10);P[n].position.y=E[i]*e+(1-al[n])*.5;P[n].scale.setScalar(Math.max(.001,al[n]));P[n].visible=al[n]>.02;P[n].rotation.y=e*(i%2?.4:-.4)});
+ so.position.set(p[0],p[1]-p[2]*.42,-.2);so.scale.set(p[2]*1.5,p[2]*1.1,1);so.material.uniforms.a.value=.4*(1-cl(e));
+ pr.style.transform='scaleY('+(1-P.sq*.45).toFixed(3)+')';
+ bs.forEach((b,i)=>{const n=P[LB[i]],w=raiz.clientWidth,y=tela(M,0,p[1]+(E[ORD.indexOf(LB[i])]*e+.02)*p[2])[1],d=b.className=='d',lx=M.port?w*.43:w*.24,s=cl(e*1.6-.5);b.style.opacity=M.cena=='camadas'?s:0;b.style.transform=M.port?'translate(18px,'+y+'px) translateY(-50%)':'translate('+(w/2+(d?lx:-lx))+'px,'+y+'px) translate('+(d?'0':'-100%')+',-50%)'})}})
+})()
