@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self'; frame-src https://www.google.com; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Studio Pet Grooming</title>
+<meta name="description" content="Banho e tosa na Bela Vista, em Palhoça. Escolha os cuidados do seu pet e peça o horário pelo WhatsApp.">
+<meta property="og:title" content="Studio Pet Grooming">
+<meta property="og:description" content="Banho e tosa na Bela Vista, em Palhoça. Escolha os cuidados do seu pet e peça o horário pelo WhatsApp.">
+<meta property="og:image" content="https://pietromathei.github.io/sites/studio-pet-grooming/og.jpg">
+<meta name="theme-color" content="#2743c9">
+<style>
+@font-face{font-family:T;src:url(titulo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:B;src:url(texto.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:B;src:url(texto-b.woff2) format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font-family:B,system-ui,sans-serif;font-size:17px;line-height:1.55}
+:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+input,textarea,select,button{font:inherit;color:inherit}
+button{cursor:pointer}
+
+:root{--azul:#2743c9;--manteiga:#ffd84d;--coral:#ff6b4a;--tinta:#101a3d;--nuvem:#eef1ff;--foco:#ff6b4a}
+body{background:#fff;color:var(--tinta)}
+h1,h2{font-family:T,system-ui,sans-serif;font-weight:400;line-height:.98;letter-spacing:-.01em}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+.capa{background:var(--azul);color:#fff;overflow:hidden}
+.capa .w{display:grid;padding-top:22px}
+h1{font-size:clamp(3rem,15vw,6rem)}
+.capa p{margin-top:8px;max-width:28ch}
+.bt{display:inline-block;background:var(--manteiga);color:var(--tinta);border:3px solid var(--tinta);border-radius:14px;padding:13px 24px;font-weight:700;text-decoration:none;box-shadow:4px 4px 0 var(--tinta);text-align:center}
+.capa .bt{justify-self:start;margin-top:14px}
+.capa .desenho{justify-self:center;width:min(70vw,360px);margin:8px 0 -8px}
+.capa .desenho svg{width:100%;height:auto;display:block}
+section{padding:44px 0}
+h2{font-size:clamp(2.1rem,9vw,3.2rem);margin-bottom:10px}
+.palco{display:grid;gap:18px}
+.palco .cao{width:100%;max-width:440px;height:auto;justify-self:center;background:var(--nuvem);border-radius:999px 999px 28px 28px;padding:12px 8px 0;touch-action:manipulation}
+.ponto{cursor:pointer}
+.ponto circle{fill:var(--azul);stroke:#fff;stroke-width:4}
+.ponto path{stroke:#fff;stroke-width:5;stroke-linecap:round;fill:none}
+.ponto[aria-pressed=true] circle{fill:var(--coral)}
+.ponto[aria-pressed=true] path{d:path("M-9 0L-3 7L9-7")}
+.ponto:focus-visible{outline:none}.ponto:focus-visible circle{stroke:var(--tinta)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips button{border:2px solid var(--tinta);background:#fff;border-radius:10px;padding:9px 14px}
+.chips button[aria-pressed=true]{background:var(--tinta);color:#fff}
+label,.rot{display:block;font-weight:700;margin:20px 0 4px}
+input,textarea{width:100%;border:2px solid var(--tinta);border-radius:10px;padding:11px;background:#fff}
+.ficha{background:var(--manteiga);border:3px solid var(--tinta);border-radius:20px;padding:20px;margin-top:24px}
+#resumo{white-space:pre-wrap;margin-bottom:14px;overflow-wrap:anywhere}
+.ficha .bt{background:var(--azul);color:#fff}
+#erro{font-weight:700;color:#8a1c05;margin-bottom:8px}
+.onde{background:var(--tinta);color:#fff}
+.onde a{color:var(--manteiga);font-weight:700}
+footer{padding:22px 20px 32px;text-align:center;font-size:.85rem;color:#4a5272}
+@media(min-width:800px){.capa .w{grid-template-columns:1fr 1fr;column-gap:30px;align-content:center;padding-top:50px}.capa .w>*{grid-column:1}.capa .desenho{grid-column:2;grid-row:1/span 4;width:100%;max-width:430px;align-self:end}.capa .bt{margin-bottom:60px}.palco{grid-template-columns:1fr 1fr;gap:40px;align-items:start}.palco .cao{position:sticky;top:20px}}
+
+</style>
+</head>
+<body>
+<header class="capa"><div class="w">
+<h1>Studio Pet Grooming</h1>
+<p>Banho e tosa na Bela Vista, em Palhoça.</p>
+<a class="bt" href="#pedir">Pedir um horário</a>
+<div class="desenho"><svg class="cao" viewBox="0 0 360 340" aria-hidden="true"><g fill="#fff" stroke="#101a3d" stroke-width="6" stroke-linejoin="round"><path d="M96 330C88 262 112 226 180 226S272 262 264 330Z"/><path d="M180 40c-22-24-52-6-52 12-34-4-50 30-30 50-20 22-8 58 24 60 6 30 34 42 58 42s52-12 58-42c32-2 44-38 24-60 20-20 4-54-30-50 0-18-30-36-52-12Z"/></g><g fill="#ffd84d" stroke="#101a3d" stroke-width="6" stroke-linejoin="round"><path d="M104 88C52 78 32 132 48 190c10 34 56 30 58-6 2-30 14-62-2-96Z"/><path d="M256 88c52-10 72 44 56 102-10 34-56 30-58-6-2-30-14-62 2-96Z"/></g><g fill="#101a3d"><circle cx="149" cy="118" r="9"/><circle cx="211" cy="118" r="9"/><ellipse cx="180" cy="150" rx="17" ry="12"/></g><path d="M180 162v12m-26 0q13 18 26 0q13 18 26 0" fill="none" stroke="#101a3d" stroke-width="6" stroke-linecap="round"/><path d="M168 188q12 30 24 0Z" fill="#ff6b4a" stroke="#101a3d" stroke-width="5"/><path d="M122 232q58 34 116 0l-8 26q-50 26-100 0Z" fill="#ff6b4a" stroke="#101a3d" stroke-width="6" stroke-linejoin="round"/></svg></div>
+</div></header>
+<main>
+<section id="pedir"><div class="w">
+<h2>Toque no que ele precisa</h2>
+<p>Marque no desenho ou nos botões. No fim, o pedido vai pronto para o WhatsApp.</p>
+<div class="palco"><svg class="cao" viewBox="0 0 360 340" role="group" aria-label="Toque no cachorro para escolher os cuidados"><g fill="#fff" stroke="#101a3d" stroke-width="6" stroke-linejoin="round"><path d="M96 330C88 262 112 226 180 226S272 262 264 330Z"/><path d="M180 40c-22-24-52-6-52 12-34-4-50 30-30 50-20 22-8 58 24 60 6 30 34 42 58 42s52-12 58-42c32-2 44-38 24-60 20-20 4-54-30-50 0-18-30-36-52-12Z"/></g><g fill="#ffd84d" stroke="#101a3d" stroke-width="6" stroke-linejoin="round"><path d="M104 88C52 78 32 132 48 190c10 34 56 30 58-6 2-30 14-62-2-96Z"/><path d="M256 88c52-10 72 44 56 102-10 34-56 30-58-6-2-30-14-62 2-96Z"/></g><g fill="#101a3d"><circle cx="149" cy="118" r="9"/><circle cx="211" cy="118" r="9"/><ellipse cx="180" cy="150" rx="17" ry="12"/></g><path d="M180 162v12m-26 0q13 18 26 0q13 18 26 0" fill="none" stroke="#101a3d" stroke-width="6" stroke-linecap="round"/><path d="M168 188q12 30 24 0Z" fill="#ff6b4a" stroke="#101a3d" stroke-width="5"/><path d="M122 232q58 34 116 0l-8 26q-50 26-100 0Z" fill="#ff6b4a" stroke="#101a3d" stroke-width="6" stroke-linejoin="round"/><g class="ponto" data-k="Penteado" role="button" tabindex="0" aria-pressed="false" aria-label="Penteado" transform="translate(180 58)"><circle r="21"/><path d="M-9 0H9M0-9V9"/></g><g class="ponto" data-k="Limpeza de ouvido" role="button" tabindex="0" aria-pressed="false" aria-label="Limpeza de ouvido" transform="translate(70 140)"><circle r="21"/><path d="M-9 0H9M0-9V9"/></g><g class="ponto" data-k="Escovação de dentes" role="button" tabindex="0" aria-pressed="false" aria-label="Escovação de dentes" transform="translate(228 184)"><circle r="21"/><path d="M-9 0H9M0-9V9"/></g><g class="ponto" data-k="Banho" role="button" tabindex="0" aria-pressed="false" aria-label="Banho" transform="translate(132 290)"><circle r="21"/><path d="M-9 0H9M0-9V9"/></g><g class="ponto" data-k="Tosa" role="button" tabindex="0" aria-pressed="false" aria-label="Tosa" transform="translate(230 290)"><circle r="21"/><path d="M-9 0H9M0-9V9"/></g></svg>
+<div>
+<span class="rot">Cuidados</span><div class="chips" id="cuidados"></div>
+<span class="rot">Porte</span><div class="chips" id="porte"></div>
+<label for="nome">Nome do pet</label><input id="nome" maxlength="40" autocomplete="off">
+<label for="raca">Raça (se souber)</label><input id="raca" maxlength="50">
+<label for="data">Que dia você quer?</label><input id="data" type="date">
+<span class="rot">Período</span><div class="chips" id="periodo"></div>
+<label for="obs">Algo que a gente precisa saber?</label><textarea id="obs" rows="2" maxlength="200" placeholder="Medo de secador, alergia, nós no pelo"></textarea>
+<div class="ficha"><p id="resumo" aria-live="polite"></p><p id="erro" role="alert"></p><button class="bt" id="enviar" type="button">Enviar pelo WhatsApp</button></div>
+</div></div>
+</div></section>
+<section class="onde"><div class="w">
+<h2>Onde fica</h2>
+<p>Rua José Cosme Pamplona<br>Bela Vista, Palhoça, SC</p>
+<p><br>WhatsApp: <a href="https://wa.me/5548998548714" rel="noopener" target="_blank">(48) 99854-8714</a><br>Horários e valores: é só perguntar por lá.</p>
+</div></section>
+</main>
+<footer>Prévia feita pela SiteFiel como proposta; não é o site oficial</footer>
+<script src="app.js"></script>
+</body></html>
