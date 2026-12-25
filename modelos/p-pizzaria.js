@@ -2,7 +2,7 @@
 let div=0;const S=['Da casa','Calabresa','Marguerita','Quatro queijos'],A=escolhe('a',[['Média, 6 fatias',52],['Grande, 8 fatias',64],['Família, 12 fatias',82]],u,1),B=escolhe('m',S,u),C=escolhe('c',['Igual',...S],u);
 function u(){const s=C.v!='Igual'&&C.v!=B.v;div=s?1:0;$('v').textContent=R$(A.v[1]);zap($('ir'),oi+'Quero uma pizza:\n'+A.v[0]+'\n'+(s?'Metade '+B.v.toLowerCase()+', metade '+C.v.toLowerCase():'Inteira '+B.v.toLowerCase())+'\nTotal: '+R$(A.v[1]))}u();
 /*          x y s rx ry rz fatia metades */
-const web={topo:[2.15,-.15,4.1,1.12,0,-.12,0,0],fatia:[.1,.1,3.1,.95,0,0,1,0],meia:[0,0,2.7,1.45,0,0,0,1],pedido:[-1.4,0,2.75,1.2,0,.08,0,.5],fim:[1.7,.3,2.9,.8,0,-.1,0,0]},cel={topo:[.35,-.55,2.7,1.15,0,-.12,0,0],fatia:[0,.05,1.9,1,0,0,1,0],meia:[0,.35,1.45,1.45,0,0,0,1],pedido:[0,.86,1.5,1.2,0,0,0,.5],fim:[.1,.5,1.75,.85,0,-.1,0,0]};
+const web={topo:[2.15,-.15,4.1,1.12,0,-.12,0,0],fatia:[.55,.1,3,.95,0,0,1,0],meia:[0,0,2.7,1.45,0,0,0,1],pedido:[-1.4,0,2.75,1.2,0,.08,0,.5],fim:[1.7,.3,2.9,.8,0,-.1,0,0]},cel={topo:[.3,-.85,2.5,1.15,0,-.12,0,0],fatia:[0,.3,1.7,1,0,0,1,0],meia:[0,.35,1.45,1.45,0,0,0,1],pedido:[0,.86,1.5,1.2,0,0,0,.5],fim:[.1,.5,1.75,.85,0,-.1,0,0]};
 let o,mA,mB,fa,pl,g=0,ft=0,me=0;const V=T.Vector3,pw=[0,1,2,3].map(()=>new T.Plane()),nn=new V(),pt=new V();
 /* corta a pizza: A e B sao as metades, fa e a fatia */
 cena({web,cel,luz:.62,tom:1.08,async monta(M){M.R.localClippingEnabled=true;luzes(M.S,{a:['#ffdcae',3,[-3,6,4]],b:['#ff7a33',3,[4,.6,-4]]});const z=await modelo('pizza',{por:'largura'});o=new T.Group();M.S.add(o);const tab=peca(z,/Tarelka/);pl=new T.Group();

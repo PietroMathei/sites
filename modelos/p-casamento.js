@@ -7,5 +7,5 @@ cena({web,cel,luz:1.25,tom:1.08,async monta(M){luzes(M.S,{a:['#fff6e4',2.6,[-3,6
  mat(m,q=>{q.map=q.normalMap=q.roughnessMap=q.metalnessMap=q.aoMap=q.emissiveMap=null;q.emissive&&q.emissive.set(0);q.color.set('#e8c071');q.metalness=1;q.roughness=.16;q.needsUpdate=true});o.a=a;o.b=b;const bx=new T.Box3().setFromObject(a);o.ra=(bx.max.x-bx.min.x)},
 quadro(M,dt,t){const p=M.pose;poe(o,p,mouse.g+(M.cena=='junto'?0:calmo?0:Math.sin(t*.35)*.35));const f=M.cena=='junto'?io(cl((M.pr2-.12)/.5)):0;o.f=vai(o.f||0,f,dt,7);const d=p[6]*(M.cena=='topo'&&!calmo?1:1);/* no fim as duas viram a moldura */
  a.position.set(mx(a.casa.x-d,0,o.f),a.casa.y,mx(a.casa.z,0,o.f));b.position.set(mx(b.casa.x+d,0,o.f),mx(b.casa.y,a.casa.y,o.f),mx(b.casa.z,0,o.f));b.quaternion.identity();if(d>.1){a.rotation.y=t*(calmo?0:.5);b.rotation.x=Math.sin(t*(calmo?0:.7))*.3}else{a.rotation.set(0,0,0);b.rotation.set(0,0,0)}b.scale.setScalar(Math.max(.001,1-o.f));const g=1+o.f*(M.port?.2:.75);a.scale.setScalar(g);
- const w=o.ra*g*p[2]/3.49*innerHeight*.84*(M.port?1:1);ft.style.setProperty('--w',(o.f>.02?w*o.f:0).toFixed(1)+'px')}})
+ const w=o.ra*g*p[2]/3.49*innerHeight*.84*(M.port?1:1);const js=M.secs.find(s=>s.n=='junto');ft.style.opacity=cl(1-(-(js.b+js.h-innerHeight))/innerHeight/.1);ft.style.setProperty('--w',(o.f>.02?w*o.f:0).toFixed(1)+'px')}})
 })()
