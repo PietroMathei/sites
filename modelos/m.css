@@ -42,3 +42,5 @@
 .site .nm{-webkit-text-stroke:var(--st,0)}
 .site .cor .ab:before{box-shadow:0 0 0 2px var(--ai)}
 .site .tela :is(h1,.h1){text-shadow:0 2px 34px color-mix(in srgb,var(--dk) 70%,transparent)}
+.site .mosaico .ft img,.site .tira .ft img,.site .arco .ft img{height:0;min-height:100%}
+@media(max-width:389px){#barra .p a{font-size:12.2px;padding:11px 3.5px}#barra .q{padding:11px 7px;font-size:13px}#barra .v b{padding:0 2px 4px}}
