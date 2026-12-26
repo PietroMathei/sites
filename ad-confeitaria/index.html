@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AD Confeitaria | Bolos, doces e coxinha em São Miguel do Gostoso</title>
+<meta name="description" content="Bolos decorados, doces para festa, sobremesas e a coxinha rainha em São Miguel do Gostoso, RN. Monte seu pedido e mande pelo WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#43061a">
+<meta property="og:title" content="AD Confeitaria">
+<meta property="og:description" content="Gostoso é aqui. Bolos, doces e a coxinha rainha em São Miguel do Gostoso.">
+<meta property="og:image" content="https://pietromathei.github.io/sites/ad-confeitaria/img/capa.jpg">
+<link rel="icon" href="img/icone.png">
+<link rel="preload" href="norican.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#cardapio">Ir para o cardápio</a>
+<header class="topo" id="topo">
+<a class="lg" href="#inicio" aria-label="AD Confeitaria, início"><img src="img/logo.webp" width="62" height="62" alt="AD Confeitaria"></a>
+<nav aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#monte">Monte seu bolo</a><a href="#historia">Nossa história</a><a href="#pedir">Como pedir</a></nav>
+<button class="sac" id="abrebag" type="button">Pedido <b id="qtd">0</b></button>
+</header>
+<main>
+<section class="hero" id="inicio">
+<h1><span class="sc gold">Gostoso</span><small class="sc">é aqui</small></h1>
+<div class="prod" data-px=".16" data-rot="7"><img src="img/r-trav.webp" width="1100" height="667" alt="Morango cravejado na travessa, com brigadeiro branco e morangos frescos" fetchpriority="high"></div>
+<div class="fo" data-px="-.1"><img src="img/f-amor.webp" width="520" height="606" alt="A formiga da AD segurando um morango do amor"></div>
+<div class="tx"><p>Bolos, doces e a coxinha rainha, feitos por Alan e Dayane em São Miguel do Gostoso.</p><a class="bt o" href="#cardapio">Ver o cardápio</a><a class="bt l" href="#monte">Montar meu bolo</a></div>
+</section>
+<section class="vit" id="vitrine" aria-label="Sobremesas em destaque"><div class="palco" id="palco"><div id="itens"></div>
+<div class="trilha" aria-hidden="true"><svg id="tsv" preserveAspectRatio="none"><defs><linearGradient id="go" x1="0" x2="1"><stop offset="0" stop-color="#c98521"/><stop offset=".3" stop-color="#f7d483"/><stop offset=".55" stop-color="#fff0c4"/><stop offset=".8" stop-color="#e5a93e"/><stop offset="1" stop-color="#b87419"/></linearGradient></defs><path id="tp" fill="none" stroke="url(#go)" stroke-width="5" stroke-linecap="round"/></svg><div class="an" id="an"><img src="img/f-amor.webp" width="520" height="606" alt=""></div></div>
+</div></section>
+<section class="rai" id="rainha">
+<div class="fig" data-px="-.05"><i></i><img src="img/f-cox.webp" width="520" height="560" alt="A formiga da AD segurando uma coxinha gigante" loading="lazy"></div>
+<div><h2><span class="sc">A rainha</span>é crocante.</h2><p>A coxinha mais desejada da casa sai de terça a domingo, das 14h30 às 19h.</p><p class="st" id="st"><i></i><span></span></p><ul class="lp" id="lp"></ul></div>
+</section>
+<section class="car" id="cardapio">
+<div class="cab"><h2>Mate a sua <span class="sc">vontade</span></h2><p>Toque no que quiser, escolha o sabor e coloque no pedido. No fim, ele vai pronto para o WhatsApp.</p></div>
+<div class="tabs" id="tabs" role="tablist" aria-label="Partes do cardápio"></div>
+<p class="nota" id="nota"></p>
+<div class="gr" id="gr" role="tabpanel"></div>
+</section>
+<section class="mon" id="monte"><div class="quadro">
+<div><div class="cp"><h2>Monte o seu <span class="sc gold">Bolo</span></h2><p class="ent">Uma massa, dois recheios e cobertura de chantininho. O bolo muda na tela conforme você escolhe.</p></div>
+<form id="fb">
+<fieldset><legend>Tamanho</legend><div class="op tam" id="otam"></div></fieldset>
+<fieldset><legend>Massa</legend><div class="op" id="omas"></div></fieldset>
+<fieldset><legend>Recheios <small id="crec">escolha 2</small></legend><div class="op" id="orec"></div></fieldset>
+<fieldset><legend>Recheio premium <small>opcional, valor a consultar</small></legend><div class="op" id="opre"></div></fieldset>
+<fieldset><legend>Cor da cobertura</legend><div class="op cor" id="ocor"></div></fieldset>
+<fieldset><legend><label for="tema">Tema, nome ou recado no bolo</label></legend><input type="text" id="tema" maxlength="120" placeholder="Ex.: flores brancas, 40 anos da Lúcia"></fieldset>
+</form>
+<div class="barra"><div class="res"><p class="rt"></p><b class="gold rp"></b></div><button class="bt o addb" type="button">Colocar no pedido</button></div></div>
+<div class="ver"><svg id="bolo" viewBox="60 95 480 460" role="img" aria-label="Desenho do bolo montado"></svg><div class="res"><p class="rt" aria-live="polite"></p><b class="gold rp"></b></div><button class="bt o addb" type="button">Colocar no pedido</button></div>
+</div></section>
+<section class="gal"><div class="cab"><h2>Já saiu da <span class="sc gold">cozinha</span></h2><p>Bolos feitos pela AD para aniversários e casamentos. Arraste para ver mais.</p></div><div class="fx" id="fx" tabindex="0" aria-label="Fotos de bolos"></div></section>
+<section class="his" id="historia"><div class="fo"><img src="img/chef.webp" width="1000" height="1615" alt="Alan, confeiteiro da AD, com uma guirlanda red velvet nas mãos" loading="lazy"></div>
+<div class="tx"><p>Antes dos bolos, o Alan foi</p><ul class="of" id="of"><li>agricultor</li><li>servente de pedreiro</li><li>pintor</li><li>mecânico</li><li>lavador de carro</li></ul><p class="sc cf">Confeiteiro</p>
+<p>Ele não estudou para isso nem imaginava que seria a sua profissão. Descobriu o dom, começou a AD com a Dayane e, em julho de 2026, a confeitaria fez 5 anos.</p>
+<blockquote>“Um sonho de Deus, se cumprindo nas nossas vidas.”<cite>Alan e Dayane, no Instagram da AD</cite></blockquote></div></section>
+<section class="rec"><h2>Recado de quem já <span class="sc">provou</span></h2><div class="bl"><p>Não consegui bater fotos para postar porque a vontade era maior. 1 ano sem comer as delícias de vocês, eu estava louca de saudades.</p><p>O bolo estava espetacular de lindo e gostoso. Os doces e salgados também, obrigada vocês!</p><p>Nossa senhora da TPM, pra que eu fui conhecer essa delícia?</p><p>Nunca erra nesse chocotone, ave Maria, uma delícia. Arrasando como sempre, parabéns!</p></div><small>Mensagens de clientes publicadas nos destaques do Instagram @adconfeitaria__.</small></section>
+<section class="com" id="pedir"><div><h2>Como <span class="sc">pedir</span></h2><div class="av"><span><img src="img/c-voces.webp" width="300" height="300" alt="" loading="lazy"></span><p>Recebeu? Poste e marque @adconfeitaria__. As formiguinhas adoram aparecer.</p></div></div>
+<dl><div><dt>Delivery do dia</dt><dd>Terça a domingo, das 14h30 às 19h. Entrega em 30 a 40 minutos. Pedido abaixo de R$ 20 tem taxa de R$ 1.</dd></div>
+<div><dt>Bolos e festas</dt><dd>Peça com pelo menos 48 horas. Bolo de última hora depende da agenda.</dd></div>
+<div><dt>Sobremesas e chocotones</dt><dd>Peça com pelo menos 24 horas.</dd></div>
+<div><dt>Confirmação</dt><dd>Encomendas são confirmadas com sinal de 50%. Se cancelar, o valor vira crédito para a próxima.</dd></div>
+<div><dt>Entrega e retirada</dt><dd>Entregamos encomendas em São Miguel do Gostoso, com taxa a consultar. Para as cidades vizinhas, só retirada. Bolos ficam prontos a partir das 9h.</dd></div>
+<div><dt>O que vai com o bolo</dt><dd>Caixa de transporte e base. O topo não está incluso.</dd></div>
+<div><dt>Pagamento</dt><dd>Pix, débito sem taxa e crédito com a taxa da maquininha.</dd></div></dl></section>
+</main>
+<footer class="rod"><svg class="fita" viewBox="0 0 1440 170" aria-hidden="true"><path d="M0 0H1440V52C1200 176 860 128 640 78 420 28 180 10 0 78Z" fill="#fff7ec"/><path d="M0 78C180 10 420 28 640 78 860 128 1200 176 1440 52V96C1200 200 860 150 640 98 420 48 180 36 0 118Z" fill="url(#go)"/><path d="M0 128C200 58 430 76 650 122 880 170 1210 206 1440 116" fill="none" stroke="url(#go)" stroke-width="3"/></svg>
+<h2 class="sc gold">Gostoso é aqui</h2><a class="bt o" href="#cardapio">Fazer meu pedido</a>
+<div class="dd"><a href="https://wa.me/5584991731049" target="_blank" rel="noopener">WhatsApp (84) 99173-1049</a><a href="https://www.instagram.com/adconfeitaria__/" target="_blank" rel="noopener">Instagram @adconfeitaria__</a><span>São Miguel do Gostoso, RN</span></div>
+<p class="pv">Prévia feita pela SiteFiel como proposta; não é o site oficial. Cardápio, preços, fotos e mensagens copiados do Instagram e do catálogo de WhatsApp da AD em 25/12/2026.</p></footer>
+<dialog id="esc" aria-labelledby="et"><button class="fch" type="button" aria-label="Fechar"></button><div class="ft"><img alt=""></div><form><h3 id="et"></h3><p></p><div class="ops"></div><p class="er" role="alert"></p><div class="pe2"><div class="qt"><button type="button" aria-label="Diminuir">−</button><output>1</output><button type="button" aria-label="Aumentar">+</button></div><button class="bt v" type="submit"></button></div></form></dialog>
+<dialog id="bag" aria-labelledby="bt"><button class="fch" type="button" aria-label="Fechar"></button><div class="cor2"><h3 id="bt">Seu pedido</h3><div id="its"></div></div><div class="fim" id="fim"></div></dialog>
+<div class="oi" id="oi" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
