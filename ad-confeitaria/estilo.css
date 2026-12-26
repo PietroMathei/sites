@@ -39,7 +39,8 @@ h2{font-size:clamp(38px,5.6vw,84px);letter-spacing:-.022em}
 .hero h1{position:absolute;left:0;right:0;top:max(7svh,60px);text-align:center;font-size:min(31vw,56svh);white-space:nowrap}
 .hero h1 span{display:block;padding:.1em .12em .2em}
 .hero h1 small{position:absolute;right:4.5vw;bottom:-.16em;font-size:.31em;color:#fff1d9;line-height:1}
-.hero .prod{position:absolute;left:50%;bottom:max(3.5svh,24px);width:min(46vw,80svh);margin-left:calc(min(46vw,80svh)*-.52);will-change:transform;filter:drop-shadow(0 50px 40px #1c0008aa)}
+.hero .prod{position:absolute;left:50%;bottom:max(3.5svh,24px);width:min(46vw,80svh);margin-left:calc(min(46vw,80svh)*-.52);will-change:transform}
+.hero .prod:before{content:"";position:absolute;left:4%;right:2%;bottom:-13%;height:42%;background:radial-gradient(closest-side,#170007cc,#17000766 55%,#17000700)}.hero .prod img{position:relative}
 .hero .fo{position:absolute;right:max(3vw,20px);bottom:max(4svh,24px);width:min(10.5vw,21svh);will-change:transform}
 .hero .tx{position:absolute;left:var(--m);bottom:max(3.5svh,22px);width:min(310px,24vw)}
 .hero .tx p{font-size:18px;line-height:1.35;margin-bottom:16px}
@@ -58,7 +59,8 @@ h2{font-size:clamp(38px,5.6vw,84px);letter-spacing:-.022em}
 .it{position:absolute;inset:0;visibility:hidden}
 .it .nm{position:absolute;left:0;right:0;top:max(8svh,64px);text-align:center;font-size:min(24vw,44svh);white-space:nowrap;pointer-events:none;will-change:transform}
 .it .im{position:absolute;left:50%;top:63%;width:min(44vw,76svh);margin-left:calc(min(44vw,76svh)*-.5);will-change:transform}
-.it .im img{width:100%;transform:translateY(-50%);filter:drop-shadow(0 46px 34px #2a000855)}
+.it .im img{width:100%;position:relative;transform:translateY(-50%)}
+.it .im:before{content:"";position:absolute;left:2%;right:2%;top:0;height:min(15vw,26svh);background:radial-gradient(closest-side,#2a000873,#2a000838 55%,#2a000800)}
 .it .bx{position:absolute;left:var(--m);bottom:23svh;width:min(310px,25vw);will-change:transform,opacity}
 .it .bx p{font-size:19px;line-height:1.4;margin-bottom:6px}
 .it .pr{position:absolute;right:var(--m);bottom:23svh;text-align:right;will-change:transform,opacity}
