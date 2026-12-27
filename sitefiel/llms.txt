@@ -1,12 +1,39 @@
 # SiteFiel
 
-> Criação de sites e sistemas para pequenas empresas e comércios locais. Atende Laguna, Florianópolis, São José e Palhoça, em Santa Catarina, e todo o Brasil a distância.
+> Criação de sites e sistemas para pequenas empresas e comércios locais, com pedidos, agendamentos e catálogo direto no WhatsApp do negócio, sem comissão por pedido. Atende de perto Laguna, Florianópolis, São José e Palhoça, em Santa Catarina, e todo o Brasil a distância.
 
-- Planos: Essencial R$ 497, Profissional R$ 897, Completo R$ 1.497 (pagamento único), mais R$ 49 por mês de hospedagem e suporte.
-- Funções: pedidos e agendamento pelo WhatsApp, catálogo, cupons, programa de fidelidade, painel de pedidos, QR code e Pacote Google.
+## Quem somos
 - Fundador e CEO: Pietro Mathei
 - Contato: WhatsApp (48) 99625-6255, sitefieloficial@gmail.com
+- Instagram e TikTok: @sitefiel
+
+## Para quem
+- Restaurantes, lanchonetes e pizzarias: cardápio com fotos e pedido pronto no WhatsApp
+- Sorveterias e docerias: monte o copo, com o preço somando na hora
+- Barbearias, salões e estúdios: pedido de agendamento com serviço e horário
+- Mercados, lojas, farmácias e redes: catálogo, ofertas e várias unidades
+- Pousadas e serviços: fotos e pedido de reserva ou orçamento
+- Arquitetos, fotógrafos e advogados: apresentação dos trabalhos
+
+## Preços
+- Essencial: R$ 497 em pagamento único, ou R$ 69 por mês sem entrada. Site completo, cardápio ou serviços, horário, mapa e domínio próprio
+- Profissional: R$ 897 em pagamento único, ou R$ 99 por mês sem entrada. Inclui pedidos ou agendamentos no WhatsApp, comanda e cupons
+- Completo: R$ 1.497 em pagamento único, ou R$ 149 por mês sem entrada. Inclui painel de pedidos, programa de fidelidade e QR code
+- No pagamento único há mais R$ 49 por mês de hospedagem, suporte e até 3 pequenos ajustes
+- Os planos sem entrada têm prazo mínimo de 12 meses
+- Premium, site em 3D: serviço à parte, com preço na página própria
+
+## Como funciona
+1. O cliente escolhe o que quer e manda logo, fotos e informações pelo WhatsApp
+2. A SiteFiel monta o site e revisa preço, horário e itens
+3. O site entra no ar no domínio do cliente. Sites simples em até 48 horas depois de recebidas as fotos e informações
+
+## Dúvidas comuns
+- O domínio é registrado em nome do negócio do cliente e continua sendo dele se sair
+- Não é um criador de sites para montar sozinho: a SiteFiel faz e cuida
+- Há 7 dias para desistir da contratação, conforme os Termos de Uso
 
 ## Páginas
-- [Início e configurador com preço na hora](https://sitefiel.com.br/)
-- [Exemplos de sites](https://sitefiel.com.br/exemplos/)
+- [Início, planos e configurador com preço na hora](https://sitefiel.com.br/)
+- [Exemplos de sites por ramo](https://sitefiel.com.br/exemplos/)
+- [Sites Premium em 3D](https://sitefiel.com.br/premium/)
