@@ -103,6 +103,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .ck-sub:first-child{margin-top:0}
 .ck.ent .so-ret,.ck:not(.ent) .so-ent{display:none}
 #ck-casq{margin-top:14px}
+.ck .junto{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border-radius:14px;background:var(--sun2);color:var(--navy);font-size:13px;line-height:1.35;cursor:pointer}
+.ck .junto[hidden],.ck:not(.ent) .junto{display:none}
+.ck .junto img{width:48px;height:48px;border-radius:10px;object-fit:cover;flex:none}
+.ck .junto span{font-weight:400;flex:1;min-width:0}
+.junto b{display:block;font-size:14.5px}
+.junto strong{white-space:nowrap;font-size:14.5px}
+.ck .junto input{padding:0;width:22px;height:22px;flex:none;margin:0;accent-color:var(--navy)}
+.ck .junto-b{margin:14px 0;cursor:default}
+.ck .junto-b .add{background:var(--navy);color:#fff}
 .seg.seg-c button{border-color:var(--navy);color:var(--navy);min-height:48px}
 .seg.seg-c button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .como-d{font-size:14.5px;color:var(--navy);margin-top:10px}
@@ -193,6 +202,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
      <div class="pote-h"><img src="https://images.unsplash.com/photo-1629385744299-74b9cf013f52?auto=format&fit=crop&w=200&q=80" alt=""><div><b>Escolha como quer e os sabores</b><span id="p-como"></span></div></div>
      <div class="psz"><label for="p-size">Opção</label><select id="p-size"></select></div>
      <div class="r" id="p-fl"></div>
+     <label class="junto so-ent"><input type="checkbox" id="p-casq"><img src="https://images.unsplash.com/photo-1559703248-dcaaec9fab78?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.5&amp;fp-y=.58&amp;fp-z=1.12&amp;w=300&amp;h=300&amp;q=80" alt="" loading="lazy"><span><b>Vai uma casquinha junto?</b>Sem sorvete, pra acompanhar</span><strong>+ R$ 2,00</strong></label>
      <button class="addp" id="p-add" type="button">Adicionar sorvete</button>
     </div>
     <div class="so-ent" id="ck-casq"></div>
@@ -204,6 +214,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <aside class="bag" aria-live="polite">
    <h3>Seu pedido</h3>
    <ul id="bag-list"></ul><p class="empty" id="bag-empty">Nada por aqui ainda. Escolha ao lado.</p>
+   <div class="junto junto-b" id="sug" hidden><img src="https://images.unsplash.com/photo-1559703248-dcaaec9fab78?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.5&amp;fp-y=.58&amp;fp-z=1.12&amp;w=300&amp;h=300&amp;q=80" alt="" loading="lazy"><span><b>Que tal uma casquinha?</b>Sem sorvete, +&nbsp;R$&nbsp;2,00</span><button type="button" class="add" id="sug-ok" aria-label="Adicionar casquinha sem sorvete">Adicionar</button></div>
    <div class="seg" role="group" aria-label="Entrega ou retirada"><button type="button" id="m-ent" aria-pressed="true">Entrega</button><button type="button" id="m-ret" aria-pressed="false">Retirar</button></div>
    <div id="ent-box">
     <label for="c-end">Endereço</label><input id="c-end" autocomplete="street-address" placeholder="Rua, número, bairro, referência">
@@ -225,7 +236,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 var PHONE='5548992169803';
 var FLAV=["Chocolate", "Butiá", "Coco", "Morango", "Flocos", "Baunilha", "Iogurte grego", "Ninho trufado", "Chocolate diet", "Morango diet", "Maracujá"];
 var FEE=3;var CUPONS={'TESTE5':{tipo:'valor',v:5,ate:'2027-12-31',nome:'cupom de teste'}};var cup=null;
-var CASQ='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="#fff1cc"/><path d="M25 28 40 70 55 28Z" fill="#e2a04f"/><path d="M29 39 47 50M33 50l11 8M51 39 33 50M47 50l-11 8M31 28l20 11M49 28 29 39" stroke="#b87428" stroke-width="2"/><rect x="21" y="19" width="38" height="11" rx="4" fill="#cf8a39"/></svg>');
+var CASQ='https://images.unsplash.com/photo-1559703248-dcaaec9fab78?auto=format&fit=crop&crop=focalpoint&fp-x=.5&fp-y=.58&fp-z=1.12&w=300&h=300&q=80';
 var bag=[],mode='ent';
 function brl(v){return 'R$ '+v.toFixed(2).replace('.',',')}
 function $(i){return document.getElementById(i)}
@@ -251,13 +262,14 @@ function opt(sel,arr,fn){arr.forEach(function(x){var o=document.createElement('o
 var S=[];function soLoja(n){return /^(Casquinha ·|Tigela)/.test(n)}
 function tam(){var z=$('p-size'),old=S[z.selectedIndex],i;S=A.sorv.filter(function(p){return mode=='ret'||!soLoja(p[0])});z.innerHTML='';opt(z,S,function(p){return p[0]+' · '+brl(p[1])+(p[2]?' (diet '+brl(p[2])+')':'')});i=old?S.indexOf(old):0;z.selectedIndex=i<0?0:i;if(S[z.selectedIndex]!==old)fl()}
 function fl(){var p=S[$('p-size').selectedIndex],w=$('p-fl');w.innerHTML='';for(var i=0;i<p[3];i++){var d=document.createElement('div');d.innerHTML='<label for="pf'+i+'">'+(p[3]>1?(i+1)+'º sabor':'Sabor')+'</label><select id="pf'+i+'"></select>';w.appendChild(d);opt(d.querySelector('select'),A.flav);d.querySelector('select').selectedIndex=i%A.flav.length}}$('p-size').onchange=fl;
+var CN='Casquinha avulsa (sem sorvete)';function casq(){chg('sCasquinha sem sorvete',CN,2,1)}$('sug-ok').onclick=casq;
 simp($('ck-casq'),{n:'Casquinha sem sorvete',k:'Casquinha avulsa (sem sorvete)',p:2,d:'Vai separada. Peça o sorvete no copo ou no pote térmico.',i:CASQ});
 
-$('p-add').onclick=function(){var p=S[$('p-size').selectedIndex],f=[].slice.call($('p-fl').querySelectorAll('select')).map(function(x){return x.value}),dt=p[2]&&/diet/i.test(f.join());var n=p[0]+(dt?' diet':'')+' ('+f.join(' + ')+')';chg('p'+n,n,dt?p[2]:p[1],1)};
+$('p-add').onclick=function(){var p=S[$('p-size').selectedIndex],f=[].slice.call($('p-fl').querySelectorAll('select')).map(function(x){return x.value}),dt=p[2]&&/diet/i.test(f.join());var n=p[0]+(dt?' diet':'')+' ('+f.join(' + ')+')';chg('p'+n,n,dt?p[2]:p[1],1);if(mode=='ent'&&$('p-casq').checked)casq();$('p-casq').checked=false};
 function chg(id,name,price,d){var it=bag.find(function(x){return x.id==id});if(!it){if(d<0)return;it={id:id,name:name,price:price,q:0};bag.push(it)}it.q+=d;if(it.q<=0)bag=bag.filter(function(x){return x!==it});render()}
 function render(){var ul=$('bag-list');ul.innerHTML='';var sub=0;
 bag.forEach(function(it){sub+=it.q*it.price;var li=document.createElement('li');li.innerHTML='<span>'+it.q+'x '+it.name+(mode=='ent'&&soLoja(it.name)?' <em class="so-loja">Só para retirar na loja</em>':'')+' <button type="button">remover</button></span><span>'+brl(it.q*it.price)+'</span>';li.querySelector('button').onclick=function(){bag=bag.filter(function(x){return x!==it});render()};ul.appendChild(li)});
-$('bag-empty').hidden=bag.length>0;
+$('bag-empty').hidden=bag.length>0;$('sug').hidden=mode!='ent'||!bag.some(function(x){return /^[ap]/.test(x.id)&&!soLoja(x.name)})||bag.some(function(x){return x.name=='Casquinha avulsa (sem sorvete)'});
 
 var fee=mode=='ent'?FEE:0;var desc=0;if(cup&&sub>0){desc=cup.tipo=='pct'?sub*cup.v/100:Math.min(cup.v,sub)}$('t-dline').hidden=!desc;if(desc){$('t-dlab').textContent='Cupom '+cup.code;$('t-desc').textContent='- '+brl(desc)}
 $('t-sub').textContent=brl(sub);$('t-ent').textContent=mode=='ret'?'Retirada':brl(fee);$('t-tot').textContent=brl(sub+fee-desc);return{sub:sub,fee:fee,desc:desc}}
