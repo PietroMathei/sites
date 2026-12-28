@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self'; frame-src https://www.google.com; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>JS Centro Automotivo | Oficina em Camboriú e BC</title>
+<meta name="description" content="Diga o que o carro está fazendo e peça horário no WhatsApp.">
+<meta name="theme-color" content="#101c2c">
+<meta property="og:title" content="JS Centro Automotivo | Oficina em Camboriú e BC">
+<meta property="og:description" content="Diga o que o carro está fazendo e peça horário no WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pietromathei.github.io/sites/js-centro-automotivo/">
+<meta property="og:image" content="https://pietromathei.github.io/sites/js-centro-automotivo/og.jpg">
+<style>@font-face{font-family:T;src:url(titulo.woff2) format('woff2');font-display:swap}@font-face{font-family:B;src:url(texto.woff2) format('woff2');font-display:swap}@font-face{font-family:B;font-weight:700;src:url(texto-b.woff2) format('woff2');font-display:swap}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}body{font-family:B,system-ui,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}h1,h2,h3{font-family:T,system-ui,sans-serif;font-weight:400;line-height:1.05}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}svg{display:block;max-width:100%}fieldset{border:0;min-width:0}legend{font-weight:700;margin-bottom:8px}:focus-visible{outline:3px solid var(--foco);outline-offset:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:B,system-ui,sans-serif}:root{--f:#101c2c;--p:#182a41;--t:#eef3f8;--a:#ffb627;--s:#a9bbd0;--foco:#5ee2ff}
+body{background:var(--f);color:var(--t)}
+.w{max-width:980px;margin:0 auto;padding:0 18px}
+header.w{padding:24px 18px 4px;text-align:center}
+h1{font-size:clamp(2rem,9vw,4.4rem);text-transform:none;letter-spacing:-.01em}
+header p{color:var(--s);margin:6px 0 14px}
+.cta{display:block;background:var(--a);color:#14100a;text-decoration:none;text-align:center;font-weight:700;font-size:1.06rem;padding:16px 20px;border-radius:12px;max-width:440px;margin:0 auto}
+.painel{margin:18px auto 0;background:radial-gradient(120% 130% at 50% 100%,#24405f,#0a121e 70%);border-radius:48% 48% 22px 22px/34% 34% 22px 22px;padding:44px 12px 16px;max-width:760px}
+.painel p{text-align:center;font-weight:700;margin-bottom:12px}
+.luzes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:700px){.luzes{grid-template-columns:repeat(6,1fr)}}
+.luzes button{background:#0a121e;border:2px solid #2c4463;border-radius:14px;padding:10px 4px;color:#7289a6;font-weight:700;font-size:.8rem;line-height:1.2}
+.luzes svg{width:40px;height:40px;margin:0 auto 5px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.luzes button[aria-pressed=true]{color:var(--a);border-color:var(--a);box-shadow:0 0 18px #ffb62766 inset}
+section{padding:40px 0 0}
+h2{font-size:clamp(1.6rem,6vw,2.4rem);margin-bottom:14px}
+.pedido{display:grid;gap:20px}
+@media(min-width:780px){.pedido{grid-template-columns:1fr 1fr;align-items:start}}
+label{display:block;font-weight:700;margin-bottom:14px}
+input,select{width:100%;margin-top:5px;padding:13px;border-radius:10px;border:2px solid #34507a;background:var(--p);color:var(--t)}
+.os{background:var(--t);color:#101c2c;border-radius:16px;padding:18px}
+pre{margin-bottom:16px}
+.serv{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.serv li{background:var(--p);padding:10px 14px;border-radius:40px}
+footer.w{padding:44px 18px 36px;color:var(--s)}
+.aviso{font-size:.84rem;margin-top:20px}</style>
+</head>
+<body>
+<header class="w">
+<h1>JS Centro Automotivo</h1>
+<p>Oficina na Santo Amaro, 1435. Atende Camboriú e Balneário Camboriú.</p>
+<a class="cta" href="#pedido">Pedir horário na oficina</a>
+<div class="painel"><p>O que teu carro está fazendo? Acende a luz.</p><div class="luzes" id="luzes"></div></div>
+</header>
+<main class="w">
+<section id="pedido"><h2>Teu pedido</h2>
+<div class="pedido">
+<form onsubmit="return false">
+<label>Modelo e ano do carro<input id="carro" maxlength="50"></label>
+<label>Quando pode levar<select id="quando"><option>O quanto antes</option><option>Esta semana</option><option>Semana que vem</option></select></label>
+<label>Período<select id="periodo"><option>De manhã</option><option>De tarde</option><option>Tanto faz</option></select></label>
+<label>Teu nome<input id="nome" maxlength="40" autocomplete="name"></label>
+<label>Quer contar mais alguma coisa?<input id="obs" maxlength="160"></label>
+</form>
+<div class="os"><pre id="previa" aria-live="polite"></pre><a class="cta" id="enviar" target="_blank" rel="noopener">Mandar no WhatsApp</a></div>
+</div></section>
+<section><h2>Serviços da oficina</h2>
+<ul class="serv"><li>Freio e suspensão</li><li>Troca de óleo</li><li>Bateria</li><li>Ar condicionado</li><li>Correia dentada</li><li>Injeção eletrônica</li><li>Motor</li><li>Câmbio</li><li>Arranque e alternador</li><li>Direção hidráulica</li><li>Escapamento</li><li>Travas e vidros elétricos</li><li>Som</li><li>Rastreador</li></ul></section>
+</main>
+<footer class="w"><p><strong>JS Centro Automotivo</strong></p><p>Santo Amaro, 1435</p><p><a href="tel:+5547999925213">(47) 99992-5213</a></p><p class="aviso">Prévia feita pela SiteFiel como proposta; não é o site oficial.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
