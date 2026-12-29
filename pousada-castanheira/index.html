@@ -22,7 +22,7 @@ header .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-b
 header strong{font-family:T,Georgia,serif;font-size:1.3rem;line-height:1.15}
 header span{display:block;font:400 .82rem/1.3 B,sans-serif;color:#cfe3d5}
 .capa{background:var(--mar);position:relative}
-.capa img{width:100%;height:34vh;min-height:210px;max-height:460px;object-fit:cover}
+.capa img{width:100%;height:44vh;min-height:260px;max-height:520px;object-fit:cover}
 .capa.sem,.selo.sem{display:none}
 .chamada{background:var(--pinho);color:#fff;border-radius:0 0 50% 50%/0 0 34px 34px;padding:22px 0 44px}
 .chamada h1{font-size:clamp(2rem,8vw,3.6rem);max-width:15ch}
@@ -43,12 +43,22 @@ legend,label.r{font-weight:600;display:block;margin-bottom:8px}
 input[type=date],input[type=text],textarea{width:100%;font:400 1rem B,sans-serif;padding:13px;border:2px solid var(--folha);border-radius:10px;background:#fff;color:var(--tinta)}
 .datas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}.datas>div{min-width:0}
 input[type=range]{width:100%;accent-color:var(--pinho);height:34px}
-.lotacao{background:#fff;border-radius:22px;padding:20px}
-.num{font:700 3rem/1 T,Georgia,serif;color:var(--mar)}
-.grade{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:14px 0}
+.lotacao{background:#fff;border-radius:22px;padding:20px}@media(min-width:860px){.lotacao{position:sticky;top:20px}}
+.lotacao h3{font-size:1.4rem;color:var(--pinho);margin-bottom:10px}
+.gente{background:#fff;border-radius:22px;padding:20px;margin-bottom:22px}
+.conta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.conta button{width:58px;height:58px;border-radius:50%;border:0;background:var(--pinho);color:#fff;font:600 1.9rem/1 B,sans-serif;cursor:pointer;touch-action:manipulation;flex:none}
+.conta button:disabled{opacity:.3}
+.conta div{text-align:center}
+.conta input#qtd{display:block;width:130px;border:0;border-bottom:2px solid var(--folha);border-radius:0;padding:0;background:none;text-align:center;max-width:100%;font:700 4.4rem/1.1 T,Georgia,serif;font-variant-numeric:lining-nums;color:var(--mar)}
+.conta small{font-size:1rem}
+.regua{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:12px}
+.rap{gap:6px}.rap button{flex:1;min-width:0;padding:0;min-height:46px;font:600 1rem B,sans-serif;border:2px solid var(--folha);background:#fff;color:var(--tinta);border-radius:30px;cursor:pointer}
+.rap button.on{background:var(--mar);border-color:var(--mar);color:#fff}
+.grade{display:grid;grid-template-columns:repeat(18,1fr);gap:4px;margin:16px 0 0}
 .grade i{aspect-ratio:1;border-radius:50%;background:#dbe8de;transition:background .2s}
 .grade i.on{background:var(--pinho)}
-.resumo{white-space:pre-line;background:var(--nevoa);border-radius:12px;padding:14px;font-size:.9rem;margin:6px 0 14px}
+.resumo{white-space:pre-line;overflow-wrap:anywhere;background:var(--nevoa);border-radius:12px;padding:14px;font-size:1rem;margin:6px 0 14px}
 .lotacao .btn{width:100%}
 .erro{color:#a3261b;font-weight:600;min-height:1.6em}
 .espaco{list-style:none;display:grid;gap:0;margin-top:16px}
@@ -79,17 +89,19 @@ footer{background:var(--pinho);color:#cfe3d5;font-size:.82rem;padding:24px 0 30p
 <form id="form" class="plano" novalidate style="margin-top:22px">
 <div>
 <fieldset><legend>O que vocês vão fazer?</legend><div class="ops"><label><input type="radio" name="tipo" value="Excursão" checked><span>Excursão</span></label><label><input type="radio" name="tipo" value="Casamento"><span>Casamento</span></label><label><input type="radio" name="tipo" value="Aniversário"><span>Aniversário</span></label><label><input type="radio" name="tipo" value="Evento de empresa"><span>Evento de empresa</span></label><label><input type="radio" name="tipo" value="Família ou amigos"><span>Família ou amigos</span></label></div></fieldset>
-<label class="r" for="pessoas">Quantas pessoas?</label>
-<input type="range" id="pessoas" min="1" max="90" value="30">
-<div class="datas" style="margin-top:14px"><div><label class="r" for="ida">Chegada</label><input type="date" id="ida"></div><div><label class="r" for="volta">Saída</label><input type="date" id="volta"></div></div>
+<div class="gente"><label class="r" for="qtd">Quantas pessoas?</label>
+<div class="conta"><button type="button" id="menos" aria-label="Uma pessoa a menos">&minus;</button><div><input type="text" id="qtd" inputmode="numeric" maxlength="2" value="30" autocomplete="off"><small>pessoas</small></div><button type="button" id="mais" aria-label="Uma pessoa a mais">+</button></div>
+<input type="range" id="pessoas" min="1" max="90" value="30" aria-label="Arraste para escolher quantas pessoas">
+<div class="regua" aria-hidden="true"><span>1</span><span>até 90</span></div>
+<div class="ops rap" role="group" aria-label="Escolha rápida"><button type="button" data-n="10">10</button><button type="button" data-n="20">20</button><button type="button" data-n="40">40</button><button type="button" data-n="60">60</button><button type="button" data-n="90">90</button></div>
+<div class="grade" id="grade" aria-hidden="true"></div></div>
+<div class="datas"><div><label class="r" for="ida">Chegada</label><input type="date" id="ida"></div><div><label class="r" for="volta">Saída</label><input type="date" id="volta"></div></div>
 <fieldset><legend>O que querem usar?</legend><div class="ops"><label><input type="checkbox" name="uso" value="Cozinha"><span>Cozinha</span></label><label><input type="checkbox" name="uso" value="Refeitório"><span>Refeitório</span></label><label><input type="checkbox" name="uso" value="Quiosques"><span>Quiosques</span></label><label><input type="checkbox" name="uso" value="Pergolado"><span>Pergolado</span></label><label><input type="checkbox" name="uso" value="Área verde"><span>Área verde</span></label></div></fieldset>
 <label class="r" for="nome">Seu nome</label><input type="text" id="nome" maxlength="60" autocomplete="name">
 <label class="r" for="obs" style="margin-top:16px">Alguma dúvida? (opcional)</label><textarea id="obs" rows="3" maxlength="300"></textarea>
 </div>
 <div class="lotacao">
-<div><span class="num" id="qtd">30</span> de até 90 pessoas</div>
-<div class="grade" id="grade" aria-hidden="true"></div>
-<p><strong>Sua mensagem</strong></p>
+<h3>Confere o pedido</h3>
 <p class="resumo" id="resumo"></p>
 <p class="erro" id="erro" role="alert"></p>
 <button class="btn" type="submit">Enviar no WhatsApp</button>
@@ -115,5 +127,5 @@ footer{background:var(--pinho);color:#cfe3d5;font-size:.82rem;padding:24px 0 30p
 </div></section>
 </main>
 <footer><div class="wrap">Prévia feita pela SiteFiel como proposta; não é o site oficial.</div></footer>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body></html>
