@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self'; frame-src https://www.google.com; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#123f2c">
+<title>Pousada Castanheira | Grupos e eventos na Meia Praia, Itapema</title>
+<meta name="description" content="Espaço para grupos de até 90 pessoas na Meia Praia. Monte o pedido do seu grupo e mande no WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pousada Castanheira | Grupos e eventos na Meia Praia, Itapema">
+<meta property="og:description" content="Espaço para grupos de até 90 pessoas na Meia Praia. Monte o pedido do seu grupo e mande no WhatsApp.">
+<meta property="og:image" content="https://pietromathei.github.io/sites/pousada-castanheira/og.jpg">
+<style>@font-face{font-family:T;src:url(titulo.woff2);font-display:swap}@font-face{font-family:B;src:url(texto.woff2);font-weight:400;font-display:swap}@font-face{font-family:B;src:url(texto-b.woff2);font-weight:600 700;font-display:swap}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}img{display:block;max-width:100%}:focus-visible{outline:3px solid var(--foco);outline-offset:3px}[hidden]{display:none!important}:root{--pinho:#123f2c;--mar:#0c647f;--nevoa:#eef5f0;--sol:#f4c24b;--tinta:#10261c;--folha:#a9cbb0;--foco:#e06a1b}
+body{font-family:B,system-ui,sans-serif;background:var(--nevoa);color:var(--tinta);line-height:1.6;font-size:16px}
+h1,h2,h3{font-family:T,Georgia,serif;line-height:1.1}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--pinho);color:#fff}
+header .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.selo{background:var(--folha);border-radius:50%;width:56px;height:56px;display:grid;place-items:center;overflow:hidden;flex:none;padding:4px}
+header strong{font-family:T,Georgia,serif;font-size:1.3rem;line-height:1.15}
+header span{display:block;font:400 .82rem/1.3 B,sans-serif;color:#cfe3d5}
+.capa{background:var(--mar);position:relative}
+.capa img{width:100%;height:34vh;min-height:210px;max-height:460px;object-fit:cover}
+.capa.sem,.selo.sem{display:none}
+.chamada{background:var(--pinho);color:#fff;border-radius:0 0 50% 50%/0 0 34px 34px;padding:22px 0 44px}
+.chamada h1{font-size:clamp(2rem,8vw,3.6rem);max-width:15ch}
+.chamada p{margin:10px 0 18px;max-width:46ch;color:#dbeadf}
+.btn{display:inline-block;background:var(--sol);color:var(--tinta);font:600 1.05rem B,sans-serif;border:0;border-radius:40px;padding:15px 26px;text-decoration:none;cursor:pointer;text-align:center}
+section{padding:46px 0}
+h2{font-size:clamp(1.7rem,6vw,2.4rem);color:var(--pinho);margin-bottom:8px}
+.plano{display:grid;gap:26px}
+@media(min-width:860px){.plano{grid-template-columns:1.15fr .85fr;align-items:start}}
+fieldset{border:0;margin-bottom:20px}
+legend,label.r{font-weight:600;display:block;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{position:relative}
+.ops input{position:absolute;opacity:0;inset:0;width:100%;cursor:pointer}
+.ops span{display:block;border:2px solid var(--folha);background:#fff;border-radius:30px;padding:9px 16px}
+.ops input:checked+span{background:var(--mar);border-color:var(--mar);color:#fff}
+.ops input:focus-visible+span{outline:3px solid var(--foco);outline-offset:2px}
+input[type=date],input[type=text],textarea{width:100%;font:400 1rem B,sans-serif;padding:13px;border:2px solid var(--folha);border-radius:10px;background:#fff;color:var(--tinta)}
+.datas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}.datas>div{min-width:0}
+input[type=range]{width:100%;accent-color:var(--pinho);height:34px}
+.lotacao{background:#fff;border-radius:22px;padding:20px}
+.num{font:700 3rem/1 T,Georgia,serif;color:var(--mar)}
+.grade{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:14px 0}
+.grade i{aspect-ratio:1;border-radius:50%;background:#dbe8de;transition:background .2s}
+.grade i.on{background:var(--pinho)}
+.resumo{white-space:pre-line;background:var(--nevoa);border-radius:12px;padding:14px;font-size:.9rem;margin:6px 0 14px}
+.lotacao .btn{width:100%}
+.erro{color:#a3261b;font-weight:600;min-height:1.6em}
+.espaco{list-style:none;display:grid;gap:0;margin-top:16px}
+.espaco li{padding:14px 0;border-bottom:2px dotted var(--folha)}
+@media(min-width:760px){.espaco{grid-template-columns:1fr 1fr;column-gap:34px}}
+.galeria{columns:2;column-gap:10px;margin-top:18px}
+@media(min-width:860px){.galeria{columns:3}}
+figure{break-inside:avoid;margin-bottom:10px}
+figure img{width:100%;border-radius:16px}
+figcaption{font-size:.82rem;padding:4px 4px 0}
+.onde{background:var(--mar);color:#fff}
+.onde h2{color:#fff}
+.onde a{color:#fff}
+footer{background:var(--pinho);color:#cfe3d5;font-size:.82rem;padding:24px 0 30px}</style>
+</head>
+<body>
+<header><div class="wrap"><div class="selo"><img src="https://static.wixstatic.com/media/f27847_3a09d833f1c8426b9a1440e93594273d~mv2.png/v1/fill/w_303,h_209,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Castanheira_Vector_edited.png" alt="Logo da Pousada Castanheira"></div><div><strong>Pousada Castanheira</strong><span>Meia Praia, Itapema</span></div></div></header>
+<div class="capa"><img src="https://static.wixstatic.com/media/f27847_0dca39c6166f43dab60152408b3d465c~mv2.jpg/v1/fill/w_960,h_540,al_c,q_85,enc_avif,quality_auto/f27847_0dca39c6166f43dab60152408b3d465c~mv2.jpg" alt="A Pousada Castanheira"></div>
+<div class="chamada"><div class="wrap">
+<h1>O verde e o mar em um só lugar</h1>
+<p>Hospedagem na Meia Praia com espaço para grupos de até 90 pessoas.</p>
+<a class="btn" href="#pedido">Montar o pedido do grupo</a>
+</div></div>
+<main>
+<section id="pedido"><div class="wrap">
+<h2>Vai trazer a turma?</h2>
+<p>Escolha abaixo e mande tudo de uma vez no WhatsApp. A pousada responde com a disponibilidade e o valor.</p>
+<form id="form" class="plano" novalidate style="margin-top:22px">
+<div>
+<fieldset><legend>O que vocês vão fazer?</legend><div class="ops"><label><input type="radio" name="tipo" value="Excursão" checked><span>Excursão</span></label><label><input type="radio" name="tipo" value="Casamento"><span>Casamento</span></label><label><input type="radio" name="tipo" value="Aniversário"><span>Aniversário</span></label><label><input type="radio" name="tipo" value="Evento de empresa"><span>Evento de empresa</span></label><label><input type="radio" name="tipo" value="Família ou amigos"><span>Família ou amigos</span></label></div></fieldset>
+<label class="r" for="pessoas">Quantas pessoas?</label>
+<input type="range" id="pessoas" min="1" max="90" value="30">
+<div class="datas" style="margin-top:14px"><div><label class="r" for="ida">Chegada</label><input type="date" id="ida"></div><div><label class="r" for="volta">Saída</label><input type="date" id="volta"></div></div>
+<fieldset><legend>O que querem usar?</legend><div class="ops"><label><input type="checkbox" name="uso" value="Cozinha"><span>Cozinha</span></label><label><input type="checkbox" name="uso" value="Refeitório"><span>Refeitório</span></label><label><input type="checkbox" name="uso" value="Quiosques"><span>Quiosques</span></label><label><input type="checkbox" name="uso" value="Pergolado"><span>Pergolado</span></label><label><input type="checkbox" name="uso" value="Área verde"><span>Área verde</span></label></div></fieldset>
+<label class="r" for="nome">Seu nome</label><input type="text" id="nome" maxlength="60" autocomplete="name">
+<label class="r" for="obs" style="margin-top:16px">Alguma dúvida? (opcional)</label><textarea id="obs" rows="3" maxlength="300"></textarea>
+</div>
+<div class="lotacao">
+<div><span class="num" id="qtd">30</span> de até 90 pessoas</div>
+<div class="grade" id="grade" aria-hidden="true"></div>
+<p><strong>Sua mensagem</strong></p>
+<p class="resumo" id="resumo"></p>
+<p class="erro" id="erro" role="alert"></p>
+<button class="btn" type="submit">Enviar no WhatsApp</button>
+</div>
+</form>
+</div></section>
+<section><div class="wrap">
+<h2>O que a pousada tem</h2>
+<ul class="espaco">
+<li><strong>Capacidade para até 90 pessoas</strong>, para excursões, casamentos e eventos.</li>
+<li><strong>Cozinha bem equipada</strong> e um amplo refeitório.</li>
+<li><strong>Refeitório com wi-fi e ar condicionado.</strong></li>
+<li><strong>Área verde</strong> com quiosques e pergolado para decorar a festa.</li>
+</ul>
+<div class="galeria"><figure><img src="https://static.wixstatic.com/media/f27847_1c7829c1c5204c5181589e24fde6be85~mv2.jpg/v1/fill/w_980,h_1225,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/f27847_1c7829c1c5204c5181589e24fde6be85~mv2.jpg" alt="A pousada" loading="lazy"><figcaption>A pousada</figcaption></figure><figure><img src="https://static.wixstatic.com/media/f27847_679142536db849efa36200c3f97f6b3f~mv2.jpg/v1/fill/w_980,h_552,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/f27847_679142536db849efa36200c3f97f6b3f~mv2.jpg" alt="Dormitório" loading="lazy"><figcaption>Dormitório</figcaption></figure><figure><img src="https://static.wixstatic.com/media/f27847_884065c2b0394282828060b862df3102~mv2.jpeg" alt="Banheiro" loading="lazy"><figcaption>Banheiro</figcaption></figure><figure><img src="https://static.wixstatic.com/media/f27847_948e0a27f04049aa876279a472bd81b5~mv2.jpg" alt="Pousada Castanheira" loading="lazy"><figcaption>Pousada Castanheira</figcaption></figure><figure><img src="https://static.wixstatic.com/media/f27847_7c821a3708884eba870b5c3b3ccb358a~mv2.jpg" alt="Quiosque decorado para o Natal" loading="lazy"><figcaption>Quiosque decorado para o Natal</figcaption></figure><figure><img src="https://static.wixstatic.com/media/f27847_6e4ab124f4094a1a9e89b30e2a9682c5~mv2.jpeg" alt="Festa junina" loading="lazy"><figcaption>Festa junina</figcaption></figure></div>
+</div></section>
+<section class="onde"><div class="wrap">
+<h2>Onde fica</h2>
+<p>Rua 262, 368, Meia Praia, Itapema (SC)</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Pousada+Castanheira+Rua+262+368+Itapema" target="_blank" rel="noopener">Abrir no mapa</a></p>
+<p style="margin-top:14px">WhatsApp: (47) 99191-2103<br>E-mail: pousadacastanheirasc@gmail.com<br><a href="https://www.instagram.com/pousadacastanheira_sc/" target="_blank" rel="noopener">@pousadacastanheira_sc</a></p>
+<p style="margin-top:18px"><a class="btn" href="https://wa.me/5547991912103?text=Oi%21%20Vim%20pelo%20site%20e%20queria%20saber%20sobre%20hospedagem." target="_blank" rel="noopener" style="color:#10261c">Chamar no WhatsApp</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">Prévia feita pela SiteFiel como proposta; não é o site oficial.</div></footer>
+<script src="app.js"></script>
+</body></html>
