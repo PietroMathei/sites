@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /comanda/
+Sitemap: https://solaresorveteria.com.br/sitemap.xml

@@ -1,0 +1,81 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LHZbKA/AVKuviqb0OAFj97APWB3wG6B+YmyzO1YTZl4='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comanda · Solare Sorveteria</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eceef4;color:#000;padding:20px}
+.bar{max-width:340px;margin:0 auto 14px;display:flex;gap:8px}
+.bar button{flex:1;padding:14px;border:0;border-radius:12px;background:#26306b;color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}
+.bar select{padding:12px;border-radius:12px;border:0;font:15px system-ui,sans-serif}
+.t{background:#fff;margin:0 auto;width:80mm;max-width:100%;padding:5mm 4mm;font-size:13px;line-height:1.35}
+.t.w58{width:58mm;font-size:11.5px}
+.c{text-align:center}
+.h{font-size:1.35em;font-weight:700;letter-spacing:.04em}
+.n{font-size:2.1em;font-weight:800;margin:2mm 0}
+.m{display:inline-block;border:2px solid #000;padding:1mm 3mm;font-weight:800;font-size:1.2em;margin-top:1mm}
+hr{border:0;border-top:1px dashed #000;margin:3mm 0}
+.it{display:flex;justify-content:space-between;gap:3mm;margin:1.5mm 0}.it span:last-child{white-space:nowrap}
+.it b{font-size:1.15em}
+.r{display:flex;justify-content:space-between}
+.tot{font-size:1.4em;font-weight:800}
+.lbl{font-weight:800}
+.obs{border:2px solid #000;padding:2mm;margin-top:2mm;font-weight:700}
+.conf{max-width:340px;margin:0 auto 14px;padding:12px 14px;border-radius:12px;font:600 15px/1.4 system-ui,sans-serif;background:#d9f0e2;color:#0d4a2b}.conf.ruim{background:#a3261b;color:#fff}.conf[hidden]{display:none}@media print{.conf{display:none}.conf.ruim{display:block;background:#fff;color:#000;border:3px solid #000;border-radius:0;margin:2mm}}
+.err{max-width:340px;margin:40px auto;font:16px system-ui,sans-serif;text-align:center;color:#444}
+@media print{
+ @page{margin:0;size:80mm auto}
+ body{background:#fff;padding:0}
+ .bar{display:none}
+ .t{width:auto;padding:2mm 3mm}
+}
+</style></head><body>
+<div class="bar"><button type="button" id="imp">🖨️ Imprimir comanda</button><select id="sz" aria-label="Largura da bobina"><option value="80">80 mm</option><option value="58">58 mm</option></select></div>
+<p class="conf" id="conf" role="status" hidden></p><div id="out"></div>
+<script>
+function brl(v){return 'R$ '+Number(v).toFixed(2).replace('.',',')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var o=document.getElementById('out');document.getElementById('imp').onclick=function(){print()};
+// confere os preços do pedido com o cardápio do site
+function pega(s,v){var i=s.indexOf('var '+v+'=');if(i<0)throw 0;i+=v.length+5;var n=0,q=false,j=i;for(;j<s.length;j++){var c=s[j];if(q){if(c=='\\')j++;else if(c=='"')q=false}else if(c=='"')q=true;else if(c=='['||c=='{')n++;else if((c==']'||c=='}')&&--n==0)break}return JSON.parse(s.slice(i,j+1))}
+function lista(t,ok){if(!t)return [];var a=t.split(', ');return a.every(function(x,i){return ok.indexOf(x)>=0&&a.indexOf(x)==i})?a:null}
+function certo(n,A,E,L,ret){var r=null;
+ A.func.forEach(function(z){if(n=='Tigela funcional '+z[0]+' 400 ml ('+z[2]+')')r=ret?z[1]:null});
+ [].concat(E.combo,E.pic,E.beb).forEach(function(z){if(n==(z.k||z.n))r=z.p});if(n=='Casquinha avulsa (sem sorvete)')r=2;
+ L.forEach(function(m){m[2].forEach(function(p,i){if(n=='Marmitão '+m[0]+' '+['500 ml','750 ml','1 litro'][i])r=p})});if(r!=null)return r;
+ if(!ret&&/^(Casquinha ·|Tigela)/.test(n))return null;
+ A.sorv.forEach(function(p){if(n.indexOf(p[0])!=0)return;var m=n.slice(p[0].length).match(/^( diet)? \((.*)\)$/);if(!m)return;var f=m[2].split(' + ');if(f.length!=p[3]||!f.every(function(x){return A.flav.indexOf(x)>=0}))return;var dt=p[2]&&/diet/i.test(m[2]);if(!!dt!=!!m[1])return;r=dt?p[2]:p[1]});if(r!=null)return r;
+ A.fmt.forEach(function(f){f[2].forEach(function(z){A.tipos.forEach(function(t,i){var c=z[0]+' · Açaí '+t.toLowerCase()+' [';if(n.indexOf(c)!=0||n.slice(-1)!=']')return;var v=z[1][i],bom=true;
+  n.slice(c.length,-1).split(' | ').forEach(function(p,k){var x;if(k==0){if(p=='Sem complementos')return;x=/^Complementos: (.*?)(?: \((\d+) extra\))?$/.exec(p);var a=x&&lista(x[1],A.trad);if(!a)return bom=false;v+=Math.max(0,a.length-4)*A.EX}
+   else if(p=='Petit gateau')v+=A.PG;else if(x=/^Premium: (.*)$/.exec(p)){x=lista(x[1],A.prem);if(!x)return bom=false;v+=x.length*A.PR}else if(x=/^Sorvete: (.*)$/.exec(p)){x=lista(x[1],A.flav);if(!x)return bom=false;v+=x.length*A.BOLA}else bom=false});
+  if(bom)r=v})})});return r}
+function confere(d){fetch('../',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(s){var A=pega(s,'A'),E=pega(s,'EXT'),L=pega(s,'LINHA'),fee=Number(/var FEE=([\d.]+)/.exec(s)[1]),mal=[],sub=0;
+ d.i.forEach(function(x){var p=certo(x[1],A,E,L,d.m!='e');sub+=x[0]*x[2];if(p==null||Math.abs(p-x[2])>.005)mal.push(x[1].split(' [')[0].slice(0,60)+(p==null?'':' (certo: '+brl(p)+')'))});
+ if(d.m=='e'&&Math.abs(d.f-fee)>.005)mal.push('taxa de entrega (certo: '+brl(fee)+')');
+ if(d.d){var m=new RegExp("'"+String(d.k).replace(/[^A-Z0-9]/g,'')+"':\\{tipo:'(valor|pct)',v:([\\d.]+)").exec(s),t=m?(m[1]=='pct'?sub*m[2]/100:Math.min(+m[2],sub)):-1;if(Math.abs(t-d.d)>.01)mal.push('desconto do cupom')}
+ var c=document.getElementById('conf');c.hidden=false;c.className='conf'+(mal.length?' ruim':'');c.textContent=mal.length?'ATENÇÃO, confira antes de fazer: '+mal.join('; '):'Preços conferidos com o cardápio do site.'}).catch(function(){})}
+try{
+ var b=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+ var bytes=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)});
+ var d=JSON.parse(new TextDecoder().decode(bytes));
+ var num=function(v){v=Number(v);return isFinite(v)&&v>=0&&v<1e5?v:0};
+ d.i=d.i.slice(0,200).map(function(x){return [Math.floor(num(x[0])),String(x[1]),num(x[2])]});d.f=num(d.f);d.d=num(d.d);
+ var sub=0,items=d.i.map(function(x){sub+=x[0]*x[2];return '<div class="it"><span><b>'+x[0]+'x</b> '+esc(x[1])+'</span><span>'+brl(x[0]*x[2])+'</span></div>'}).join('');
+ var fee=d.m=='e'?d.f:0;
+ var dt=new Date(d.t);
+ o.innerHTML='<div class="t" id="t"><div class="c"><div class="h">SOLARE SORVETERIA</div><div>Pedido pelo site</div><div class="n">#'+esc(d.id)+'</div>'
+ +'<div>'+dt.toLocaleDateString('pt-BR')+' '+dt.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'</div>'
+ +'<div class="m">'+(d.m=='e'?'ENTREGA':'RETIRADA')+'</div></div><hr>'
+ +items+(d.d&&/^PRIMEIRA/.test(d.k)?'<div class="obs">CUPOM DE 1ª COMPRA: veja no WhatsApp se este cliente já pediu antes.</div>':'')+(d.o?'<div class="obs">OBS: '+esc(d.o)+'</div>':'')+'<hr>'
+ +'<div class="r"><span>Subtotal</span><span>'+brl(sub)+'</span></div>'
+ +(d.m=='e'?'<div class="r"><span>Entrega</span><span>'+brl(fee)+'</span></div>':'')
+ +(d.d?'<div class="r"><span>Cupom '+esc(d.k)+'</span><span>- '+brl(d.d)+'</span></div>':'')
+ +'<div class="r tot"><span>TOTAL</span><span>'+brl(sub+fee-(d.d||0))+'</span></div><hr>'
+ +'<div><span class="lbl">Cliente:</span> '+esc(d.n)+'</div>'
+ +(d.m=='e'?'<div><span class="lbl">Endereço:</span> '+esc(d.a)+'</div>':'')
+ +'<div><span class="lbl">Pagamento:</span> '+esc(d.p)+(d.c?' (troco p/ R$ '+esc(d.c)+')':'')+'</div>'
+ +'<hr><div class="c">Obrigado pela preferência!</div></div>';
+ document.getElementById('sz').onchange=function(){document.getElementById('t').classList.toggle('w58',this.value=='58');var st=document.getElementById('pg');if(!st){st=document.createElement('style');st.id='pg';document.head.appendChild(st)}st.textContent='@media print{@page{size:'+this.value+'mm auto}}'};
+confere(d);
+}catch(e){o.innerHTML='<p class="err">Comanda não encontrada. Abra pelo link que veio no pedido do WhatsApp.</p>';document.querySelector('.bar').style.display='none'}
+</script>
+</body></html>
