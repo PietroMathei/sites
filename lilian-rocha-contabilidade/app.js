@@ -1,0 +1,12 @@
+"use strict";
+const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)];
+const VAZIO="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+$$("img").forEach(i=>{const f=()=>{if(i.dataset.f)return;i.dataset.f=1;i.removeAttribute("srcset");i.src=VAZIO};i.addEventListener("error",f);addEventListener("load",()=>{if(i.loading!=="lazy"&&i.complete&&!i.naturalWidth)f()})});
+const val=n=>{const e=$('input[name="'+n+'"]:checked');return e?e.value:""},vals=n=>$$('input[name="'+n+'"]:checked').map(e=>e.value),txt=id=>$("#"+id).value.trim().slice(0,160);
+const zap=(num,t)=>"https://wa.me/"+num+"?text="+encodeURIComponent(t);
+const QU={"Tenho empresa": ["Trocar de contador", "Pagar o imposto certo", "Folha e funcionários", "Notas fiscais", "Entender os números", "Regularizar pendências"], "Sou MEI": ["Virar ME", "Declaração anual do MEI", "Contratar alguém", "Emitir nota", "Boletos atrasados"], "Vou abrir empresa": ["Que tipo de empresa abrir", "Quanto vou pagar de imposto", "Quanto tempo demora", "Alvará e licenças"], "Pessoa física": ["Imposto de renda", "Malha fina", "Aluguel recebido", "Trabalho autônomo"]},TR={"Tenho empresa": ["Contrato social e cartão CNPJ", "Últimas guias de imposto pagas", "Contato do contador atual, se tiver"], "Sou MEI": ["Certificado do MEI (CCMEI)", "Quanto faturou neste ano", "Boletos em aberto, se houver"], "Vou abrir empresa": ["Documento com foto", "Endereço onde a empresa vai funcionar", "O que vai vender ou fazer"], "Pessoa física": ["Última declaração entregue", "Informes de rendimento", "Recibos de saúde e educação"]};
+function troca(){const q=val("quem"),d=$("#assuntos");d.replaceChildren(...QU[q].map((x,i)=>{const l=document.createElement("label"),c=document.createElement("input"),s=document.createElement("span");c.type="checkbox";c.name="ass";c.value=x;c.checked=i===0;s.textContent=x;l.append(c,s);return l}));
+ $("#maos").replaceChildren(...TR[q].map(x=>{const l=document.createElement("li");l.textContent=x;return l}))}
+function atualiza(){const a=vals("ass");const t="Olá, Lilian! Queria marcar uma conversa.\n\n"+val("quem")+".\n"+(a.length?"Quero falar sobre:\n"+a.map(x=>"• "+x).join("\n"):"Quero tirar algumas dúvidas.")+"\n\nPrefiro conversar "+val("como").replace(/^./,c=>c.toLowerCase())+". Qual o melhor dia?";
+ $("#previa").textContent=t;$("#enviar").href=zap("5548991909848",t)}
+$("#f").addEventListener("input",e=>{if(e.target.name==="quem")troca();atualiza()});$("#f").addEventListener("submit",e=>e.preventDefault());troca();atualiza();
