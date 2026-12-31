@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self'; frame-src https://www.google.com; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f8c81c">
+<title>JK Vidros &amp; Espelhos | Vidraçaria em Barreiros, São José</title>
+<meta name="description" content="Toque no vidro que precisa trocar, consertar ou fazer. O pedido vai pronto pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://pietromathei.github.io/sites/jk-vidros/">
+<meta property="og:title" content="JK Vidros &amp; Espelhos">
+<meta property="og:description" content="Toque no vidro que precisa trocar, consertar ou fazer. O pedido vai pronto pelo WhatsApp.">
+<meta property="og:image" content="https://pietromathei.github.io/sites/jk-vidros/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<style>
+@font-face{font-family:Any;src:url(titulo.woff2) format('woff2');font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Gan;src:url(texto.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--trena:#f8c81c;--sombra:#dca900;--tinta:#1d1a10;--vidro:#e8fbf8;--borda:#14705c;--fita:#1c4fd8;--papel:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.5 Gan,system-ui,sans-serif;color:var(--tinta);background:var(--papel)}
+h1,h2{font-family:Any,system-ui,sans-serif;font-weight:800;font-stretch:78%;line-height:1;letter-spacing:-.015em;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--fita);outline-offset:3px}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+.capa{background:var(--trena);padding:16px 0 0;overflow:hidden}
+.marca{font-family:Any,system-ui,sans-serif;font-weight:900;font-stretch:125%;font-size:1.3rem;line-height:1.1}
+.local{font-size:.95rem}
+h1{font-size:clamp(2.1rem,9.6vw,4.6rem);margin:14px 0 8px}
+.guia{max-width:34ch}
+.casa{display:block;width:100%;max-width:560px;margin:4px auto 0}
+.casa text{font:700 12.5px Gan,sans-serif;fill:var(--tinta);pointer-events:none}
+.peca{cursor:pointer;outline:none}
+.peca .v{fill:var(--vidro);stroke:var(--borda);stroke-width:2.5}
+.peca .r{stroke:#fff;stroke-width:5;opacity:.9}
+.peca .x{stroke:var(--fita);stroke-width:7;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .28s}
+.peca .x+.x{transition-delay:.14s}
+.peca.on .x{stroke-dashoffset:0;opacity:1}
+.peca:hover .v{fill:#fff}
+.peca:focus-visible .v{stroke:var(--fita);stroke-width:5}
+.bt{display:block;width:100%;border:0;border-radius:6px;background:var(--fita);color:#fff;font-weight:700;font-size:1.08rem;text-align:center;text-decoration:none;padding:15px 22px}
+.bt:hover{background:#153fb0}
+.barra{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--papel);z-index:5;transition:transform .2s}
+.barra.fora{transform:translateY(110%);visibility:hidden}
+.capa .bt{display:none}
+h2{font-size:clamp(1.8rem,7vw,2.9rem);margin-bottom:12px}
+.pedido{padding:48px 0 56px}
+.vazio{max-width:46ch}
+.item{border:0;border-left:7px solid var(--fita);padding:2px 0 4px 16px;margin:0 0 30px;min-width:0}
+.cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.cab strong{font-size:1.25rem}
+.tirar{background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:10px 0}
+.op{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.op label{position:relative}
+.op input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.op span{display:block;padding:10px 14px;border:2px solid var(--tinta);border-radius:6px;font-weight:600}
+.op input:checked+span{background:var(--trena)}
+.op input:focus-visible+span{outline:3px solid var(--fita);outline-offset:2px}
+.med{display:flex;flex-wrap:wrap;gap:12px}
+.med label{flex:1 1 120px;max-width:190px}
+.campo{display:block;width:100%;margin-top:4px;padding:12px;border:2px solid var(--tinta);border-radius:6px;background:#fff}
+.dados{display:grid;gap:16px;margin:8px 0 16px}
+.foto{display:flex;gap:10px;align-items:center;padding:8px 0}
+.foto input{width:22px;height:22px;accent-color:var(--fita);flex:none}
+.caco{background:var(--trena);padding:14px 16px;border-radius:6px;margin-bottom:24px;max-width:62ch}
+.zap{background:#f1f1ec;padding:18px 20px;border-radius:6px;margin-bottom:16px}
+.zap p{white-space:pre-wrap;overflow-wrap:anywhere}
+.zap h3{font-size:1rem;margin-bottom:8px}
+.faz{background:var(--vidro);padding:48px 0 52px}
+.grupos{display:grid;gap:30px;margin-top:22px}
+.grupos h3{font-size:1.2rem;margin-bottom:4px}
+.grupos ul{list-style:none}
+.grupos button{display:flex;justify-content:space-between;gap:12px;width:100%;background:none;border:0;border-bottom:1.5px solid var(--borda);text-align:left;padding:12px 0;min-height:48px}
+.grupos button b{font-weight:700;color:var(--fita);white-space:nowrap}
+.grupos button:hover b{text-decoration:underline}
+.fim{background:var(--trena);padding:46px 0 118px}
+.fim .tel{font-family:Any,sans-serif;font-weight:800;font-stretch:78%;font-size:clamp(2.3rem,11vw,4.6rem);line-height:1.05;text-decoration:none;display:inline-block;margin:4px 0 12px}
+.aviso{font-size:.88rem;margin-top:36px}
+[hidden]{display:none!important}
+@media(min-width:900px){
+.fim{padding-bottom:34px}
+.barra{display:none}
+.capa{padding-top:28px}
+.capa .w{display:grid;grid-template-columns:5fr 6fr;column-gap:40px;grid-template-rows:auto 1fr}
+.topo{grid-column:1}
+.txt{grid-column:1;align-self:center;padding-bottom:70px}
+.casa{grid-column:2;grid-row:1/3;max-width:620px;align-self:end}
+.capa .bt{display:inline-block;width:auto;margin-top:22px}
+.guia{font-size:1.2rem}
+.grade{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start}
+.final{position:sticky;top:24px}
+.grupos{grid-template-columns:repeat(3,1fr);gap:44px}
+.pedido .bt{width:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="capa"><div class="w">
+<div class="topo"><p class="marca">JK Vidros &amp; Espelhos</p><p class="local">Barreiros, São José</p></div>
+<div class="txt"><h1>Precisando envidraçar, chame o JK.</h1><p class="guia">Toque nos vidros da casa que você quer trocar, consertar ou fazer.</p><a class="bt acao" href="#pedido">Chamar no WhatsApp</a></div>
+<svg class="casa" id="casa" viewBox="0 18 400 377" role="group" aria-label="Casa com os vidros que você pode escolher">
+<path fill="#dca900" d="M0 389h400v6H0z"/>
+<path fill="#fff" d="M12 112 160 26 308 112z"/>
+<path fill="#1d1a10" d="M4 108 160 18l156 90-5 9L160 30 9 117z"/>
+<path fill="#fff" d="M20 112h274v277H20z"/>
+<path fill="#f3dc85" d="M28 118h138v122H28zM172 118h114v122H172z"/>
+<path fill="#f9e9ae" d="M28 248h258v141H28z"/>
+<path fill="#fff" d="M286 236h108v10H286z"/>
+<g fill="#1d1a10"><path d="M36 211h52v29H36z"/><path d="M148 126h8v4h-8zM136 130h20v4h-20z"/><path d="M178 222h100v18H178zM178 206h7v34h-7z"/><path d="M106 339h6v50h-6zM190 339h6v50h-6z"/></g>
+<path fill="#fff" d="M186 210h26v12h-26z"/>
+<g fill="#1c4fd8"><path d="M44 281h7v21h-7zM62 285h9v17h-9z"/></g><g fill="#14705c"><path d="M53 277h7v25h-7zM78 292h12v10H78z"/></g>
+<path fill="#1d1a10" d="M150 248h2v26h-2zM136 288a15 14 0 0 1 30 0z"/>
+<path fill="#1d1a10" d="M80 350h18v5H80zM80 330h4v59h-4zM95 353h4v36h-4zM203 350h18v5h-18zM217 330h4v59h-4zM202 353h4v36h-4z"/>
+</svg></div></header>
+<main>
+<section class="pedido" id="pedido"><div class="w">
+<h2>Seu pedido</h2>
+<p class="vazio" id="vazio">Ainda não tem nada aqui. Toque em um vidro da casa ou escolha na lista mais abaixo.</p>
+<div class="grade" id="grade" hidden>
+<div><div id="itens"></div><p class="caco" id="caco" hidden>Vidro quebrado no lugar? Deixe crianças e bichos longe, use sapato fechado e não puxe caco que ainda está preso.</p></div>
+<div class="final">
+<div class="dados"><label>Seu nome<input class="campo" id="nome" type="text" maxlength="60" autocomplete="given-name"></label><label>Bairro<input class="campo" id="bairro" type="text" maxlength="60"></label>
+<label class="foto"><input id="foto" type="checkbox" checked>Vou mandar foto na conversa</label></div>
+<div class="zap"><h3>A mensagem vai assim</h3><p id="previa"></p></div>
+<a class="bt" id="enviar" target="_blank" rel="noopener" href="https://wa.me/554833721573">Enviar pedido no WhatsApp</a>
+</div></div>
+</div></section>
+<section class="faz"><div class="w"><h2>O que a JK faz</h2><p>Escolha aqui também, se preferir.</p><div class="grupos" id="grupos"></div></div></section>
+</main>
+<footer class="fim"><div class="w"><h2>Fale com a JK</h2><a class="tel" href="tel:+554833721573">(48) 3372-1573</a><p>Barreiros, São José, SC</p><p><a href="https://www.facebook.com/vidracaria.jkvidros" target="_blank" rel="noopener">Facebook da JK Vidros</a></p><p class="aviso">Prévia feita pela SiteFiel como proposta; não é o site oficial.</p></div></footer>
+<div class="barra" id="barra"><a class="bt acao" href="#pedido">Chamar no WhatsApp</a></div>
+<script src="app.js"></script>
+</body>
+</html>
