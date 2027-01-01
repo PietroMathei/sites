@@ -10,6 +10,7 @@ function load(){let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
  let any=false;for(const k of F)if(typeof d[k]==='string'&&d[k]){$(k).value=d[k].slice(0,$(k).maxLength>0?$(k).maxLength:500);if(k!=='you'&&k!=='her')any=true}for(const k of R)set(k,d[k]);if(any)$('saved').textContent='Your answers are still here.'}
 function save(){if(demo)return;const d={};for(const k of F)d[k]=val(k);for(const k of R)d[k]=pick(k);try{localStorage.setItem(KEY,JSON.stringify(d));$('saved').textContent='Answers saved'}catch{}}
 const title=()=>val('title')||{drama:'It Was Always You',comedy:'The Inside Joke',epic:'Against All Odds'}[pick('mood')];
+const cost=()=>pick('plan')==='film'?(offer.taken()?157:197):79;
 const end=s=>/[.!?]$/.test(s)?s:s+'.';
 function poster(){$('poster').dataset.m=pick('mood');const t=title();$('ptitle').textContent=t;$('ptitle').className=t.length>18?'long':'';
  $('pby').textContent=`a love story by ${val('you')||'you'}${val('her')?', for '+val('her'):''}`;$('ps').textContent=val('since')?'together since '+val('since'):'this Valentine’s Day';
@@ -31,14 +32,16 @@ function track(){const f=film(),done=stage>=last();
  else if(!done)[$('qn').textContent,$('q1').textContent,$('q2').textContent]=TR[stage];
  const L=f?['Payment confirmed','Story and photos received','Animating your scenes','Narration, music and editing','Sent to your email']:['Payment confirmed','Story and photos received','Waiting in line','Recording the narration','Editing','Ready'],now=f?[2,3,3,4][stage]:[2,2,2,3,4,5][stage];
  $('track').replaceChildren(...L.map((t,k)=>{const l=document.createElement('li');l.textContent=t;l.className=k<now||done?'d':k===now?'n':'';return l}))}
-function label(){$('mailF').hidden=!film();$('go').textContent=at===4?'Pay $'+PLAN[pick('plan')][1]:at===6?'Start my movie':'Continue'}
+function label(){$('mailF').hidden=!film();$('was').hidden=!offer.taken();$('fp').textContent=offer.taken()?'$157':'$197';$('go').textContent=at===4?'Pay $'+cost():at===6?'Start my movie':'Continue'}
 function show(n,focus=true){at=n;steps.forEach((s,i)=>s.hidden=i!==n);[...$('bar').children].forEach((b,i)=>b.className=i<=n?'on':'');$('err').textContent='';$('back').hidden=n===0||n>5;$('go').hidden=n===5||n===7;label();
- if(n===4)script();if(n===5){const p=PLAN[pick('plan')];$('pl').textContent=p[0];$('pp').textContent='$'+p[1];pay('wait')}if(n===7){stage=0;due=new Date(Date.now()+864e5);track()}
+ if(n===4)script();if(n===5){const p=PLAN[pick('plan')];$('pl').textContent=p[0];$('pp').textContent='$'+cost();pay('wait')}if(n===7){stage=0;due=new Date(Date.now()+864e5);track()}
  if(focus){scrollTo(0,0);steps[n].querySelector('h1').focus({preventScroll:true})}}
 const need=[()=>!val('you')||!val('her')?'Add both first names.':'',()=>!val('met')?'Tell us how you met. One sentence is enough.':'',()=>!val('best')?'Add one favorite memory.':'',()=>!demo&&!pics.length?'Add one photo for the poster.':'',
  ()=>!$('okS').checked?'Please read the script and confirm it is right.':film()&&(!val('mail')||!$('mail').checkValidity())?'Add a valid email address.':!$('ok').checked?'Please confirm the note about photos and AI.':'',()=>'x',()=>!paid?'Payment is not confirmed yet.':!demo&&pics.length<5?`Add at least 5 photos. You have ${pics.length}.`:''];
-const order=()=>[['Plan',PLAN[pick('plan')][0]],['Title',title()],['Buyer',val('you')],['Partner',val('her')],['Pronunciation',val('say')],['Together since',val('since')],['How they met',val('met')],['Noticed first',val('first')],['When they knew',val('knew')],['Favorite memory',val('best')],['Hard part',val('hard')],['Inside joke',val('joke')],['What comes next',val('next')],['Style',MOOD[pick('mood')]],['Narrator',pick('voice')],['MUST mention',val('must')],['Leave out',val('avoid')],['Photos',demo?'example, none':String(pics.length)],['Delivery',film()?'email within 24 hours':'on the page'+(mailTo?', and email':'')],['Email',film()?val('mail'):mailTo]].filter(x=>x[1]).map(x=>x.join(': ')).join('\n');
-$('f').addEventListener('submit',e=>{e.preventDefault();if(at===5||at>6)return;const m=need[at]();if(m){$('err').textContent=m;return}show(at+1)});
+const order=()=>[['Plan',PLAN[pick('plan')][0]+' ($'+cost()+')'],['Title',title()],['Buyer',val('you')],['Partner',val('her')],['Pronunciation',val('say')],['Together since',val('since')],['How they met',val('met')],['Noticed first',val('first')],['When they knew',val('knew')],['Favorite memory',val('best')],['Hard part',val('hard')],['Inside joke',val('joke')],['What comes next',val('next')],['Style',MOOD[pick('mood')]],['Narrator',pick('voice')],['MUST mention',val('must')],['Leave out',val('avoid')],['Photos',demo?'example, none':String(pics.length)],['Delivery',film()?'email within 24 hours':'on the page'+(mailTo?', and email':'')],['Email',film()?val('mail'):mailTo]].filter(x=>x[1]).map(x=>x.join(': ')).join('\n');
+$('f').addEventListener('submit',e=>{e.preventDefault();if(at===5||at>6)return;const m=need[at]();if(m){$('err').textContent=m;return}
+ if(at===4&&!film()&&!offer.seen()){offer.ask(y=>{if(!y){show(5);return}set('plan','film');label();save();$('mail').scrollIntoView({block:'center'});$('mail').focus()});return}
+ show(at+1)});
 $('f').addEventListener('input',e=>{if(at<4&&!demo)$('okS').checked=false;poster();label();save()});
 $('back').onclick=()=>show(at-1);$('yes').onclick=()=>pay('ok');$('no').onclick=()=>pay('no');$('adv').onclick=()=>{if(stage<last()){stage++;track()}};
 $('pic1').onchange=$('pics').onchange=e=>{let bad=0;for(const f of e.target.files){if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>25e6)bad++;else if(pics.length<12)pics.push({url:URL.createObjectURL(f)})}e.target.value='';thumbs();poster();$('err').textContent=bad?'Some files were skipped. Use JPG, PNG or WebP up to 25 MB.':''};
@@ -46,6 +49,6 @@ $('ex').onclick=()=>{demo=true;const d={you:'Jack',her:'Emma',title:'The Wrong C
 $('send').onclick=()=>{const v=val('mail2');if(!v||!$('mail2').checkValidity()){$('err').textContent='Add a valid email address.';return}$('err').textContent='';mailTo=v;$('leave').hidden=true;$('sent').hidden=false;$('sent').textContent=`Done. We’ll send it to ${v}. You can close this page.`;scrollTo(0,0)};
 $('mail2').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('send').click()}});
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(order());$('copy').textContent='Copied'}catch{$('err').textContent='Your browser blocked copying.'}};
-$('again').onclick=()=>{try{localStorage.removeItem(KEY)}catch{}location.href='create.html'};
+$('again').onclick=()=>{try{localStorage.removeItem(KEY)}catch{}offer.reset();location.href='create.html'};
 load();const q=new URLSearchParams(location.search).get('plan');if(q&&Object.hasOwn(PLAN,q))set('plan',q);poster();show(0,false);
 })();

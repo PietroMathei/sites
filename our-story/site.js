@@ -12,6 +12,7 @@ const old=read();a.value=str(old.you);b.value=str(old.her);
 for(const e of[a,b])e.addEventListener('input',()=>{const d=read();d.you=a.value.trim();d.her=b.value.trim();save(d);names()});
 addEventListener('resize',fit);names();document.fonts?.ready.then(fit);
 $('start').addEventListener('submit',e=>{e.preventDefault();location.href='create.html'});
+$('cT').addEventListener('click',e=>{if(offer.seen())return;e.preventDefault();offer.ask(y=>{location.href='create.html?plan='+(y?'film':'trailer')})});
 // days left, counted in the visitor's own calendar
 {const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),v=new Date(2027,1,14),d=Math.round((v-t)/864e5);
  if(d>1){$('days').textContent=`${d} days until Valentine’s Day.`;$('left').textContent=`You have ${d} days. You already know how it starts.`}else if(d===1)$('days').textContent='Valentine’s Day is tomorrow.'}

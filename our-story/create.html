@@ -50,7 +50,7 @@
 <label class="chk"><input type="checkbox" id="okS"><span>The names and details are right. This is the script I want.</span></label>
 <fieldset><legend>Your plan</legend><div class="opts">
 <label><input type="radio" name="plan" value="trailer" checked><b>The Trailer</b><strong>$79</strong><span>About one minute. Your real photos edited like a trailer, with 2 or 3 brought to life.</span><em>Made while you wait</em></label>
-<label><input type="radio" name="plan" value="film"><b>The Animated Film</b><strong>$197</strong><span>Up to two minutes. Your story as an animated film, scene by scene.</span><em>By email within 24 hours</em></label></div></fieldset>
+<label><input type="radio" name="plan" value="film"><b>The Animated Film</b><strong><s id="was" hidden>$197</s> <span id="fp">$197</span></strong><span>Up to two minutes. Your story as an animated film, scene by scene.</span><em>By email within 24 hours</em></label></div></fieldset>
 <label id="mailF">Where should we send it?<small>Your film arrives here within 24 hours after you send your photos.</small><input type="email" id="mail" autocomplete="email" maxlength="120"></label>
 <label class="chk"><input type="checkbox" id="ok"><span>I have the right to use these photos, and I understand the movie is made with the help of AI. <a href="policies.html" target="_blank" rel="noopener">How we use your photos</a></span></label></section>
 
@@ -78,5 +78,6 @@
 <aside><figure class="poster" id="poster" data-m="drama"><i class="disc"></i><div class="ph" id="ph" hidden></div><p class="your" id="your">Your photo<br>goes here</p><figcaption><small id="ps">this Valentine’s Day</small><b id="ptitle">Your Title</b><span id="pby">a love story by you</span></figcaption></figure><p>Your poster updates as you go.</p></aside>
 </main>
 <footer class="foot"><div class="w"><p class="mark">Our Story <span>The Movie</span></p><nav aria-label="Footer"><a href="index.html#watch">Watch the example</a><a href="index.html#plans">Plans</a><a href="policies.html#privacy">Your photos and privacy</a><a href="policies.html#terms">Delivery and changes</a></nav><p class="fine">Movies are made with the help of AI. Jack and Emma are a fictional couple, and the people pictured are models. Photos by Katerina Holmes on Pexels.</p></div></footer>
+<script src="offer.js"></script>
 <script src="create.js"></script>
 </body></html>
