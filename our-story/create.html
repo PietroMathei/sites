@@ -46,11 +46,12 @@
 <label>Anything to leave out?<small>Optional.</small><input id="avoid" maxlength="200"></label></section>
 
 <section class="step" hidden><h1 tabindex="-1">Choose your movie</h1>
-<div class="script" id="script"></div><p class="fine">A rough first draft from your answers. You read and approve the final script before we record it.</p>
+<div class="script" id="script"></div><p class="fine">Preview: this is a rough draft built from your answers. On the live site your full script appears here, before you pay.</p>
+<label class="chk"><input type="checkbox" id="okS"><span>The names and details are right. This is the script I want.</span></label>
 <fieldset><legend>Your plan</legend><div class="opts">
-<label><input type="radio" name="plan" value="trailer" checked><b>The Trailer</b><strong>$79</strong><span>About one minute. Your real photos edited like a trailer, with 2 or 3 brought to life.</span></label>
-<label><input type="radio" name="plan" value="film"><b>The Animated Film</b><strong>$197</strong><span>Up to two minutes. Your story as an animated film, scene by scene.</span></label></div></fieldset>
-<label>Where should we send it?<input type="email" id="mail" autocomplete="email" maxlength="120"></label>
+<label><input type="radio" name="plan" value="trailer" checked><b>The Trailer</b><strong>$79</strong><span>About one minute. Your real photos edited like a trailer, with 2 or 3 brought to life.</span><em>Made while you wait</em></label>
+<label><input type="radio" name="plan" value="film"><b>The Animated Film</b><strong>$197</strong><span>Up to two minutes. Your story as an animated film, scene by scene.</span><em>By email within 24 hours</em></label></div></fieldset>
+<label id="mailF">Where should we send it?<small>Your film arrives here within 24 hours after you send your photos.</small><input type="email" id="mail" autocomplete="email" maxlength="120"></label>
 <label class="chk"><input type="checkbox" id="ok"><span>I have the right to use these photos, and I understand the movie is made with the help of AI. <a href="policies.html" target="_blank" rel="noopener">How we use your photos</a></span></label></section>
 
 <section class="step" hidden><h1 tabindex="-1">Payment</h1>
@@ -62,9 +63,14 @@
 <p>Add them in the order the story happened, if you can.</p>
 <div><label class="drop">Add photos<small>5 to 12 in total, including the poster photo.</small><input type="file" id="pics" accept="image/jpeg,image/png,image/webp" multiple></label><div class="th"></div></div></section>
 
-<section class="step" hidden><h1 tabindex="-1">Your movie is in production</h1>
+<section class="step" hidden><h1 tabindex="-1" id="endH"></h1>
+<div id="qbox"><div class="queue" role="status"><strong id="qn"></strong><div><b id="q1"></b><span id="q2"></span></div></div>
+<div class="leave" id="leave"><label>Don’t want to wait?<small>Optional. We’ll send it to you as soon as it’s ready.</small><input type="email" id="mail2" autocomplete="email" maxlength="120"></label><button type="button" class="btn" id="send">Email it to me</button></div>
+<p class="sent" id="sent" role="status" hidden></p></div>
+<p class="lead" id="by" hidden></p>
+<div class="get" id="get" hidden><a class="btn" id="dl" href="the-wrong-coffee.mp4" download>Download the movie</a><a class="btn alt" href="the-wrong-coffee.jpg" download>Download the poster</a><p class="fine">Preview: these buttons download our example.</p></div>
 <ol class="track" id="track"></ol>
-<div class="sim"><p><b>Preview controls.</b> On the live site this page moves by itself.</p><div><button type="button" id="adv">Next stage</button><button type="button" id="copy">Copy the order</button></div></div>
+<div class="sim"><p><b>Preview controls.</b> On the live site this page moves by itself. The line shown here is an example.</p><div><button type="button" id="adv">Next stage</button><button type="button" id="copy">Copy the order</button></div></div>
 <button type="button" class="link" id="again">Start over</button></section>
 <p class="err" id="err" role="alert"></p>
 <div class="nav"><button type="button" class="ghost" id="back">Back</button><button class="btn" id="go">Continue</button></div>
