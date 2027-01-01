@@ -9,3 +9,5 @@
 
 ## Páginas
 - [Cardápio e pedido](https://solaresorveteria.com.br/)
+- [Privacidade e cookies](https://solaresorveteria.com.br/privacidade/)
+- [Termos do pedido](https://solaresorveteria.com.br/termos/)
