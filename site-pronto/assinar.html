@@ -22,7 +22,7 @@ body{background:var(--fd)}.tp{display:flex;justify-content:space-between;align-i
 <body>
 <div class="teste">Pagamento de teste. Nenhum valor é cobrado e não pedimos dados de cartão.</div>
 <div class="w"><div class="tp"><a class="marca" href="index.html">Site Pronto pra Vender</a><a href="entrar.html"><b>Já tenho conta</b></a></div>
-<main class="g"><form class="f" id="f"><h1>Assinar</h1><fieldset style="border:0;padding:0"><legend class="cp" style="margin-bottom:8px">Plano</legend><div class="pl" id="pl"></div></fieldset>
+<main class="g"><form class="f" id="f"><h1>Assinar</h1><fieldset style="border:0;padding:0"><legend class="cp" style="margin-bottom:8px">Duração</legend><div class="mt"><label><input type="radio" name="c" value="anual">12 meses, mais barato</label><label><input type="radio" name="c" value="mensal">Mês a mês</label></div></fieldset><fieldset style="border:0;padding:0"><legend class="cp" style="margin-bottom:8px">Plano</legend><div class="pl" id="pl"></div></fieldset>
 <label class="cp">Seu nome<input id="n" required maxlength="50" autocomplete="off"></label><label class="cp">E-mail<input id="e" type="email" required autocomplete="off"><small>No teste pode ser inventado. A senha depois é teste123.</small></label>
 <fieldset style="border:0;padding:0"><legend class="cp" style="margin-bottom:8px">Forma de pagamento</legend><div class="mt"><label><input type="radio" name="m" value="cartao" checked>Cartão</label><label><input type="radio" name="m" value="pix">Pix</label></div></fieldset><p class="ob" id="mm"></p>
 <p class="ob" id="av"></p><button class="bt ve" id="ok">Simular pagamento aprovado</button><button class="bt cl" type="button" id="no">Simular pagamento recusado</button><p class="erro" id="er" role="alert"></p></form>
@@ -32,12 +32,13 @@ body{background:var(--fd)}.tp{display:flex;justify-content:space-between;align-i
 <script>
 {
 const B={inicio:['58 modelos, Essencial e Profissional','20 prévias e 3 sites finalizados por mês','Editor completo','Mensagem de primeiro contato'],vendedor:['Todos os 116 modelos, com os 3D','100 prévias e 10 sites finalizados por mês','Aviso quando o cliente abre a prévia','Mensagens prontas até o fechamento','Proposta em PDF'],agencia:['Todos os 116 modelos, com os 3D','Prévias e sites ilimitados','Mensagens por ramo e respostas pra objeções','Sua marca no link da prévia','Proposta em PDF e aviso de abertura']};
-const R=v=>'R$ '+v.toFixed(2).replace('.',',').replace(',00','');let p=new URLSearchParams(location.search).get('plano');if(!PLANOS[p])p='vendedor';
-$('pl').innerHTML=Object.entries(PLANOS).map(([k,x])=>`<label><input type="radio" name="p" value="${k}"${k==p?' checked':''}>${x.n}<span>R$ ${x.preco}/mês</span></label>`).join('');
-const m=()=>{p=document.querySelector('[name=p]:checked').value;const x=PLANOS[p],d=x.primeiro<x.preco;$('t').textContent='Plano '+x.n;$('v').textContent=R(x.primeiro);$('d').textContent=d?'no primeiro mês, com 50% de desconto':'por mês';$('av').textContent=d?`Hoje você paga ${R(x.primeiro)}. A partir do segundo mês são R$ ${x.preco} por mês, até você cancelar.`:`São R$ ${x.preco} por mês, começando hoje, até você cancelar.`;$('l').innerHTML=B[p].map(t=>`<li>${t}</li>`).join('');$('mm').textContent=document.querySelector('[name=m]:checked').value=='pix'?'Na versão real, aqui aparece o QR code do Pix.':'Na versão real, o cartão é digitado na página da empresa de pagamento, nunca aqui.'};
+const R=v=>'R$ '+v.toLocaleString('pt-BR'),Q=new URLSearchParams(location.search);let p=Q.get('plano'),k=Q.get('ciclo')=='mensal'?'mensal':'anual';if(!PLANOS[p])p='vendedor';
+$('pl').innerHTML=Object.entries(PLANOS).map(([i,x])=>`<label><input type="radio" name="p" value="${i}"${i==p?' checked':''}>${x.n}<span data-p="${i}"></span></label>`).join('');document.querySelector('[name=c][value='+k+']').checked=true;
+const m=()=>{p=document.querySelector('[name=p]:checked').value;k=document.querySelector('[name=c]:checked').value;const x=PLANOS[p],a=k=='anual',pix=document.querySelector('[name=m]:checked').value=='pix';document.querySelectorAll('[data-p]').forEach(e=>e.textContent=R(PLANOS[e.dataset.p][k])+'/mês');$('t').textContent='Plano '+x.n;$('v').textContent=R(x[k]);$('d').textContent=a?'por mês, no plano de 12 meses':'por mês, sem fidelidade';
+$('av').textContent=a?(pix?`Total de ${R(x.anual*12)}, pago de uma vez no Pix. Vale por 12 meses.`:`12 parcelas de ${R(x.anual)} no cartão. Total de ${R(x.anual*12)}. O plano vale por 12 meses.`)+` No mês a mês seriam ${R(x.mensal*12)}.`:`Você paga ${R(x.mensal)} hoje e o mesmo valor todo mês, até cancelar.`;$('l').innerHTML=B[p].map(t=>`<li>${t}</li>`).join('');$('mm').textContent=pix?'Na versão real, aqui aparece o QR code do Pix.':'Na versão real, o cartão é digitado na página da empresa de pagamento, nunca aqui.'};
 $('f').addEventListener('change',m);m();
 $('no').onclick=()=>{$('er').textContent='Pagamento recusado. Nada foi cobrado. Tente de novo ou escolha outra forma.'};
-$('f').onsubmit=e=>{e.preventDefault();Conta.entra($('e').value.trim().toLowerCase(),p,$('n').value.trim());ls.poe('boasvindas',1);location.href='painel.html'};
+$('f').onsubmit=e=>{e.preventDefault();const ct=Conta.entra($('e').value.trim().toLowerCase(),p,$('n').value.trim());ct.ciclo=k;Conta.salva(ct);ls.poe('boasvindas',1);location.href='painel.html'};
 }
 </script>
 </body>
