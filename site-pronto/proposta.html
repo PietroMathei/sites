@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' data: blob:; frame-src 'self'; worker-src 'self' blob:; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ffd21f">
+<title>Proposta</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffd21f'/%3E%3Cpath d='M12 18h40v28H12z' fill='none' stroke='%23000' stroke-width='6'/%3E%3Cpath d='M12 26h40' stroke='%23000' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="base.css">
+<style>
+body{background:var(--fd)}.g{display:grid;grid-template-columns:360px minmax(0,1fr);gap:28px;padding:24px;align-items:start}.ed{background:#fff;border-radius:16px;padding:22px;display:grid;gap:14px;position:sticky;top:24px;max-height:calc(100dvh - 48px);overflow:auto}
+.fl{background:#fff;width:min(794px,100%);min-height:1100px;margin:auto;padding:64px;display:flex;flex-direction:column}.fl header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:24px;border-bottom:6px solid #000}.fl header img{height:56px;width:auto;object-fit:contain}.fl header strong{font:900 32px/1 Cartaz,Impact,sans-serif}.fl h1{font-size:64px;margin:44px 0 14px;overflow-wrap:anywhere}.fl h2{font-size:30px;margin:36px 0 8px}.fl li{padding:9px 0;border-bottom:1px solid #bbb}.fl .vl{display:flex;gap:44px;flex-wrap:wrap}.fl .vl b{display:block;font:900 60px/1 Cartaz,Impact,sans-serif}.fl footer{margin-top:auto;padding-top:34px;display:flex;gap:40px}.fl footer p{flex:1;border-top:2px solid #000;padding-top:8px;font-size:15px}
+@media(max-width:900px){.g{grid-template-columns:minmax(0,1fr);padding:14px}.ed{position:static;max-height:none}.fl{padding:30px 22px;min-height:0}.fl h1{font-size:44px}.fl footer{margin-top:40px}}
+@media print{@page{size:A4;margin:0}body{background:#fff}.ed{display:none}.g{display:block;padding:0}.fl{width:100%;min-height:297mm;padding:18mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="g"><form class="ed" id="f"><a href="painel.html"><b>Voltar pros meus sites</b></a><h2>Proposta</h2><label class="cp">Cliente<input id="cl"></label><label class="cp">Valor do site (R$)<input id="va" inputmode="decimal" placeholder="Ex: 800"></label><label class="cp">Mensalidade (R$)<input id="me" inputmode="decimal" placeholder="Deixe vazio se não tiver"></label><label class="cp">Prazo de entrega<input id="pz" value="7 dias depois de receber as informações"></label><label class="cp">Pagamento<input id="pg" value="Metade na aprovação e metade com o site no ar"></label><label class="cp">O que está incluso, um por linha<textarea id="in" rows="7"></textarea></label><label class="cp">Válida até<input id="vt" type="date"></label><button class="bt">Salvar em PDF</button><p class="nota">Na janela que abrir, escolha “Salvar como PDF”.</p></form><article class="fl" id="p"></article></div>
+<script src="dados.js"></script>
+<script src="comum.js"></script>
+<script>
+(async()=>{
+const c=Conta.exige();if(!c)return;if(!PLANOS[c.plano].proposta){location.replace('painel.html#conta');return}
+const s=await Banco.le(location.hash.slice(1)).catch(()=>0);if(!s||s.dono!=c.email){location.replace('painel.html');return}
+const v=s.modelo.split('-')[1]||'especial',I=['Site feito pra celular e computador','Textos, fotos e cores de vocês','Botão que abre o WhatsApp com a mensagem pronta','Endereço próprio (.com.br) no nome do cliente','Publicação do site'];if(v=='profissional'||v=='completo')I.splice(3,0,'Pedido ou agendamento que chega escrito no WhatsApp');if(v=='completo')I.splice(4,0,'QR code pra imprimir');if(v=='premium')I.splice(3,0,'Página com objeto em 3D');
+const D=new Date;D.setDate(D.getDate()+10);const iso=new Date(D-D.getTimezoneOffset()*6e4).toISOString().slice(0,10),g={cl:s.st.n||'',va:'',me:'',in:I.join('\n'),vt:iso,...(s.pr||{})};for(const k in g)if($(k))$(k).value=g[k];
+const R=x=>{const n=parseFloat(String(x).replace(/\./g,'').replace(',','.'));return n>0?'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:n%1?2:0}):''};
+const d=()=>{const o=Object.fromEntries(['cl','va','me','pz','pg','in','vt'].map(k=>[k,$(k).value]));s.pr=o;Banco.poe(s);document.title='Proposta '+(o.cl||'');
+$('p').innerHTML=`<header>${c.logo&&PLANOS[c.plano].marca?`<img src="${esc(c.logo)}" alt="">`:`<strong>${esc(PLANOS[c.plano].marca&&c.marca||c.nome)}</strong>`}<span>${new Date().toLocaleDateString('pt-BR')}</span></header><h1>Site pra ${esc(o.cl||'seu cliente')}</h1><p>Proposta de criação de site, com tudo o que está incluso, o prazo e o valor.</p><h2>O que está incluso</h2><ul>${o.in.split('\n').filter(x=>x.trim()).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h2>Valor</h2><div class="vl"><div><b>${R(o.va)||'A combinar'}</b>pelo site</div>${R(o.me)?`<div><b>${R(o.me)}</b>por mês, pra alterações e suporte</div>`:''}</div><h2>Prazo e pagamento</h2><p>Entrega: ${esc(o.pz)}.</p><p>Pagamento: ${esc(o.pg)}.</p>${o.vt?`<p>Proposta válida até ${esc(o.vt.split('-').reverse().join('/'))}.</p>`:''}<footer><p>${esc(c.nome)}${c.zap?'<br>'+esc(c.zap):''}</p><p>${esc(o.cl||'Cliente')}</p></footer>`};
+$('f').addEventListener('input',d);$('f').onsubmit=e=>{e.preventDefault();print()};d();
+})()
+</script>
+</body>
+</html>

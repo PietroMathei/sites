@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' data: blob:; frame-src 'self'; worker-src 'self' blob:; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ffd21f">
+<title>Prévia</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffd21f'/%3E%3Cpath d='M12 18h40v28H12z' fill='none' stroke='%23000' stroke-width='6'/%3E%3Cpath d='M12 26h40' stroke='%23000' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="base.css">
+<style>
+html,body{height:100%;overflow:hidden;background:#fff}#q{position:fixed;inset:0 0 62px;width:100%;height:calc(100% - 62px);border:0}
+#b{position:fixed;inset:auto 0 0;height:62px;background:#000;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 max(14px,2vw);font-size:16px;font-weight:600}#b>span{display:flex;align-items:center;gap:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#b img{height:34px;width:auto;max-width:110px;object-fit:contain;background:#fff;border-radius:6px;padding:3px}#b .bt{min-height:44px;padding:6px 16px;font-size:16px;white-space:nowrap;flex:none}#b .vs{display:flex;gap:4px}#b .vs a{padding:10px 12px;border-radius:8px;text-decoration:none}#b .vs a[aria-current]{background:#fff;color:#000}
+#m{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;background:var(--am)}
+@media(max-width:760px){#b .vs{overflow-x:auto;scrollbar-width:none}#b .vs a{padding:10px 8px;font-size:14px;white-space:nowrap}#b .bt{padding:6px 12px;font-size:15px}#b .so{display:none}}
+</style>
+</head>
+<body>
+<iframe id="q" title="Site"></iframe><div id="b"></div><div id="m"><h1>Abrindo o site</h1></div>
+<script src="qrcode.js"></script>
+<script src="dados.js"></script>
+<script src="modelo.js"></script>
+<script src="comum.js"></script>
+<script>
+(async()=>{
+const erro=(t,s)=>{$('m').innerHTML='';const h=document.createElement('h1'),p=document.createElement('p'),a=document.createElement('a');h.textContent=t;p.textContent=s;a.className='bt';a.href='index.html';a.textContent='Ir pro início';$('m').append(h,p,a);$('m').hidden=false};
+const H=new URLSearchParams(location.hash.slice(1)),b=$('b'),sp=document.createElement('span');
+try{
+ if(H.get('m')){const id=H.get('m'),[r,v]=id.split('-'),R=RAMOS.find(x=>x.id==r);if(!(R&&VERSOES.some(x=>x[0]==v))&&!ESPECIAIS.some(x=>x.id==id))return erro('Modelo não encontrado','Confira o endereço ou escolha outro modelo.');
+  document.title=nomeModelo(id);const c=Conta.atual();
+  if(v){const d=document.createElement('div');d.className='vs';VERSOES.forEach(x=>{const a=document.createElement('a');a.href='previa.html#m='+r+'-'+x[0];a.textContent=x[1];if(x[0]==v)a.setAttribute('aria-current','page');d.append(a)});b.append(d)}else{sp.textContent=nomeModelo(id);b.append(sp)}
+  const a=document.createElement('a');a.className='bt am';if(c){a.textContent='Usar este';a.href='painel.html#usar-'+id}else{a.textContent='Quero vender este';a.href='index.html#planos'}b.append(a);
+  $('q').srcdoc=await Modelo.monta(id)}
+ else{let o=null,loc=null;if(H.get('d'))o=await Link.le(H.get('d'));if(!o)return erro('Link incompleto','Peça o link de novo pra quem te enviou.');
+  try{loc=await Banco.le(o.id)}catch{}const st=loc&&!H.get('v')?{...o.st,...loc.st}:loc?loc.st:o.st;
+  if(!(RAMOS.some(r=>VERSOES.some(v=>r.id+'-'+v[0]==o.m))||ESPECIAIS.some(x=>x.id==o.m)))throw 0;
+  const nome=(st.n||'').trim()||'seu negócio';document.title=nome+' | Prévia';
+  if(o.b){const c=loc&&ls.le('conta-'+loc.dono);if(c&&c.logo){const i=new Image;i.src=c.logo;i.alt='';sp.append(i)}sp.append('Feito por '+String(o.b).slice(0,40))}else sp.textContent='Prévia pra '+nome;b.append(sp);
+  const z=Modelo.fone(o.w);if(z){const a=document.createElement('a');a.className='bt am';a.textContent='Quero esse site';a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+z+'?text='+encodeURIComponent('Oi! Vi a prévia do site pra '+nome+' e quero saber mais.');b.append(a)}
+  $('q').srcdoc=await Modelo.monta(o.m,st);
+  if(loc&&!H.get('v')){loc.ab=[...(loc.ab||[]),Date.now()].slice(-50);await Banco.poe(loc);ls.poe('abriu',{dono:loc.dono,nome,id:loc.id,t:Date.now()})}}
+ $('q').onload=()=>{$('m').hidden=true}
+}catch(e){console.error(e);erro('Não deu pra abrir esta prévia','O link pode ter sido cortado. Peça de novo pra quem te enviou.')}
+addEventListener('hashchange',()=>location.reload());
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' data: blob:; frame-src 'self'; worker-src 'self' blob:; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ffd21f">
+<title>Assinar | Site Pronto pra Vender</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffd21f'/%3E%3Cpath d='M12 18h40v28H12z' fill='none' stroke='%23000' stroke-width='6'/%3E%3Cpath d='M12 26h40' stroke='%23000' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="base.css">
+<style>
+body{background:var(--fd)}.tp{display:flex;justify-content:space-between;align-items:center;padding:18px 0}.w{width:min(1040px,100% - 40px);margin:auto}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:36px;align-items:start;padding:14px 0 70px}
+.r{background:var(--am);border:3px solid #000;border-radius:18px;padding:28px}.r .v{font:900 88px/.9 Cartaz,Impact,sans-serif;letter-spacing:-.02em;margin:16px 0 8px;white-space:nowrap}.r .v small{font-size:34px}.r li{padding:10px 0;border-top:2px solid #000;font-weight:600}.r ul{margin-top:18px}
+.f{background:#fff;border-radius:18px;padding:30px;display:grid;gap:20px}.pl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pl label,.mt label{display:block;border:2px solid #000;border-radius:10px;padding:12px 14px;font-weight:700;cursor:pointer;line-height:1.25}.pl span{display:block;font-weight:500;font-size:15px}.pl input,.mt input{position:absolute;opacity:0}.pl label:has(:checked),.mt label:has(:checked){background:#000;color:#fff}.pl label:has(:focus-visible),.mt label:has(:focus-visible){outline:3px solid #1554ff;outline-offset:2px}.mt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ob{background:var(--fd);border-radius:10px;padding:14px 16px;font-size:16px}.bt{width:100%;min-height:58px;font-size:18px}
+@media(max-width:820px){.g{grid-template-columns:1fr}.r{order:-1;padding:22px}.r ul{display:none}.r .v{font-size:66px}.f{padding:22px}}@media(max-width:480px){.pl label{padding:10px 8px;font-size:15px}.pl span{font-size:13px;white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="teste">Pagamento de teste. Nenhum valor é cobrado e não pedimos dados de cartão.</div>
+<div class="w"><div class="tp"><a class="marca" href="index.html">Site Pronto pra Vender</a><a href="entrar.html"><b>Já tenho conta</b></a></div>
+<main class="g"><form class="f" id="f"><h1>Assinar</h1><fieldset style="border:0;padding:0"><legend class="cp" style="margin-bottom:8px">Plano</legend><div class="pl" id="pl"></div></fieldset>
+<label class="cp">Seu nome<input id="n" required maxlength="50" autocomplete="off"></label><label class="cp">E-mail<input id="e" type="email" required autocomplete="off"><small>No teste pode ser inventado. A senha depois é teste123.</small></label>
+<fieldset style="border:0;padding:0"><legend class="cp" style="margin-bottom:8px">Forma de pagamento</legend><div class="mt"><label><input type="radio" name="m" value="cartao" checked>Cartão</label><label><input type="radio" name="m" value="pix">Pix</label></div></fieldset><p class="ob" id="mm"></p>
+<p class="ob" id="av"></p><button class="bt ve" id="ok">Simular pagamento aprovado</button><button class="bt cl" type="button" id="no">Simular pagamento recusado</button><p class="erro" id="er" role="alert"></p></form>
+<aside class="r"><h2 id="t"></h2><div class="v" id="v"></div><p id="d"></p><ul id="l"></ul></aside></main></div>
+<script src="dados.js"></script>
+<script src="comum.js"></script>
+<script>
+{
+const B={inicio:['58 modelos, Essencial e Profissional','20 prévias e 3 sites finalizados por mês','Editor completo','Mensagem de primeiro contato'],vendedor:['Todos os 120 modelos, com os 3D','100 prévias e 10 sites finalizados por mês','Aviso quando o cliente abre a prévia','Mensagens prontas até o fechamento','Proposta em PDF'],agencia:['Todos os 120 modelos, com os 3D','Prévias e sites ilimitados','Mensagens por ramo e respostas pra objeções','Sua marca no link da prévia','Proposta em PDF e aviso de abertura']};
+const R=v=>'R$ '+v.toFixed(2).replace('.',',').replace(',00','');let p=new URLSearchParams(location.search).get('plano');if(!PLANOS[p])p='vendedor';
+$('pl').innerHTML=Object.entries(PLANOS).map(([k,x])=>`<label><input type="radio" name="p" value="${k}"${k==p?' checked':''}>${x.n}<span>R$ ${x.preco}/mês</span></label>`).join('');
+const m=()=>{p=document.querySelector('[name=p]:checked').value;const x=PLANOS[p],d=x.primeiro<x.preco;$('t').textContent='Plano '+x.n;$('v').textContent=R(x.primeiro);$('d').textContent=d?'no primeiro mês, com 50% de desconto':'por mês';$('av').textContent=d?`Hoje você paga ${R(x.primeiro)}. A partir do segundo mês são R$ ${x.preco} por mês, até você cancelar.`:`São R$ ${x.preco} por mês, começando hoje, até você cancelar.`;$('l').innerHTML=B[p].map(t=>`<li>${t}</li>`).join('');$('mm').textContent=document.querySelector('[name=m]:checked').value=='pix'?'Na versão real, aqui aparece o QR code do Pix.':'Na versão real, o cartão é digitado na página da empresa de pagamento, nunca aqui.'};
+$('f').addEventListener('change',m);m();
+$('no').onclick=()=>{$('er').textContent='Pagamento recusado. Nada foi cobrado. Tente de novo ou escolha outra forma.'};
+$('f').onsubmit=e=>{e.preventDefault();Conta.entra($('e').value.trim().toLowerCase(),p,$('n').value.trim());ls.poe('boasvindas',1);location.href='painel.html'};
+}
+</script>
+</body>
+</html>
