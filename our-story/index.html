@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Our Story: The Movie</title>
+<meta name="description" content="Turn your love story into a movie trailer for Valentine's Day. Your photos, your words, narrated and edited, with a matching poster.">
+<meta property="og:title" content="Our Story: The Movie"><meta property="og:description" content="Turn your love story into a movie trailer for Valentine's Day. Your photos, your words, narrated and edited, with a matching poster."><meta property="og:type" content="website">
+<meta property="og:image" content="https://pietromathei.github.io/sites/our-story/share.jpg">
+<meta name="theme-color" content="#f7c9cc">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="abril.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<div class="soon">Preview version. Orders are not open yet and no payment is taken.</div>
+<header class="top"><div class="w"><a class="mark" href="index.html">Our Story <span>The Movie</span></a><nav aria-label="Main"><a href="#watch">Watch</a><a href="#how">How it works</a><a href="#plans">Plans</a><a href="#faq">Questions</a></nav><a class="btn sm" href="create.html">Start our movie</a></div></header>
+<main>
+<section class="hero">
+ <div class="sun" aria-hidden="true"></div>
+ <p class="names" id="names" aria-hidden="true"><span>Jack &amp; Emma</span></p>
+ <img class="pair" src="couple-drama.webp" width="1100" height="1113" alt="A woman in a white coat leaning in to kiss a smiling man in a burgundy beanie" fetchpriority="high">
+ <div class="bill">
+  <h1>This Valentine’s Day, you two are the movie.</h1>
+  <p>Tell us how it happened and send your photos. We turn them into a narrated movie trailer, with a poster to match.</p>
+  <form id="start" action="create.html" autocomplete="off">
+   <label>Your name<input id="a" maxlength="14" placeholder="Jack"></label>
+   <label>Your partner’s name<input id="b" maxlength="14" placeholder="Emma"></label>
+   <button class="btn">Start our movie</button>
+  </form>
+  <p class="sub">From $79. <span id="days"></span></p>
+ </div>
+</section>
+
+<section class="watch" id="watch"><div class="w">
+ <div class="screen" id="screen"><video id="film" src="the-wrong-coffee.mp4" poster="the-wrong-coffee.jpg" preload="none" playsinline width="720" height="1280"></video><button id="play" aria-label="Play The Wrong Coffee, 42 seconds, with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button></div>
+ <div class="told"><h2>He told us four things. We made this.</h2>
+  <p class="lead">Press play, or tap something Jack wrote to jump to the scene it became.</p>
+  <ol id="cues">
+   <li><button data-t="4"><q>A barista called my name and she took the cup.</q><span>0:04</span></button></li>
+   <li><button data-t="12"><q>I didn’t say anything. I just sat down.</q><span>0:12</span></button></li>
+   <li><button data-t="18.7"><q>We went back every Sunday.</q><span>0:18</span></button></li>
+   <li><button data-t="29.3"><q>She still doesn’t know it was MY coffee.</q><span>0:29</span></button></li>
+  </ol>
+  <p class="fine">An example we wrote and produced. Jack and Emma are fictional.</p></div>
+</div></section>
+
+<section class="moods" id="moods" data-m="drama"><div class="w">
+ <div class="say"><h2>Same coffee. Three different movies.</h2>
+  <div class="tabs" role="group" aria-label="Movie style"><button data-m="drama" aria-pressed="true">Romantic drama</button><button data-m="comedy" aria-pressed="false">Romantic comedy</button><button data-m="epic" aria-pressed="false">Epic adventure</button></div>
+  <blockquote id="line" aria-live="polite"></blockquote>
+  <p>You pick the style. It changes the script, the narrator’s tone, the music and your poster.</p></div>
+ <figure class="poster" id="poster"><i class="disc"></i><img id="pimg" src="couple-drama.webp" width="1100" height="1113" alt="Sample movie poster" loading="lazy"><figcaption><small>this Valentine’s Day</small><b id="ptitle">The Wrong Coffee</b><span id="pby">a love story by Jack, for Emma</span></figcaption></figure>
+</div></section>
+
+<section class="how" id="how"><div class="w"><h2>About ten minutes of your time</h2><ol>
+ <li><b>Tell it your way</b><p>How you met, the moment you knew, the joke nobody else gets. Short answers are fine.</p></li>
+ <li><b>Pick a plan and add photos</b><p>Five to twelve pictures with clear faces. Phone photos work.</p></li>
+ <li><b>Read the script first</b><p>You see every word before we record it. If a detail is wrong, you fix it there.</p></li>
+ <li><b>Get your movie</b><p>It arrives by email within 24 hours of your okay, with a private link and the poster file.</p></li></ol></div></section>
+
+<section class="plans" id="plans"><div class="w"><h2>Two ways to tell it</h2><div class="two">
+ <article class="pl a"><h3>The Trailer</h3><p class="price">$79</p><p>Your real photos, cut like a movie trailer.</p><ul><li>About one minute</li><li>2 or 3 photos brought to life with animation</li><li>Script, narration, music and captions</li><li>Poster file, ready to print</li><li>One round of changes</li></ul><a class="btn" href="create.html?plan=trailer">Choose The Trailer</a></article>
+ <article class="pl b"><h3>The Animated Film</h3><p class="price">$197</p><p>Your story drawn as an animated film, scene by scene.</p><ul><li>Up to two minutes</li><li>Every scene animated</li><li>A longer script with more of your details</li><li>Narration, music and captions</li><li>Poster file, ready to print</li><li>One round of changes</li></ul><a class="btn" href="create.html?plan=film">Choose The Animated Film</a></article></div>
+ <p class="fine">Prices in US dollars. The example above is a Trailer, made before adding animated photos.</p></div></section>
+
+<section class="faq" id="faq"><div class="w"><h2>Before you ask</h2><div>
+ <details><summary>I’m not a writer. Is that a problem?</summary><p>No. “We met in a coffee shop, she took my cup” is enough for a scene. We ask simple questions and the script comes from your answers.</p></details>
+ <details><summary>Will it be ready for Valentine’s Day?</summary><p>It arrives within 24 hours after you approve the script. To be safe, finish your order by February 12.</p></details>
+ <details><summary>Is this made with AI?</summary><p>Yes. AI tools help write the script, record the narration and animate the photos. The story, the names and the pictures are yours.</p></details>
+ <details><summary>Which photos should I send?</summary><p>Clear faces, good light, and only photos you have the right to use. Different places and years help the story move.</p></details>
+ <details><summary>Who can see our movie?</summary><p>Only people with your private link. We don’t post it or use it in ads.</p></details>
+ <details><summary>What if I want to change something?</summary><p>You approve the script before anything is recorded, and each movie includes one round of changes after that.</p></details>
+ <details><summary>Does it have to be for a girlfriend or wife?</summary><p>Not at all. It works for any couple, at any stage, and for any two names.</p></details></div></div></section>
+
+<section class="last"><img src="hands.webp" width="1100" height="1046" alt="" loading="lazy"><div><h2>What’s <em>your</em> story?</h2><p id="left">You already know how it starts.</p><a class="btn" href="create.html">Start our movie</a></div></section>
+</main>
+<footer class="foot"><div class="w"><p class="mark">Our Story <span>The Movie</span></p><nav aria-label="Footer"><a href="index.html#watch">Watch the example</a><a href="index.html#plans">Plans</a><a href="policies.html#privacy">Your photos and privacy</a><a href="policies.html#terms">Delivery and changes</a></nav><p class="fine">Movies are made with the help of AI. Jack and Emma are a fictional couple, and the people pictured are models. Photos by Katerina Holmes on Pexels.</p></div></footer>
+<script src="site.js"></script>
+</body></html>

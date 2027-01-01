@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Make your movie | Our Story</title>
+<meta name="description" content="Answer a few questions, pick a style and watch your poster come together.">
+<meta property="og:title" content="Make your movie | Our Story"><meta property="og:description" content="Answer a few questions, pick a style and watch your poster come together."><meta property="og:type" content="website">
+<meta property="og:image" content="https://pietromathei.github.io/sites/our-story/share.jpg">
+<meta name="theme-color" content="#f7c9cc">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="abril.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="make">
+<div class="soon">Preview version. Orders are not open yet and no payment is taken.</div>
+<header class="top"><div class="w"><a class="mark" href="index.html">Our Story <span>The Movie</span></a><span class="saved" id="saved" role="status"></span></div></header>
+<main class="w maker">
+<form id="f" novalidate autocomplete="off">
+<div class="bar" id="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<section class="step"><h1 tabindex="-1">Who is this movie about?</h1>
+<div class="pairf"><label>Your first name<input id="you" maxlength="14"></label><label>Your partner’s first name<input id="her" maxlength="14"></label></div>
+<label>Together since<small>Optional.</small><input id="since" maxlength="30" placeholder="June 2019"></label>
+<label>How do the names sound?<small>Only if a narrator could get them wrong.</small><input id="say" maxlength="60" placeholder="Siobhan sounds like shi-VAWN"></label>
+<button type="button" class="link" id="ex">Show me a finished example</button></section>
+
+<section class="step" hidden><h1 tabindex="-1">How did it start?</h1>
+<label>Where and how did you meet?<small>Small details make the best scenes.</small><textarea id="met" maxlength="500" placeholder="A coffee shop, one winter morning. The barista called my name and she took the cup."></textarea></label>
+<label>What did you notice first?<small>Optional.</small><input id="first" maxlength="160"></label>
+<label>When did you know this was the one?<small>Optional.</small><textarea id="knew" maxlength="400"></textarea></label></section>
+
+<section class="step" hidden><h1 tabindex="-1">What are your scenes?</h1>
+<label>Your favorite memory together<textarea id="best" maxlength="500"></textarea></label>
+<label>Something you got through together<small>Optional. Every good movie has a hard part.</small><textarea id="hard" maxlength="400"></textarea></label>
+<label>An inside joke, nickname or habit<small>Optional.</small><input id="joke" maxlength="160"></label>
+<label>What comes next for you two?<small>Optional.</small><input id="next" maxlength="160" placeholder="A house with a porch and a dog named Biscuit"></label></section>
+
+<section class="step" hidden><h1 tabindex="-1">Set the mood</h1>
+<fieldset><legend>Style</legend><div class="pick"><label><input type="radio" name="mood" value="drama" checked>Romantic drama</label><label><input type="radio" name="mood" value="comedy">Romantic comedy</label><label><input type="radio" name="mood" value="epic">Epic adventure</label></div></fieldset>
+<fieldset><legend>Narrator</legend><div class="pick"><label><input type="radio" name="voice" value="Warm male voice" checked>Warm male voice</label><label><input type="radio" name="voice" value="Warm female voice">Warm female voice</label></div></fieldset>
+<label>Movie title<small>Leave it empty and we will write one.</small><input id="title" maxlength="32"></label>
+<div><label class="drop">Add one photo for the poster<small>JPG, PNG or WebP. You add the others after payment.</small><input type="file" id="pic1" accept="image/jpeg,image/png,image/webp"></label><div class="th"></div></div>
+<label>What must we mention?<small>Optional. A sentence, a place, a date, a pet.</small><textarea id="must" maxlength="500"></textarea></label>
+<label>Anything to leave out?<small>Optional.</small><input id="avoid" maxlength="200"></label></section>
+
+<section class="step" hidden><h1 tabindex="-1">Choose your movie</h1>
+<div class="script" id="script"></div><p class="fine">A rough first draft from your answers. You read and approve the final script before we record it.</p>
+<fieldset><legend>Your plan</legend><div class="opts">
+<label><input type="radio" name="plan" value="trailer" checked><b>The Trailer</b><strong>$79</strong><span>About one minute. Your real photos edited like a trailer, with 2 or 3 brought to life.</span></label>
+<label><input type="radio" name="plan" value="film"><b>The Animated Film</b><strong>$197</strong><span>Up to two minutes. Your story as an animated film, scene by scene.</span></label></div></fieldset>
+<label>Where should we send it?<input type="email" id="mail" autocomplete="email" maxlength="120"></label>
+<label class="chk"><input type="checkbox" id="ok"><span>I have the right to use these photos, and I understand the movie is made with the help of AI. <a href="policies.html" target="_blank" rel="noopener">How we use your photos</a></span></label></section>
+
+<section class="step" hidden><h1 tabindex="-1">Payment</h1>
+<div class="sum"><span id="pl"></span><b id="pp"></b></div>
+<div class="pay" id="pay" role="status"><b id="ph1"></b><span id="ph2"></span><div class="run" id="run"><i></i></div></div>
+<div class="sim" id="sim"><p><b>Preview controls.</b> The real card checkout goes here. Use these to see what happens next.</p><div><button type="button" id="yes">Approve payment</button><button type="button" id="no">Decline payment</button></div></div></section>
+
+<section class="step" hidden><h1 tabindex="-1">You’re in. Now the rest of your photos</h1>
+<p>Add them in the order the story happened, if you can.</p>
+<div><label class="drop">Add photos<small>5 to 12 in total, including the poster photo.</small><input type="file" id="pics" accept="image/jpeg,image/png,image/webp" multiple></label><div class="th"></div></div></section>
+
+<section class="step" hidden><h1 tabindex="-1">Your movie is in production</h1>
+<ol class="track" id="track"></ol>
+<div class="sim"><p><b>Preview controls.</b> On the live site this page moves by itself.</p><div><button type="button" id="adv">Next stage</button><button type="button" id="copy">Copy the order</button></div></div>
+<button type="button" class="link" id="again">Start over</button></section>
+<p class="err" id="err" role="alert"></p>
+<div class="nav"><button type="button" class="ghost" id="back">Back</button><button class="btn" id="go">Continue</button></div>
+</form>
+<aside><figure class="poster" id="poster" data-m="drama"><i class="disc"></i><div class="ph" id="ph" hidden></div><p class="your" id="your">Your photo<br>goes here</p><figcaption><small id="ps">this Valentine’s Day</small><b id="ptitle">Your Title</b><span id="pby">a love story by you</span></figcaption></figure><p>Your poster updates as you go.</p></aside>
+</main>
+<footer class="foot"><div class="w"><p class="mark">Our Story <span>The Movie</span></p><nav aria-label="Footer"><a href="index.html#watch">Watch the example</a><a href="index.html#plans">Plans</a><a href="policies.html#privacy">Your photos and privacy</a><a href="policies.html#terms">Delivery and changes</a></nav><p class="fine">Movies are made with the help of AI. Jack and Emma are a fictional couple, and the people pictured are models. Photos by Katerina Holmes on Pexels.</p></div></footer>
+<script src="create.js"></script>
+</body></html>
