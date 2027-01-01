@@ -25,7 +25,7 @@ body{background:var(--fd)}.g{display:grid;grid-template-columns:360px minmax(0,1
 (async()=>{
 const c=Conta.exige();if(!c)return;if(!PLANOS[c.plano].proposta){location.replace('painel.html#conta');return}
 const s=await Banco.le(location.hash.slice(1)).catch(()=>0);if(!s||s.dono!=c.email){location.replace('painel.html');return}
-const v=s.modelo.split('-')[1]||'especial',I=['Site feito pra celular e computador','Textos, fotos e cores de vocês','Botão que abre o WhatsApp com a mensagem pronta','Endereço próprio (.com.br) no nome do cliente','Publicação do site'];if(v=='profissional'||v=='completo')I.splice(3,0,'Pedido ou agendamento que chega escrito no WhatsApp');if(v=='completo')I.splice(4,0,'QR code pra imprimir');if(v=='premium')I.splice(3,0,'Página com objeto em 3D');
+const v=s.modelo.split('-')[1],I=['Site feito pra celular e computador','Textos, fotos e cores de vocês','Botão que abre o WhatsApp com a mensagem pronta','Endereço próprio (.com.br) no nome do cliente','Publicação do site'];if(v=='profissional'||v=='completo')I.splice(3,0,'Pedido ou agendamento que chega escrito no WhatsApp');if(v=='completo')I.splice(4,0,'QR code pra imprimir');if(v=='premium')I.splice(3,0,'Página com objeto em 3D');
 const D=new Date;D.setDate(D.getDate()+10);const iso=new Date(D-D.getTimezoneOffset()*6e4).toISOString().slice(0,10),g={cl:s.st.n||'',va:'',me:'',in:I.join('\n'),vt:iso,...(s.pr||{})};for(const k in g)if($(k))$(k).value=g[k];
 const R=x=>{const n=parseFloat(String(x).replace(/\./g,'').replace(',','.'));return n>0?'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:n%1?2:0}):''};
 const d=()=>{const o=Object.fromEntries(['cl','va','me','pz','pg','in','vt'].map(k=>[k,$(k).value]));s.pr=o;Banco.poe(s);document.title='Proposta '+(o.cl||'');

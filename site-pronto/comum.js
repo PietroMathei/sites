@@ -12,11 +12,11 @@ const Conta={atual(){const e=ls.le('sessao');const c=e&&ls.le('conta-'+e);return
  uso(c){return ls.le('uso-'+this.mes()+'-'+c.email,{p:[],f:[]})},
  /* conta cada site uma vez por mes; devolve false quando o limite acabou */
  gasta(c,t,id){const u=this.uso(c),l=PLANOS[c.plano][t=='p'?'previas':'finais'];if(u[t].includes(id))return true;if(u[t].length>=l)return false;u[t].push(id);ls.poe('uso-'+this.mes()+'-'+c.email,u);return true},
- pode(c,id){return PLANOS[c.plano].versoes.includes(id.includes('-')?id.split('-')[1]:'especial')}};
+ pode(c,id){return PLANOS[c.plano].versoes.includes(id.split('-')[1])}};
 const Banco=(()=>{let p;const abre=()=>p??=new Promise((ok,no)=>{const r=indexedDB.open('site-pronto',1);r.onupgradeneeded=()=>r.result.createObjectStore('sites',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
  const faz=async(m,f)=>{const d=await abre();return new Promise((ok,no)=>{const t=d.transaction('sites',m),r=f(t.objectStore('sites'));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})};
  return{le:id=>faz('readonly',s=>s.get(id)),poe:o=>faz('readwrite',s=>s.put(o)),tira:id=>faz('readwrite',s=>s.delete(id)),todos:async e=>(await faz('readonly',s=>s.getAll())).filter(x=>x.dono==e).sort((a,b)=>b.ed-a.ed)}})();
-const nomeModelo=id=>{const[r,v]=id.split('-'),R=RAMOS.find(x=>x.id==r);return v?R.n+', '+VERSOES.find(x=>x[0]==v)[1]:ESPECIAIS.find(x=>x.id==r).n+', especial'};
+const nomeModelo=id=>{const[r,v]=id.split('-'),R=RAMOS.find(x=>x.id==r);return R&&v?R.n+', '+VERSOES.find(x=>x[0]==v)[1]:'Modelo retirado'};
 async function criaSite(c,modelo,nome){const s={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),dono:c.email,modelo,st:nome?{n:nome}:{},cr:Date.now(),ed:Date.now(),ab:[]};await Banco.poe(s);return s}
 /* estado dentro do link: comprimido, sem as fotos enviadas */
 const Link={async poe(o){const s=JSON.parse(JSON.stringify(o,(k,v)=>typeof v=='string'&&v.startsWith('data:')?undefined:v)),b=new Uint8Array(await new Response(new Blob([JSON.stringify(s)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},

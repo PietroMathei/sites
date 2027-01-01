@@ -3,8 +3,8 @@
    it itens, h horarios, o perguntas, c cores, op opcoes dos modelos 3D, s secoes escondidas */
 const Modelo=(()=>{
 const BASE=new URL('modelos/',document.baseURI).href,guarda={};
-const url=id=>BASE+(id.includes('-')?id+'.html':id+'/index.html');
-const tipo=id=>!id.includes('-')?'especial':id.endsWith('-premium')?'premium':'padrao';
+const url=id=>BASE+id+'.html';
+const tipo=id=>id.endsWith('-premium')?'premium':'padrao';
 const pega=async u=>{const r=await fetch(u);if(!r.ok)throw new Error('Arquivo não encontrado: '+u);return r};
 const carrega=async id=>guarda[id]??=await(await pega(url(id))).text();
 const real=v=>v===0?'Grátis':'R$ '+(+v).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
@@ -30,7 +30,7 @@ function tabela(h){const O=[1,2,3,4,5,6,0],g=[];O.forEach(d=>{const v=(h[d]||'Fe
 /* ---------- o que o modelo traz de fabrica ---------- */
 function cenas(doc){const css=[...doc.querySelectorAll('style')].map(s=>s.textContent).join('');return[...css.matchAll(/\[data-cena=([\w-]+)\]\{--fundo:(#\w+);--tinta:(#\w+)/g)].map(m=>({id:m[1],f:m[2],t:m[3]}))}
 function nomeCena(doc,id){const F={topo:'Abertura',pedido:'Pedido',fim:'Final'};if(F[id])return F[id];const s=doc.getElementById(id);const h=s&&(s.querySelector('h2')||s.querySelector('p,.n'));return h?h.textContent.trim().split(/[.!?]/)[0].slice(0,34):id}
-async function padrao(id){const doc=new DOMParser().parseFromString(await carrega(id),'text/html'),tp=tipo(id),T=textos(doc),P={id,tipo:tp,nome:tp=='especial'?doc.title:doc.querySelector('[data-n]').textContent};
+async function padrao(id){const doc=new DOMParser().parseFromString(await carrega(id),'text/html'),tp=tipo(id),T=textos(doc),P={id,tipo:tp,nome:doc.querySelector('[data-n]').textContent};
  P.textos=T.map((u,i)=>{const s=u.el.closest('section,header,.he'),h=s&&s.querySelector('h2');return{i,v:u.v,sec:!s||s.matches('header,.he,#topo')?'Abertura':(h?h.textContent:nomeCena(doc,s.id)).trim().replace(/\s+/g,' '),r:u.el.closest('.btn,.b')?'Botão':u.el.closest('h1')?'Título principal':u.el.closest('h2,h3,.h1')?'Título':u.el.closest('.lb,label')?'Pergunta':'Texto'}});
  const e=P.textos.find(t=>/^Rua do Exemplo/.test(t.v));P.end=e?e.i:-1;
  P.fotos=fotos(doc).map((f,i)=>({i,v:f.getAttribute('src'),alt:f.alt}));
@@ -57,8 +57,7 @@ async function monta(id,st={},op={}){const P=await padrao(id),doc=new DOMParser(
  for(const i in st.t||{})if(T[i]&&st.t[i]!=null){const h=T[i].el.closest('.he h1');if(h){const H=h.closest('.he'),k=+H.style.getPropertyValue('--k')||1,a=T[i].v,b=st.t[i]||' ';H.style.setProperty('--k',(k*Math.min(1,maior(a)/maior(b),Math.sqrt(a.length/Math.max(1,b.length)))).toFixed(3));H.style.setProperty('--wh',(+H.style.getPropertyValue('--wh')*maior(b)/maior(a)||1).toFixed(2))}poe(T[i],st.t[i])}
  for(const i in st.f||{})if(F[i]&&st.f[i]){F[i].src=st.f[i];F[i].removeAttribute('srcset');F[i].removeAttribute('sizes');F[i].style.objectPosition='50% 50%'}
  if(nome){doc.querySelectorAll('[data-n]').forEach(e=>e.textContent=nome);
-  const bg=doc.querySelector('.gigante .bg');if(bg){bg.parentNode.style.setProperty('--dz','.14');bg.parentNode.style.setProperty('--n',Math.max(3.2,nome.length*.62))}
-  if(tp=='especial'){const m=P.nome.split(' ')[0].toLowerCase(),inteiro=P.nome.toLowerCase();T.forEach((u,i)=>{if((st.t||{})[i]!=null)return;const v=u.v.toLowerCase();if(v==m||v==inteiro||v==m+' 1')poe(u,u.v==u.v.toUpperCase()&&u.v.length>1?nome.toUpperCase():nome)})}}
+  const bg=doc.querySelector('.gigante .bg');if(bg){bg.parentNode.style.setProperty('--dz','.14');bg.parentNode.style.setProperty('--n',Math.max(3.2,nome.length*.62))}}
  const marca=nome||P.nome,ramo=(doc.title.split('|')[1]||'').trim();
  doc.title=marca+(ramo?' | '+ramo:'')+(st.cid?' em '+st.cid:'');
  const ds=marca+(ramo?'. '+ramo:'')+(st.cid?' em '+st.cid:'')+'. Veja serviços, horários e fale pelo WhatsApp.';
@@ -85,7 +84,7 @@ async function monta(id,st={},op={}){const P=await padrao(id),doc=new DOMParser(
 
  if(op.final)return exporta(id,tp,doc);
  doc.querySelectorAll('meta[http-equiv],link[rel=preload]').forEach(m=>m.remove());
- const b=doc.createElement('base');b.href=tp=='especial'?BASE+id+'/':BASE;doc.head.prepend(b);
+ const b=doc.createElement('base');b.href=BASE;doc.head.prepend(b);
  const j=doc.createElement('script');j.textContent="addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^=\"#\"]');if(!a||e.defaultPrevented)return;e.preventDefault();var h=a.getAttribute('href').slice(1),d=h?document.getElementById(h):document.body;d&&d.scrollIntoView({behavior:'smooth'})})";doc.body.append(j);
  return'<!doctype html>'+doc.documentElement.outerHTML}
 
@@ -96,8 +95,8 @@ async function exporta(id,tp,doc){doc.querySelectorAll('meta[name=robots]').forE
   for(const s of doc.querySelectorAll('style')){let c=s.textContent;for(const u of new Set([...c.matchAll(/url\(([\w-]+\.woff2)\)/g)].map(m=>m[1])))c=c.replaceAll(`url(${u})`,`url(data:font/woff2;base64,${await b64(await pega(BASE+u))})`);s.textContent=c}
   const l=doc.querySelector('link[rel=stylesheet]'),s=doc.createElement('style');s.textContent=(await(await pega(BASE+'m.css')).text()).replace(/^@font-face\{[^}]*\}/,'');l.replaceWith(s);
   const j=doc.querySelector('script[src="m.js"]'),n=doc.createElement('script');n.textContent=await(await pega(BASE+'m.js')).text();j.replaceWith(n)}
- else{const pasta=tp=='especial'?BASE+id+'/':BASE,h=doc.documentElement.outerHTML,S=new Set;const acha=t=>{for(const m of t.matchAll(/(?:["'(=]|&quot;)((?:[\w-]+)\.(?:js|css|woff2|jpg|png|glb))(?=["')?&\s>])/g))S.add(m[1])};acha(h);
-  if(tp=='especial')(window.ARQUIVOS||{})[id]?.forEach(f=>S.add(f));else{S.add('pc-'+id.replace('-premium','')+'.jpg');acha(await(await pega(BASE+'p.css')).text())}
+ else{const pasta=BASE,h=doc.documentElement.outerHTML,S=new Set;const acha=t=>{for(const m of t.matchAll(/(?:["'(=]|&quot;)((?:[\w-]+)\.(?:js|css|woff2|jpg|png|glb))(?=["')?&\s>])/g))S.add(m[1])};acha(h);
+  {S.add('pc-'+id.replace('-premium','')+'.jpg');acha(await(await pega(BASE+'p.css')).text())}
   await Promise.all([...S].map(async f=>{const r=await fetch(pasta+f);if(r.ok)A[f]=new Uint8Array(await r.arrayBuffer())}))}
  A['index.html']=new TextEncoder().encode('<!doctype html>\n'+doc.documentElement.outerHTML);return A}
 
