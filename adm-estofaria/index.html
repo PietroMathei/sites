@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self'; frame-src https://www.google.com; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADM Estofaria</title>
+<meta name="description" content="Reforma de estofados residenciais, automotivos e náuticos na Vila Nova, Joinville.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="ADM Estofaria"><meta property="og:description" content="Reforma de estofados na Vila Nova, Joinville. Monte seu pedido de orçamento.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pietromathei.github.io/sites/adm-estofaria/"><meta property="og:image" content="https://pietromathei.github.io/sites/adm-estofaria/og.jpg"><meta name="theme-color" content="#b3211e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b3211e'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Gab;font-weight:800;src:url(f/gb800.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Com;font-weight:400;src:url(f/cm400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Com;font-weight:700;src:url(f/cm700.woff2) format("woff2");font-display:swap}
+:root{--red:#b3211e;--deep:#3d0b0b;--bg:#eeecea;--ink:#211817;--line:#cfc8c4;--tec:#b3211e}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Com,system-ui,sans-serif}
+h1,h2,h3{font-family:Gab,system-ui,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance}
+a{color:inherit}:focus-visible{outline:3px solid #e8a33d;outline-offset:3px}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+/* capitonê: painel estofado com botões */
+.tuft{background-color:var(--tec);background-image:
+ radial-gradient(circle at 50% 50%,#1a050599 0 5px,#ffffff30 6px 8px,#0000 9px),
+ radial-gradient(circle at 0 0,#1a050599 0 5px,#ffffff30 6px 8px,#0000 9px),
+ radial-gradient(circle at 100% 0,#1a050599 0 5px,#0000 9px),
+ radial-gradient(circle at 0 100%,#1a050599 0 5px,#0000 9px),
+ radial-gradient(circle at 100% 100%,#1a050599 0 5px,#0000 9px),
+ radial-gradient(ellipse at 50% 0,#ffffff2b,#0000 55%),
+ radial-gradient(ellipse at 0 50%,#ffffff1c,#0000 55%),
+ linear-gradient(45deg,#0000 47%,#00000038 50%,#0000 53%),
+ linear-gradient(-45deg,#0000 47%,#00000038 50%,#0000 53%);
+ background-size:96px 96px;color:#fff;transition:background-color .5s}
+header.tuft{min-height:78svh;display:flex;align-items:center;padding:28px 20px}
+.placa{background:var(--bg);color:var(--ink);border-radius:34px;padding:34px 26px;max-width:620px;width:100%;margin:0 auto;box-shadow:0 18px 40px #0007;border:2px dashed var(--line);outline:12px solid var(--bg);outline-offset:-2px}
+h1{font-size:clamp(3rem,13vw,5.4rem);color:var(--red)}
+.placa p{margin:14px 0 22px;font-size:1.12rem}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:999px;padding:16px 28px;font:700 1.05rem Com,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:var(--deep)}
+.sec{padding-top:64px;padding-bottom:64px}h2{font-size:clamp(2rem,7vw,3rem);margin-bottom:12px}
+fieldset{border:0;padding:0;margin:28px 0 0}legend{font:800 1.3rem Gab,sans-serif;margin-bottom:12px}
+.op{display:flex;flex-wrap:wrap;gap:10px}
+.op label{position:relative}
+.op input{position:absolute;opacity:0}
+.op span{display:block;padding:12px 18px;border:2px solid var(--line);border-radius:18px;background:#fff;cursor:pointer}
+.op input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.op input:focus-visible+span{outline:3px solid #e8a33d}
+.cores{display:flex;gap:14px;flex-wrap:wrap}
+.cores button{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.cores button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+input[type=text],textarea{width:100%;max-width:520px;font:inherit;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;margin-top:6px}
+.campo{display:block;margin-top:18px;font-weight:700}
+.previa{margin:32px 0 16px;background:#fff;border-radius:22px 22px 22px 4px;padding:20px;max-width:560px;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line)}
+.aviso{color:var(--red);font-weight:700;min-height:1.6em}
+.serv{background:var(--deep);color:#f6efec}
+.linhas{display:grid;gap:34px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:28px}
+.linhas h3{font-size:1.6rem;margin-bottom:8px;color:#ff8f7d}
+ol{padding-left:22px;max-width:620px}ol li{margin:10px 0}
+.onde{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+footer{padding:28px 20px 40px;text-align:center;font-size:.85rem;color:#6a5e5b;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+<header class="tuft"><div class="placa">
+<h1>ADM Estofaria</h1>
+<p>Reforma de sofás, poltronas e estofados de carro e barco, na Vila Nova, em Joinville. Mais de 40 anos de experiência, de pai para filho.</p>
+<a class="btn" href="#pedido">Pedir orçamento</a>
+</div></header>
+<main>
+<section class="sec w" id="pedido">
+<h2>Conte o que precisa de reforma</h2>
+<p>Marque as opções e o pedido sai pronto no WhatsApp. Depois é só mandar uma foto na conversa.</p>
+<form id="f" autocomplete="off">
+<fieldset><legend>Qual é a peça?</legend><div class="op" data-n="peca">
+<label><input type="radio" name="peca" value="Sofá"><span>Sofá</span></label>
+<label><input type="radio" name="peca" value="Poltrona"><span>Poltrona</span></label>
+<label><input type="radio" name="peca" value="Cadeiras"><span>Cadeiras</span></label>
+<label><input type="radio" name="peca" value="Puff"><span>Puff</span></label>
+<label><input type="radio" name="peca" value="Cabeceira"><span>Cabeceira</span></label>
+<label><input type="radio" name="peca" value="Estofado automotivo"><span>De carro</span></label>
+<label><input type="radio" name="peca" value="Estofado náutico"><span>De barco</span></label>
+</div></fieldset>
+<fieldset><legend>O que aconteceu com ela?</legend><div class="op">
+<label><input type="checkbox" name="p" value="espuma afundada"><span>Espuma afundada</span></label>
+<label><input type="checkbox" name="p" value="tecido rasgado ou gasto"><span>Tecido rasgado ou gasto</span></label>
+<label><input type="checkbox" name="p" value="estrutura ou peça solta"><span>Algo solto ou quebrado</span></label>
+<label><input type="checkbox" name="p" value="quero mudar o visual"><span>Quero mudar o visual</span></label>
+</div></fieldset>
+<fieldset><legend>Que cor você imagina?</legend>
+<div class="cores" id="cores">
+<button type="button" style="background:#b3211e" data-c="vermelho" aria-label="Vermelho" aria-pressed="false"></button>
+<button type="button" style="background:#4a4e57" data-c="cinza" aria-label="Cinza" aria-pressed="false"></button>
+<button type="button" style="background:#7a5232" data-c="marrom" aria-label="Marrom" aria-pressed="false"></button>
+<button type="button" style="background:#1f3d5c" data-c="azul" aria-label="Azul" aria-pressed="false"></button>
+<button type="button" style="background:#2f5443" data-c="verde" aria-label="Verde" aria-pressed="false"></button>
+<button type="button" style="background:#b7a48a" data-c="bege" aria-label="Bege" aria-pressed="false"></button>
+<button type="button" style="background:#1c1b1b" data-c="preto" aria-label="Preto" aria-pressed="false"></button>
+</div><p>Só para você ter uma ideia. Os tecidos disponíveis a estofaria mostra no orçamento.</p></fieldset>
+<label class="campo">Seu bairro<input type="text" name="bairro" maxlength="60"></label>
+<label class="campo">Quer contar mais alguma coisa?<textarea name="obs" rows="3" maxlength="300"></textarea></label>
+<div class="previa" id="previa" aria-live="polite"></div>
+<p class="aviso" id="aviso" role="alert"></p>
+<button class="btn" type="submit">Enviar pelo WhatsApp</button>
+</form>
+</section>
+<section class="serv sec"><div class="w">
+<h2>O que a ADM reforma</h2>
+<div class="linhas">
+<div><h3>Residencial</h3><p>Sofás, poltronas, cadeiras, puffs e cabeceiras. Reforma, restauração, remodelamento e estofados novos.</p></div>
+<div><h3>Automotiva</h3><p>Reforma de estofados de carro, com escolha de tecido e cor.</p></div>
+<div><h3>Náutica</h3><p>Estofados de embarcações.</p></div>
+</div></div></section>
+<section class="sec w">
+<h2>Como é uma restauração</h2>
+<ol><li>Avaliação do estado atual do estofado.</li><li>Troca das espumas danificadas, para voltar o apoio.</li><li>Reparo da estrutura e fixação do que está solto.</li><li>Novo revestimento, com o tecido certo para o uso.</li></ol>
+</section>
+<section class="sec w onde">
+<div><h2>Orçamento em casa</h2><p>A equipe vai até você e faz o orçamento sem compromisso. Aceita cartão de débito e crédito.</p></div>
+<div><h2>Onde fica</h2><p>Rua Irineu Bomkowski, 48, esquina com a Rua XV de Novembro<br>Vila Nova, Joinville, SC</p><p>Segunda a sexta, 8h às 18h<br>Sábado, 8h às 12h</p></div>
+<div><h2>Fale direto</h2><p>(47) 99636-0886</p><p><a class="btn" href="https://wa.me/5547996360886?text=Oi%2C%20quero%20um%20or%C3%A7amento%20de%20reforma." rel="noopener">Chamar no WhatsApp</a></p></div>
+</section>
+</main>
+<footer>Prévia feita pela SiteFiel como proposta; não é o site oficial</footer>
+<script>
+const f=document.getElementById('f'),pv=document.getElementById('previa'),av=document.getElementById('aviso');let cor='';
+function msg(){const d=new FormData(f),pec=d.get('peca'),p=d.getAll('p');let m='Oi, ADM Estofaria! Quero um orçamento de reforma.';
+m+='\nPeça: '+(pec||'(escolher)');if(p.length)m+='\nSituação: '+p.join(', ');if(cor)m+='\nCor que imagino: '+cor;
+const b=String(d.get('bairro')).trim(),o=String(d.get('obs')).trim();if(b)m+='\nBairro: '+b;if(o)m+='\nDetalhes: '+o;return m+'\nVou mandar uma foto em seguida.'}
+function up(){pv.textContent=msg();av.textContent=''}
+f.addEventListener('input',up);
+document.getElementById('cores').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cor=b.dataset.c;
+for(const x of e.currentTarget.children)x.setAttribute('aria-pressed',x===b);document.documentElement.style.setProperty('--tec',b.style.backgroundColor);up()});
+f.addEventListener('submit',e=>{e.preventDefault();if(!new FormData(f).get('peca')){av.textContent='Escolha qual é a peça antes de enviar.';return}
+location.href='https://wa.me/5547996360886?text='+encodeURIComponent(msg())});
+up();
+</script></body></html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self'; frame-src https://www.google.com; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MK Lavanderia de Tapetes</title>
+<meta name="description" content="Lavação e higienização de tapetes com coleta e entrega em Joinville e Blumenau.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="MK Lavanderia de Tapetes"><meta property="og:description" content="Lavação de tapetes com coleta e entrega grátis. Meça o seu e peça o orçamento.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pietromathei.github.io/sites/mk-lavanderia/"><meta property="og:image" content="https://pietromathei.github.io/sites/mk-lavanderia/og.jpg"><meta name="theme-color" content="#3b1643">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233b1643'/%3E%3Crect x='8' y='7' width='16' height='18' fill='%239fe3cf'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Sora;font-weight:700;src:url(f/so700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alb;font-weight:400;src:url(f/al400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alb;font-weight:700;src:url(f/al700.woff2) format("woff2");font-display:swap}
+:root{--plum:#3b1643;--mint:#9fe3cf;--water:#e6f6f1;--rose:#c93868;--white:#fff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--water);color:var(--plum);font:400 17px/1.6 Alb,system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;font-weight:700;line-height:1.12;text-wrap:balance}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--plum);color:var(--white);padding:26px 0 40px}
+.topo{display:grid;gap:26px;align-items:center}
+@media(min-width:820px){.topo{grid-template-columns:1.1fr .9fr}header{padding:60px 0}}
+h1{font-size:clamp(2.1rem,8.4vw,3.6rem)}
+header p{margin:12px 0 20px;color:#eadcee;font-size:1.1rem}
+.btn{display:inline-block;background:var(--mint);color:var(--plum);border:0;border-radius:8px;padding:16px 26px;font:700 1.05rem Alb,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+/* tapete com franjas */
+.franja{height:20px;background:repeating-linear-gradient(90deg,#f3e9d2 0 3px,#0000 3px 9px)}
+.pano{background:var(--rose);padding:12px;border:0}
+.pano i{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border:6px double var(--mint);font-style:normal;text-align:center;
+ background:repeating-conic-gradient(from 45deg,#5a2365 0 25%,#3b1643 0 50%) 0 0/36px 36px}
+.pano b{background:var(--water);color:var(--plum);padding:8px 14px;font:700 1.25rem Sora,sans-serif;white-space:nowrap}
+.hero-rug{width:min(100%,380px);margin:0 auto}.hero-rug .pano{height:190px}
+@media(min-width:820px){.hero-rug .pano{height:440px}.hero-rug{width:300px}}
+section{padding:60px 0}h2{font-size:clamp(1.7rem,5.6vw,2.5rem);margin-bottom:12px}
+.calc{display:grid;gap:34px}@media(min-width:820px){.calc{grid-template-columns:1fr 1fr;align-items:start}}
+.med label{display:block;font-weight:700;margin-top:18px}
+input[type=range]{width:100%;accent-color:var(--rose);height:34px}
+.palco{height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--white);border-radius:14px;overflow:hidden}
+.palco .franja{filter:brightness(.72)}
+fieldset{border:0;padding:0;margin:24px 0 0}legend{font:700 1.15rem Sora,sans-serif;margin-bottom:8px}
+.chk label{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #3b164326}
+.chk input,.cid input{width:22px;height:22px;accent-color:var(--plum);flex:none}
+.cid{display:flex;gap:22px}.cid label{display:flex;gap:8px;align-items:center}
+select,input[type=text]{width:100%;font:inherit;color:inherit;padding:13px;border:2px solid var(--plum);border-radius:8px;background:#fff;margin-top:4px}
+.mais{display:block;margin-top:16px;font-weight:700}
+.previa{background:var(--white);border-left:6px solid var(--rose);padding:18px;margin:24px 0 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.serv{background:var(--white)}
+.serv ul{list-style:none;padding:0;columns:2 260px;column-gap:40px}.serv li{break-inside:avoid;padding:14px 0;border-bottom:2px solid var(--mint);font-size:1.12rem}
+.col{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+footer{background:var(--plum);color:#d9c6de;padding:26px 20px 38px;text-align:center;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="w topo">
+<div><h1>MK Lavanderia de Tapetes</h1>
+<p>A gente busca, lava e entrega de volta. Coleta e entrega grátis em Joinville e Blumenau.</p>
+<a class="btn" href="#medir">Medir meu tapete</a></div>
+<div class="hero-rug" aria-hidden="true"><div class="franja"></div><div class="pano" ><i><b>desde 2014</b></i></div><div class="franja"></div></div>
+</div></header>
+<main>
+<section id="medir"><div class="w">
+<h2>Qual o tamanho do tapete?</h2>
+<p>Arraste as medidas, marque o que precisa e o pedido de orçamento sai pronto.</p>
+<form id="f" class="calc" autocomplete="off">
+<div class="med">
+<div class="palco" aria-hidden="true"><div class="franja" id="f1"></div><div class="pano" id="rug"><i><b id="area"></b></i></div><div class="franja" id="f2"></div></div>
+<label for="l">Largura: <output id="ol"></output></label><input id="l" type="range" min="0.5" max="4" step="0.1" value="2">
+<label for="c">Comprimento: <output id="oc"></output></label><input id="c" type="range" min="0.5" max="5" step="0.1" value="2.5">
+<label class="mais" for="q">Quantos tapetes desse tamanho?</label><select id="q"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+</div>
+<div>
+<fieldset class="chk"><legend>O que precisa?</legend>
+<label><input type="checkbox" name="s" value="lavação e higienização" checked>Lavação e higienização</label>
+<label><input type="checkbox" name="s" value="tirar cheiro de animal">Tirar cheiro de animal</label>
+<label><input type="checkbox" name="s" value="restaurar franjas">Restaurar franjas</label>
+<label><input type="checkbox" name="s" value="revitalizar as cores">Revitalizar as cores</label>
+<label><input type="checkbox" name="s" value="aplicar forro">Aplicar forro</label>
+<label><input type="checkbox" name="s" value="aplicar antiderrapante">Aplicar antiderrapante</label>
+</fieldset>
+<fieldset class="cid"><legend>Cidade da coleta</legend>
+<label><input type="radio" name="cidade" value="Joinville" checked>Joinville</label>
+<label><input type="radio" name="cidade" value="Blumenau">Blumenau</label></fieldset>
+<label class="mais">Bairro<input type="text" id="b" maxlength="60"></label>
+<div class="previa" id="previa" aria-live="polite"></div>
+<button class="btn" type="submit">Enviar pelo WhatsApp</button>
+</div>
+</form></div></section>
+<section class="serv"><div class="w"><h2>O que a MK faz</h2>
+<ul><li>Lavação e higienização, com centrífuga e secagem em estufa</li><li>Restauração de franjas</li><li>Aplicação de forros</li><li>Corte e aplicação de antiderrapante</li><li>Tratamento e revitalização de cores</li><li>Eliminação de odores de animais</li></ul></div></section>
+<section><div class="w col">
+<div><h2>Casa e empresa</h2><p>Atendimento residencial e comercial em Joinville e Blumenau, com coleta e entrega grátis.</p></div>
+<div><h2>Fale com a MK</h2><p>(47) 98458-7130</p><p style="margin-top:14px"><a class="btn" href="https://wa.me/5547984587130?text=Oi%2C%20quero%20um%20or%C3%A7amento%20para%20lavar%20tapete." rel="noopener">Chamar no WhatsApp</a></p></div>
+</div></section>
+</main>
+<footer>Prévia feita pela SiteFiel como proposta; não é o site oficial</footer>
+<script>
+const $=id=>document.getElementById(id),f=$('f');
+const br=n=>n.toFixed(n*10%1?2:1).replace('.',',');
+function dados(){return{l:Math.min(4,Math.max(.5,Number($('l').value))),c:Math.min(5,Math.max(.5,Number($('c').value))),q:Math.min(5,Math.max(1,Number($('q').value)))}}
+function msg(){const{l,c,q}=dados(),d=new FormData(f),s=d.getAll('s'),b=$('b').value.trim();
+let m='Oi, MK! Quero um orçamento para '+(q>1?q+' tapetes':'1 tapete')+'.';
+m+='\nTamanho'+(q>1?' de cada um':'')+': '+br(l)+' m x '+br(c)+' m ('+br(Math.round(l*c*100)/100)+' m²)';
+m+='\nPreciso de: '+(s.length?s.join(', '):'avaliar com vocês');
+return m+'\nColeta em: '+d.get('cidade')+(b?', bairro '+b:'')}
+function up(){const{l,c}=dados(),k=62,w=l*k,h=c*k;
+$('rug').style.width=w+'px';$('rug').style.height=h+'px';$('f1').style.width=$('f2').style.width=w+'px';
+$('ol').textContent=br(l)+' m';$('oc').textContent=br(c)+' m';$('area').textContent=br(Math.round(l*c*100)/100)+' m²';$('previa').textContent=msg()}
+f.addEventListener('input',up);
+f.addEventListener('submit',e=>{e.preventDefault();location.href='https://wa.me/5547984587130?text='+encodeURIComponent(msg())});
+up();
+</script></body></html>
