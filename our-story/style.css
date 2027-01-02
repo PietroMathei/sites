@@ -90,3 +90,10 @@ details::details-content{height:0;overflow:clip;opacity:0;transition:height .45s
 .rv{opacity:0;transform:translateY(34px)}.rv.in{opacity:1;transform:none;transition:opacity .8s var(--e),transform .9s var(--e)}
 .offer,.offer[open]{animation:none}.offer{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .3s,transform .5s var(--e),display .3s allow-discrete,overlay .3s allow-discrete}.offer[open]{opacity:1;transform:none}@starting-style{.offer[open]{opacity:0;transform:translateY(50px) scale(.96)}}.offer::backdrop{opacity:0;transition:opacity .35s,display .35s allow-discrete,overlay .35s allow-discrete}.offer[open]::backdrop{opacity:1}@starting-style{.offer[open]::backdrop{opacity:0}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* first-visit notice */
+.note{position:fixed;z-index:30;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,calc(100vw - 24px));display:flex;gap:22px;align-items:center;background:var(--cream);color:var(--deep);border-radius:22px;padding:18px 20px 18px 24px;box-shadow:0 20px 60px #2a0b1466;transition:opacity .3s,transform .35s var(--e);animation:note .6s var(--e) .5s both}
+.note p{margin:0;font-size:16px;line-height:1.4}.note b{display:block}.note a{color:var(--wine);font-weight:700}.note .btn{flex:none}.note.bye{opacity:0;transform:translate(-50%,30px)}
+@keyframes note{from{opacity:0;transform:translate(-50%,60px)}}
+@media(max-width:640px){.note{display:grid;gap:12px;padding:16px}.note p{font-size:15px}.note .btn{width:100%;min-height:48px}}
+@media(prefers-reduced-motion:reduce){.note{animation:none;transition:none}}
+.sum+.fine{margin:12px 0 18px}
