@@ -26,4 +26,10 @@ f.addEventListener('timeupdate',()=>{let k=-1;cues.forEach((c,i)=>{if(f.currentT
 const M={drama:['The Wrong Coffee','Five years. One secret. And a cup of coffee that was never hers.'],comedy:['Not Your Latte','He ordered a latte. He got a girlfriend. He would still like the latte.'],epic:['The Name on the Cup','One name was called. One hand reached out. And nothing was ever the same.']};
 function mood(m){$('moods').dataset.m=m;$('ptitle').textContent=M[m][0];$('line').textContent=M[m][1];$('pimg').src=`couple-${m}.webp`;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m))}
 document.querySelectorAll('.tabs button').forEach(x=>x.onclick=()=>{mood(x.dataset.m);const d=read();d.mood=x.dataset.m;save(d)});mood('drama');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!calm){for(const m in M)new Image().src=`couple-${m}.webp`;
+ const E='cubic-bezier(.16,1,.3,1)';
+ document.querySelectorAll('.tabs button').forEach(x=>x.addEventListener('click',()=>{$('pimg').animate([{opacity:0,transform:'translateY(36px) scale(.97)'},{opacity:1,transform:'none'}],{duration:650,easing:E});for(const i of['line','ptitle'])$(i).animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:500,easing:E})}));
+ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);setTimeout(()=>{e.target.classList.remove('rv','in');e.target.style.transitionDelay=''},1400)}}),{rootMargin:'0px 0px -8%'});
+  document.querySelectorAll('.screen,.told,.say,.moods .poster,.how h2,.how li,.plans h2,.pl,.faq h2,.faq details,.last>div').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)return;e.classList.add('rv');e.style.transitionDelay=Math.min([...e.parentNode.children].indexOf(e),5)*70+'ms';io.observe(e)})}}
 })();
