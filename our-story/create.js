@@ -50,5 +50,7 @@ $('send').onclick=()=>{const v=val('mail2');if(!v||!$('mail2').checkValidity()){
 $('mail2').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('send').click()}});
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(order());$('copy').textContent='Copied'}catch{$('err').textContent='Your browser blocked copying.'}};
 $('again').onclick=()=>{try{localStorage.removeItem(KEY)}catch{}offer.reset();location.href='create.html'};
-load();const q=new URLSearchParams(location.search).get('plan');if(q&&Object.hasOwn(PLAN,q))set('plan',q);poster();show(0,false);
+// clicking the $79 card opens the offer too
+radio('plan').find(x=>x.value==='trailer').addEventListener('click',()=>{if(offer.seen()&&!offer.preview)return;offer.ask(y=>{if(y)set('plan','film');label();save()})});
+load();const q=new URLSearchParams(location.search).get('plan');if(q&&Object.hasOwn(PLAN,q))set('plan',q);else if(offer.preview&&!offer.taken())offer.reset();poster();show(0,false);
 })();
